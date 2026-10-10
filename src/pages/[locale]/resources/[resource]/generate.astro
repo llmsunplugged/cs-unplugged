@@ -1,0 +1,70 @@
+---
+// The Django site's download URL, /resources/<slug>/generate?<options>,
+// which lesson plans and curricula link to. A static host cannot redirect on
+// a query string, so this page reads the options and forwards to the PDF.
+import Page from "../../../../layouts/Page.astro";
+import { LOCALES, type Locale } from "../../../../lib/content";
+import { fileUrl, type Resource, resources } from "../../../../lib/resources";
+import { resourceUrl, url } from "../../../../lib/urls";
+
+export const getStaticPaths = () =>
+  LOCALES.flatMap((locale) =>
+    resources.map((resource) => ({
+      params: { locale, resource: resource.slug },
+      props: { resource },
+    })),
+  );
+
+const locale = Astro.params.locale as Locale;
+const { resource } = Astro.props as { resource: Resource };
+const data = {
+  defaults: Object.fromEntries(
+    resource.options.map((option) => [option.name, option.default]),
+  ),
+  files: resource.files.map((file) => ({
+    options: file.options,
+    url: fileUrl(locale, resource, file.filename),
+  })),
+};
+---
+
+<Page
+  {locale}
+  title={resource.name}
+  breadcrumbs={[{ text: "Printables", href: url(locale, "resources") }]}
+>
+  <p>
+    Your download should start in a moment. If it does not,
+    <a href={resourceUrl(locale, resource.slug)}>
+      choose a version of this printable
+    </a>
+    .
+  </p>
+  <script
+    type="application/json"
+    id="generate-data"
+    set:html={JSON.stringify(data)}
+  />
+</Page>
+
+<script>
+  interface GenerateData {
+    defaults: Record<string, string>;
+    files: { options: Record<string, string>; url: string }[];
+  }
+
+  const { defaults, files } = JSON.parse(
+    document.querySelector("#generate-data")!.textContent,
+  ) as GenerateData;
+  const query = new URLSearchParams(location.search);
+  const wanted = Object.fromEntries(
+    Object.entries(defaults).map(([name, value]) => [
+      name,
+      query.get(name) ?? value,
+    ]),
+  );
+  const file = files.find((f) =>
+    Object.entries(wanted).every(([name, value]) => f.options[name] === value),
+  );
+  if (file) location.replace(file.url);
+</script>

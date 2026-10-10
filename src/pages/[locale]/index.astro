@@ -1,0 +1,34 @@
+---
+import Card from "astro-theme-university/components/Card.astro";
+import CardGrid from "astro-theme-university/components/CardGrid.astro";
+import Page from "../../layouts/Page.astro";
+import type { Locale } from "../../lib/content";
+import { localePaths } from "../../lib/paths";
+import { url } from "../../lib/urls";
+
+export const getStaticPaths = localePaths;
+
+const locale = Astro.params.locale as Locale;
+---
+
+<Page
+  {locale}
+  title="Computer Science without a computer"
+  description="CS Unplugged is a collection of free teaching material that teaches Computer Science through engaging games and puzzles that use cards, string, crayons and lots of running around."
+>
+  <CardGrid columns={3}>
+    <Card headingLevel="h2" title="Topics" href={url(locale, "topics")}>
+      Lessons and curriculum integrations, by topic.
+    </Card>
+    <Card headingLevel="h2" title="Printables" href={url(locale, "resources")}>
+      Cards and worksheets to print for the lessons.
+    </Card>
+    <Card
+      headingLevel="h2"
+      title="Plugging it in"
+      href={url(locale, "plugging-it-in")}
+    >
+      Programming challenges that follow on from the unplugged lessons.
+    </Card>
+  </CardGrid>
+</Page>

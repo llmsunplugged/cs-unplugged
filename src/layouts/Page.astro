@@ -1,0 +1,48 @@
+---
+import BaseLayout from "astro-theme-university/layouts/BaseLayout.astro";
+import type { Locale } from "../lib/content";
+import { siteConfig } from "../site-config";
+import "../styles/site.css";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description?: string;
+  breadcrumbs?: { text: string; href: string }[];
+  /** Content type, which becomes this page's search filter. Pages without
+   *  one (indexes, the code editor) stay out of the search index. */
+  kind?: string;
+}
+
+const { locale, title, description, breadcrumbs = [], kind } = Astro.props;
+const mainAttrs = kind
+  ? { "data-pagefind-body": "", "data-pagefind-filter": `type:${kind}` }
+  : {};
+---
+
+<BaseLayout
+  {title}
+  {description}
+  {...siteConfig(locale)}
+  {mainAttrs}
+  clientRouter={false}
+>
+  {breadcrumbs.length > 0 && (
+    <nav class="breadcrumbs" aria-label="Breadcrumb" data-pagefind-ignore>
+      <ol>
+        {breadcrumbs.map((crumb) => (
+          <li>
+            <a href={crumb.href}>{crumb.text}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )}
+  <h1>{title}</h1>
+  {description && <p class="lead">{description}</p>}
+  <slot />
+</BaseLayout>
+
+<script>
+  import "../scripts/scratch.ts";
+</script>

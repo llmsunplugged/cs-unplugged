@@ -1,0 +1,86 @@
+---
+import { Image } from "astro:assets";
+import Page from "../../../../layouts/Page.astro";
+import { LOCALES, type Locale } from "../../../../lib/content";
+import { fileUrl, type Resource, resources } from "../../../../lib/resources";
+import { url } from "../../../../lib/urls";
+
+export const getStaticPaths = () =>
+  LOCALES.flatMap((locale) =>
+    resources.map((resource) => ({
+      params: { locale, resource: resource.slug },
+      props: { resource },
+    })),
+  );
+
+const locale = Astro.params.locale as Locale;
+const { resource } = Astro.props as { resource: Resource };
+const thumbnails = import.meta.glob<{ default: ImageMetadata }>(
+  "../../../../assets/img/resources/*/thumbnail.png",
+  {
+    eager: true,
+  },
+);
+const thumbnail =
+  thumbnails[`../../../../assets/img/resources/${resource.slug}/thumbnail.png`]
+    ?.default;
+const megabytes = (bytes: number) => `${(bytes / 1_000_000).toFixed(1)} MB`;
+const label = (option: Resource["options"][number], value: string) =>
+  // the long labels explain the option; the table only needs the answer
+  option.values.find((v) => v.value === value)!.label.split(" - ")[0];
+---
+
+<Page
+  {locale}
+  title={resource.name}
+  kind="Printable"
+  breadcrumbs={[{ text: "Printables", href: url(locale, "resources") }]}
+>
+  <Fragment set:html={resource.description} />
+  {thumbnail && (
+    <Image
+      src={thumbnail}
+      alt={`Preview of ${resource.name}`}
+      width={240}
+      class="figure"
+    />
+  )}
+
+  <h2>Options</h2>
+  <dl data-pagefind-ignore>
+    {resource.options.map((option) => (
+      <>
+        <dt>{option.label}</dt>
+        {option.values.map((value) => (
+          <dd>{value.label}</dd>
+        ))}
+      </>
+    ))}
+  </dl>
+
+  <h2>Download</h2>
+  <table data-pagefind-ignore>
+    <thead>
+      <tr>
+        {resource.options.map((option) => (
+          <th>{option.label}</th>
+        ))}
+        <th>PDF</th>
+      </tr>
+    </thead>
+    <tbody>
+      {resource.files.map((file) => (
+        <tr>
+          {resource.options.map((option) => (
+            <td>{label(option, file.options[option.name]!)}</td>
+          ))}
+          <td>
+            <a href={fileUrl(locale, resource, file.filename)} data-external>
+              Download ({megabytes(file.bytes)})
+            </a>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</Page>

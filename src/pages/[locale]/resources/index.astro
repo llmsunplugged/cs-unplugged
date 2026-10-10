@@ -1,0 +1,41 @@
+---
+import Card from "astro-theme-university/components/Card.astro";
+import CardGrid from "astro-theme-university/components/CardGrid.astro";
+import Page from "../../../layouts/Page.astro";
+import type { Locale } from "../../../lib/content";
+import { localePaths } from "../../../lib/paths";
+import { resources } from "../../../lib/resources";
+import { resourceUrl } from "../../../lib/urls";
+
+export const getStaticPaths = localePaths;
+
+const locale = Astro.params.locale as Locale;
+const thumbnails = import.meta.glob<{ default: ImageMetadata }>(
+  "../../../assets/img/resources/*/thumbnail.png",
+  {
+    eager: true,
+  },
+);
+---
+
+<Page
+  {locale}
+  title="Printables"
+  description="Cards and worksheets to print for the unplugged lessons."
+>
+  <CardGrid columns={3}>
+    {resources.map((resource) => (
+      <Card
+        headingLevel="h2"
+        imageAlt=""
+        title={resource.name}
+        href={resourceUrl(locale, resource.slug)}
+        image={
+          thumbnails[
+            `../../../assets/img/resources/${resource.slug}/thumbnail.png`
+          ]?.default
+        }
+      />
+    ))}
+  </CardGrid>
+</Page>

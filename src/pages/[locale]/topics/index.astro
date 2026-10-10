@@ -1,0 +1,35 @@
+---
+import Card from "astro-theme-university/components/Card.astro";
+import CardGrid from "astro-theme-university/components/CardGrid.astro";
+import Page from "../../../layouts/Page.astro";
+import { getTopics, type Locale } from "../../../lib/content";
+import { image } from "../../../lib/images";
+import { localePaths } from "../../../lib/paths";
+import { glossaryUrl, topicUrl, url } from "../../../lib/urls";
+
+export const getStaticPaths = localePaths;
+
+const locale = Astro.params.locale as Locale;
+---
+
+<Page {locale} title="Topics">
+  <CardGrid columns={3}>
+    {getTopics(locale).map((topic) => (
+      <Card
+        headingLevel="h2"
+        title={topic.title}
+        href={topicUrl(locale, topic.slug)}
+        image={image(topic.icon)}
+      >
+        {topic.lessons.length} lessons
+      </Card>
+    ))}
+  </CardGrid>
+  <p>
+    See also the{" "}
+    <a href={url(locale, "topics", "curriculum-integrations")}>
+      curriculum integrations
+    </a>{" "}
+    for every topic, and the <a href={glossaryUrl(locale)}>glossary</a>.
+  </p>
+</Page>

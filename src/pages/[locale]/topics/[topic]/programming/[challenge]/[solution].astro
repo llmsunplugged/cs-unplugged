@@ -1,0 +1,59 @@
+---
+import Doc from "../../../../../../components/Doc.astro";
+import Page from "../../../../../../layouts/Page.astro";
+import {
+  type Challenge,
+  docId,
+  type Language,
+  type Locale,
+  type Topic,
+} from "../../../../../../lib/content";
+import { topicCrumbs, topicPaths } from "../../../../../../lib/paths";
+import { challengeUrl } from "../../../../../../lib/urls";
+
+export const getStaticPaths = () =>
+  topicPaths().flatMap(({ params, props: { topic } }) =>
+    topic.challenges.flatMap((challenge) =>
+      challenge.languages
+        .filter((language) =>
+          docId(
+            params.locale,
+            `${topic.slug}/programming-challenges/${challenge.slug}/${language.slug}-solution`,
+          ),
+        )
+        .map((language) => ({
+          params: {
+            ...params,
+            challenge: challenge.slug,
+            solution: `${language.slug}-solution`,
+          },
+          props: { topic, challenge, language },
+        })),
+    ),
+  );
+
+const locale = Astro.params.locale as Locale;
+const { topic, challenge, language } = Astro.props as {
+  topic: Topic;
+  challenge: Challenge;
+  language: Language;
+};
+---
+
+<Page
+  {locale}
+  title={`${language.name} solution`}
+  breadcrumbs={[
+    ...topicCrumbs(locale, topic),
+    { text: challenge.title, href: challengeUrl(locale, challenge) },
+  ]}
+>
+  <p>
+    A solution to{" "}
+    <a href={challengeUrl(locale, challenge)}>{challenge.title}</a>.
+  </p>
+  <Doc
+    {locale}
+    file={`${topic.slug}/programming-challenges/${challenge.slug}/${language.slug}-solution`}
+  />
+</Page>

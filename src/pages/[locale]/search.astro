@@ -1,0 +1,70 @@
+---
+import Page from "../../layouts/Page.astro";
+import type { Locale } from "../../lib/content";
+import { localePaths } from "../../lib/paths";
+
+export const getStaticPaths = localePaths;
+
+const locale = Astro.params.locale as Locale;
+---
+
+<Page {locale} title="Search">
+  <form
+    class="search"
+    role="search"
+    data-pagefind={`${import.meta.env.BASE_URL}pagefind/pagefind.js`}
+  >
+    <label for="q">Search lessons, challenges and printables</label>
+    <input id="q" name="q" type="search" autocomplete="off" />
+    <fieldset>
+      <legend>Type of content</legend>
+      <div class="search__filters"></div>
+    </fieldset>
+  </form>
+  <p class="search__summary" role="status"></p>
+  <ol class="search__results"></ol>
+  <noscript>Search needs JavaScript.</noscript>
+</Page>
+
+<script>
+  import "../../scripts/search.ts";
+</script>
+
+<style is:global>
+  .search label[for="q"] {
+    display: block;
+    font-weight: 600;
+  }
+
+  .search input[type="search"] {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+  }
+
+  .search fieldset {
+    margin-block-start: 1rem;
+    border: 0;
+    padding: 0;
+  }
+
+  .search__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .search__results {
+    padding: 0;
+    list-style: none;
+  }
+
+  .search__results li {
+    margin-block-end: 1.25rem;
+  }
+
+  .search__results mark {
+    background: color-mix(in oklab, var(--at-primary) 20%, transparent);
+    color: inherit;
+  }
+</style>

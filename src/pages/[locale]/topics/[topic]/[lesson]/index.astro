@@ -1,0 +1,106 @@
+---
+import { Image } from "astro:assets";
+import Doc from "../../../../../components/Doc.astro";
+import Outcomes from "../../../../../components/Outcomes.astro";
+import Page from "../../../../../layouts/Page.astro";
+import type { Lesson, Locale, Topic } from "../../../../../lib/content";
+import { lessonPaths, topicCrumbs } from "../../../../../lib/paths";
+import { findResource } from "../../../../../lib/resources";
+import { lessonChallengesUrl, resourceUrl } from "../../../../../lib/urls";
+
+export const getStaticPaths = lessonPaths;
+
+const locale = Astro.params.locale as Locale;
+const { topic, lesson } = Astro.props as { topic: Topic; lesson: Lesson };
+
+const thumbnails = import.meta.glob<{ default: ImageMetadata }>(
+  "../../../../../assets/img/resources/*/thumbnail.png",
+  {
+    eager: true,
+  },
+);
+const thumbnail = (slug: string) =>
+  thumbnails[`../../../../../assets/img/resources/${slug}/thumbnail.png`]
+    ?.default;
+---
+
+<Page
+  {locale}
+  title={lesson.title}
+  kind="Lesson"
+  breadcrumbs={topicCrumbs(locale, topic)}
+>
+  <ul data-pagefind-ignore>
+    {lesson.duration && (
+      <li>
+        <strong>Duration:</strong> {lesson.duration} minutes
+      </li>
+    )}
+    {lesson.ages.map((age) => (
+      <li>
+        <strong>
+          Ages {age.min} to {age.max}:
+        </strong>{" "}
+        Lesson {age.number}
+      </li>
+    ))}
+  </ul>
+
+  <Outcomes outcomes={lesson.outcomes} />
+
+  {lesson.printables.length > 0 && (
+    <>
+      <h2 id="printables">Printables</h2>
+      <ul class="printables">
+        {lesson.printables.map((printable) => {
+          const resource = findResource(printable.slug);
+          const image = thumbnail(printable.slug);
+          return (
+            <li>
+              {image && <Image src={image} alt="" width={96} />}
+              <span>
+                {resource ? (
+                  <a href={resourceUrl(locale, resource.slug)}>
+                    {resource.name}
+                  </a>
+                ) : (
+                  // a resource with no generated PDFs has no page to link to
+                  printable.slug
+                )}
+                {printable.description && ` — ${printable.description}`}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  )}
+
+  {lesson.classroomResources.length > 0 && (
+    <>
+      <h2 id="classroom-resources">Classroom resources</h2>
+      <ul>
+        {lesson.classroomResources.map((resource) => (
+          <li>{resource}</li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  {lesson.challenges.length > 0 && (
+    <p>
+      <a href={lessonChallengesUrl(locale, lesson)}>
+        View related programming challenges
+      </a>
+    </p>
+  )}
+
+  <Doc {locale} file={`${topic.slug}/lessons/${lesson.slug}`} />
+
+  {lesson.ctLinks && (
+    <>
+      <h2 id="ct-links">Computational thinking</h2>
+      <Doc {locale} file={`${topic.slug}/lessons/${lesson.ctLinks}`} />
+    </>
+  )}
+</Page>

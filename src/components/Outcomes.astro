@@ -1,0 +1,33 @@
+---
+import type { Outcome } from "../lib/content";
+
+interface Props {
+  outcomes: Outcome[];
+}
+
+const { outcomes } = Astro.props;
+---
+
+{outcomes.length > 0 && (
+  <details class="panel panel--outcomes">
+    <summary>
+      <strong>Learning outcomes</strong>
+    </summary>
+    <div class="panel__body">
+      <p>Students will be able to:</p>
+      <ul>
+        {outcomes.map((outcome) => (
+          <li>
+            {outcome.text}
+            <br />
+            {outcome.areas.map((area) => (
+              <span class:list={["badge", `badge--${area.colour}`]}>
+                {area.name}
+              </span>
+            ))}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </details>
+)}

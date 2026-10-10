@@ -1,0 +1,35 @@
+---
+import Page from "../../../layouts/Page.astro";
+import { getTopics, type Locale } from "../../../lib/content";
+import { localePaths } from "../../../lib/paths";
+import { editorLessonUrl } from "../../../lib/urls";
+
+export const getStaticPaths = localePaths;
+
+const locale = Astro.params.locale as Locale;
+const topics = getTopics(locale).filter((topic) =>
+  topic.lessons.some((lesson) => lesson.challenges.length > 0),
+);
+---
+
+<Page
+  {locale}
+  title="Plugging it in"
+  description="Programming challenges that follow on from the unplugged lessons. Your code runs in your own browser; nothing is sent anywhere."
+>
+  {topics.map((topic) => (
+    <>
+      <h2>{topic.title}</h2>
+      <ul>
+        {topic.lessons
+          .filter((lesson) => lesson.challenges.length > 0)
+          .map((lesson) => (
+            <li>
+              <a href={editorLessonUrl(locale, lesson)}>{lesson.title}</a> (
+              {lesson.challenges.length} challenges)
+            </li>
+          ))}
+      </ul>
+    </>
+  ))}
+</Page>

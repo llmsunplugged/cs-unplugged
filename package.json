@@ -1,0 +1,62 @@
+{
+  "name": "cs-unplugged",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Static site for CS Unplugged teaching resources",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm run prepare && astro build",
+    "build:local": "LOCAL_PRINTABLES=true PUBLIC_RESOURCE_BASE_URL=http://localhost:8787/static/resources pnpm run build",
+    "check": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test",
+    "dev": "LOCAL_PRINTABLES=true pnpm run prepare && astro dev",
+    "format": "oxfmt . && prettier --write --log-level warn '**/*.astro'",
+    "format:check": "oxfmt --check . && prettier --check --log-level warn '**/*.astro'",
+    "lint": "oxlint && pnpm lint:css",
+    "lint:css": "stylelint 'src/**/*.{css,astro}' --allow-empty-input",
+    "port": "tsx scripts/port-topic.ts",
+    "prepare": "tsx scripts/prepare-public.ts",
+    "preview": "wrangler dev --port 8787",
+    "test": "vitest run",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.0.3",
+    "@codemirror/commands": "^6.0.0",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/language": "^6.0.0",
+    "@codemirror/view": "^6.0.0",
+    "@iconify-json/iconoir": "^1.2.12",
+    "astro": "^7.3.8",
+    "astro-theme-university": "github:ANUcybernetics/astro-theme-university#v0.18.5",
+    "codemirror": "^6.0.2",
+    "lightningcss": "^1.33.0",
+    "pyodide": "314.0.7",
+    "scratchblocks": "^3.7.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@e18e/eslint-plugin": "^0.8.1",
+    "eslint-plugin-no-only-tests": "^3.4.0",
+    "eslint-plugin-perfectionist": "^5.12.1",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "oxfmt": "^0.72.0",
+    "oxlint": "^1.87.0",
+    "pagefind": "^1.5.2",
+    "postcss-html": "^2.0.0",
+    "prettier": "^3.9.6",
+    "prettier-plugin-astro": "^1.0.0",
+    "sharp": "^0.35.5",
+    "stylelint": "^17.16.0",
+    "stylelint-config-standard": "^40.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vitest": "^5.0.3",
+    "wrangler": "^4.149.0"
+  },
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=11"
+  }
+}

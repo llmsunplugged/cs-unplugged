@@ -1,0 +1,19 @@
+---
+// Renders one piece of content text by its path under a locale directory,
+// falling back to English when the locale has no translation of it.
+import { getEntry, render } from "astro:content";
+import { docId, type Locale } from "../lib/content";
+import { components } from "./verto";
+
+interface Props {
+  locale: Locale;
+  file: string;
+}
+
+const { locale, file } = Astro.props;
+const id = docId(locale, file);
+const entry = id ? await getEntry("docs", id) : undefined;
+const Content = entry ? (await render(entry)).Content : undefined;
+---
+
+{Content && <Content {components} />}

@@ -1,0 +1,84 @@
+# CS Unplugged (static site)
+
+A static [Astro](https://astro.build) port of
+[csunplugged.org](https://www.csunplugged.org), built on
+[astro-theme-university](https://github.com/ANUcybernetics/astro-theme-university)
+with a CS Unplugged brand layer. It is an experiment in
+doing the work of the Django, Postgres and Jobe services of
+[uccser/cs-unplugged](https://github.com/uccser/cs-unplugged) with files in git
+and a build. The live site remains [www.csunplugged.org](https://www.csunplugged.org).
+
+This is a spike: one topic, Binary numbers, ported end to end in English.
+
+## Commands
+
+Node and pnpm come from `mise.toml` (`mise install`, then prefix commands with
+`mise exec --`).
+
+```bash
+pnpm install
+pnpm run dev           # dev server (no search index, no redirects)
+pnpm run build:local   # production build that serves the printables itself
+pnpm run preview       # serve dist/ with Cloudflare's local runtime, on :8787
+pnpm run check         # typecheck, lint, format check, tests
+```
+
+`pnpm run build` is the deploy build. It needs `PUBLIC_RESOURCE_BASE_URL`, the
+public URL of the bucket that holds the printable PDFs.
+
+## How it fits together
+
+- `src/content/` keeps the Django site's layout: `structure/` is the
+  language-neutral YAML (which lessons a topic has, their outcomes, their test
+  cases) and `en/` is the text. A translation is the same tree under its own
+  locale directory; text that is missing falls back to English.
+  `src/lib/content.ts` joins the two.
+- The text is MDX. The verto tags of the Django site (`{panel}`, `{image}`,
+  `{iframe}`, `{video}`, `{glossary-link}`) are components in
+  `src/components/verto/`.
+- Every page keeps the URL it had on the Django site. `public/_redirects` holds
+  the few server-side redirects for URLs that were already deprecated.
+- Programming challenges run in the browser. `src/lib/runner/` loads
+  [Pyodide](https://pyodide.org) in a Web Worker, served from this site's own
+  origin, and stops an infinite loop by terminating the worker. Attempts are
+  kept in the browser's `localStorage`.
+- Search is [Pagefind](https://pagefind.app), with a content-type filter, at
+  `/en/search/`.
+
+## Porting a topic
+
+```bash
+pnpm run port <path to uccser/cs-unplugged>/csunplugged <topic-slug>
+```
+
+The script (`scripts/port-topic.ts`) copies the topic's structure YAML and test
+cases, converts its Markdown to MDX and copies the images it uses. It stops on
+any verto tag it does not know. Re-running it overwrites the topic, so port
+first and edit afterwards.
+
+## Printables
+
+The PDFs are generated offline by the Django site's own generator classes and
+served from a bucket; they are never committed and never part of the built
+site.
+
+```bash
+uv run scripts/printables/generate.py <path to uccser/cs-unplugged>/csunplugged <resource-slug>
+```
+
+This writes every option combination to `out/resources/<slug>/`, with the
+filenames the Django site used, and records them in `src/data/resources.json`,
+which the resource pages are built from. Upload `out/resources/<slug>/` to
+`<bucket>/en/<slug>/`.
+
+## Deploying
+
+`.github/workflows/deploy.yml` checks and builds every push and pull request,
+and deploys `main` to Cloudflare (`wrangler.jsonc`). Its header lists the
+repository variable and secrets it needs.
+
+## Licence
+
+Code is MIT (`LICENCE`); content is CC BY-SA 4.0 (`LICENCE-CONTENT`); see
+`LICENCE-THIRD-PARTY` for the rest. All three are carried over from
+uccser/cs-unplugged.

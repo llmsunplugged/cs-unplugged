@@ -1,0 +1,276 @@
+---
+import Doc from "../../../../../../components/Doc.astro";
+import Page from "../../../../../../layouts/Page.astro";
+import {
+  type Challenge,
+  docId,
+  type Lesson,
+  type Locale,
+  type Topic,
+} from "../../../../../../lib/content";
+import {
+  EDITOR_LANGUAGE,
+  editorChallenges,
+  editorPaths,
+} from "../../../../../../lib/paths";
+import { TIME_LIMIT_SECONDS } from "../../../../../../lib/runner/check";
+import { editorLessonUrl, editorUrl, url } from "../../../../../../lib/urls";
+
+export const getStaticPaths = editorPaths;
+
+const LANGUAGE = EDITOR_LANGUAGE;
+const locale = Astro.params.locale as Locale;
+const { topic, lesson, challenge } = Astro.props as {
+  topic: Topic;
+  lesson: Lesson;
+  challenge: Challenge;
+};
+const dir = `${topic.slug}/programming-challenges/${challenge.slug}`;
+const challenges = editorChallenges(lesson);
+const index = challenges.findIndex((c) => c.slug === challenge.slug);
+const previous = challenges[index - 1];
+const next = challenges[index + 1];
+const data = {
+  challenge: challenge.slug,
+  language: LANGUAGE,
+  testCases: challenge.testCases,
+};
+---
+
+<Page
+  {locale}
+  title={challenge.title}
+  breadcrumbs={[
+    { text: "Plugging it in", href: url(locale, "plugging-it-in") },
+    { text: lesson.title, href: editorLessonUrl(locale, lesson) },
+  ]}
+>
+  <p>
+    <span class="difficulty">
+      Challenge {challenge.set}.{challenge.number}: {challenge.difficulty.name}
+    </span>
+  </p>
+
+  <section class="editor">
+    <div class="editor__info">
+      <Doc {locale} file={`${dir}/${challenge.slug}`} />
+      {docId(locale, `${dir}/${LANGUAGE}-hints`) && (
+        <details class="panel panel--help">
+          <summary>
+            <strong>Hints</strong>
+          </summary>
+          <div class="panel__body">
+            <Doc {locale} file={`${dir}/${LANGUAGE}-hints`} />
+          </div>
+        </details>
+      )}
+      <details class="panel panel--help">
+        <summary>
+          <strong>Programming reminders</strong>
+        </summary>
+        <div class="panel__body">
+          <Doc {locale} file={`programming-reminders-${LANGUAGE}`} />
+        </div>
+      </details>
+    </div>
+
+    <div class="editor__code">
+      <label for="code">Enter your code in the editor below</label>
+      <textarea
+        id="code"
+        rows="16"
+        spellcheck="false"
+        autocapitalize="off"
+      ></textarea>
+      <div class="editor__actions">
+        <button type="button" id="check" class="at-button">
+          Test code
+        </button>
+        <button
+          type="button"
+          id="download"
+          class="at-button at-button--outline"
+        >
+          Download
+        </button>
+        <span id="runner-status" role="status"></span>
+      </div>
+      <noscript>
+        Testing your code needs JavaScript, because Python runs in your browser.
+      </noscript>
+    </div>
+
+    <div class="editor__results">
+      <h2>Results</h2>
+      {challenge.testCases.length === 0 ? (
+        <p>This challenge has no automatic tests.</p>
+      ) : (
+        <>
+          <table class="results">
+            <thead>
+              <tr>
+                <th>Input</th>
+                <th>Expected output</th>
+                <th>Received output</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            {challenge.testCases.map((testCase) => (
+              <tbody data-test-case={testCase.id}>
+                <tr>
+                  <td>
+                    <pre>{testCase.given}</pre>
+                  </td>
+                  <td>
+                    <pre>{testCase.expected}</pre>
+                  </td>
+                  <td>
+                    <pre data-cell="output" />
+                  </td>
+                  <td data-cell="status">Not yet run</td>
+                </tr>
+                <tr class="results__help">
+                  <td colspan="4" data-cell="help" />
+                </tr>
+              </tbody>
+            ))}
+          </table>
+          <p class="editor__note">
+            Each test may run for {TIME_LIMIT_SECONDS} seconds. Your code runs
+            in your browser and stays on this device.
+          </p>
+        </>
+      )}
+    </div>
+  </section>
+
+  <nav class="editor__nav" aria-label="Challenges in this lesson">
+    <span>
+      {previous && (
+        <a href={editorUrl(locale, lesson, previous, LANGUAGE)}>
+          Previous challenge
+        </a>
+      )}
+    </span>
+    <span>
+      Challenge {index + 1} of {challenges.length}
+    </span>
+    <span>
+      {next && (
+        <a href={editorUrl(locale, lesson, next, LANGUAGE)}>Next challenge</a>
+      )}
+    </span>
+  </nav>
+
+  <details class="panel">
+    <summary>
+      <strong>Challenges in this lesson</strong>
+    </summary>
+    <ol class="panel__body editor__list">
+      {challenges.map((item) => (
+        <li>
+          <a
+            href={editorUrl(locale, lesson, item, LANGUAGE)}
+            aria-current={item.slug === challenge.slug ? "page" : undefined}
+          >
+            {item.set}.{item.number} {item.title}
+          </a>{" "}
+          <span class="badge" data-attempt={item.slug} />
+        </li>
+      ))}
+    </ol>
+  </details>
+
+  <script
+    type="application/json"
+    id="editor-data"
+    set:html={JSON.stringify(data)}
+  />
+</Page>
+
+<script>
+  import "../../../../../../scripts/editor.ts";
+</script>
+
+<style is:global>
+  .editor {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .editor__info > :first-child {
+    margin-block-start: 0;
+  }
+
+  .editor__results {
+    grid-column: 1 / -1;
+  }
+
+  .editor__code label {
+    display: block;
+    margin-block-end: 0.5rem;
+    font-weight: 600;
+  }
+
+  .editor__code textarea {
+    width: 100%;
+    font-family: var(--at-font-mono);
+  }
+
+  .editor__code .cm-editor {
+    min-height: 20rem;
+    border: 1px solid color-mix(in oklab, currentcolor 30%, transparent);
+    font-size: var(--at-font-size-sm);
+  }
+
+  .editor__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    margin-block-start: 0.75rem;
+  }
+
+  .editor__note {
+    font-size: var(--at-font-size-sm);
+  }
+
+  .results pre {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: var(--at-font-size-sm);
+    white-space: pre-wrap;
+  }
+
+  .results [data-status="Passed"] td {
+    background: color-mix(in oklab, #0b983a 18%, transparent);
+  }
+
+  .results [data-status="Syntax Error"] td {
+    background: color-mix(in oklab, #e4ab0d 22%, transparent);
+  }
+
+  .results
+    [data-status]:not([data-status="Passed"], [data-status="Syntax Error"])
+    td {
+    background: color-mix(in oklab, #e30613 16%, transparent);
+  }
+
+  .results__help td:empty {
+    display: none;
+  }
+
+  .editor__nav {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+  }
+
+  .editor__list [aria-current="page"] {
+    font-weight: 700;
+  }
+</style>

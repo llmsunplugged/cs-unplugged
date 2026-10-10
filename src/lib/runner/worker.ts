@@ -1,0 +1,31 @@
+// Runs learners' Python in a Web Worker, so the page can stop an infinite
+// loop by terminating the worker.
+
+import { installHarness, type RunResult } from "./harness";
+
+export interface RunRequest {
+  id: number;
+  source: string;
+  stdin: string;
+}
+
+export type WorkerMessage = { type: "ready" } | { type: "result"; id: number; result: RunResult };
+
+// Pyodide is served from this site's own origin (school network filters
+// block public CDNs); scripts/copy-pyodide.ts puts it in public/pyodide/.
+const indexURL = new URL("/pyodide/", self.location.origin).href;
+
+const ready = (async () => {
+  const { loadPyodide } = await import(/* @vite-ignore */ `${indexURL}pyodide.mjs`);
+  const run = installHarness(await loadPyodide({ indexURL }));
+  // oxlint-disable-next-line unicorn/require-post-message-target-origin -- a Worker has no target origin
+  self.postMessage({ type: "ready" } satisfies WorkerMessage);
+  return run;
+})();
+
+self.addEventListener("message", async (event: MessageEvent<RunRequest>) => {
+  const run = await ready;
+  const { id, source, stdin } = event.data;
+  // oxlint-disable-next-line unicorn/require-post-message-target-origin -- a Worker has no target origin
+  self.postMessage({ type: "result", id, result: run(source, stdin) } satisfies WorkerMessage);
+});

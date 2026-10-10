@@ -1,0 +1,25 @@
+---
+import Doc from "../../../components/Doc.astro";
+import Page from "../../../layouts/Page.astro";
+import { getGlossary, type Locale } from "../../../lib/content";
+import { localePaths } from "../../../lib/paths";
+import { url } from "../../../lib/urls";
+
+export const getStaticPaths = localePaths;
+
+const locale = Astro.params.locale as Locale;
+---
+
+<Page
+  {locale}
+  title="Glossary"
+  kind="Glossary"
+  breadcrumbs={[{ text: "Topics", href: url(locale, "topics") }]}
+>
+  {getGlossary(locale).map(({ slug, term }) => (
+    <>
+      <h2 id={slug}>{term}</h2>
+      <Doc {locale} file={`glossary/${slug}`} />
+    </>
+  ))}
+</Page>

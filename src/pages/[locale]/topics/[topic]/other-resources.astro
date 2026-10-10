@@ -1,0 +1,20 @@
+---
+import Doc from "../../../../components/Doc.astro";
+import Page from "../../../../layouts/Page.astro";
+import type { Locale, Topic } from "../../../../lib/content";
+import { topicCrumbs, topicPaths } from "../../../../lib/paths";
+
+export const getStaticPaths = topicPaths;
+
+const locale = Astro.params.locale as Locale;
+const { topic } = Astro.props as { topic: Topic };
+---
+
+<Page
+  {locale}
+  title="Other resources"
+  kind="Topic"
+  breadcrumbs={topicCrumbs(locale, topic)}
+>
+  <Doc {locale} file={`${topic.slug}/other-resources`} />
+</Page>

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.link-checker/
+.astro/
+.wrangler/
+
+# Filled by scripts/prepare-public.ts
+public/pyodide/
+public/static/
+
+# Generated printables: these go to the bucket, never into git
+out/
+
+*.log
+.DS_Store
+.env
+.env.local

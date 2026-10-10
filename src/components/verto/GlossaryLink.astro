@@ -1,0 +1,17 @@
+---
+import type { Locale } from "../../lib/content";
+import { glossaryUrl } from "../../lib/urls";
+
+interface Props {
+  term: string;
+}
+
+const { term } = Astro.props;
+---
+
+<a
+  class="glossary-link"
+  href={glossaryUrl(Astro.currentLocale as Locale, term)}
+>
+  <slot />
+</a>

@@ -1,0 +1,30 @@
+// Fills the gitignored parts of public/ before a dev server or a build.
+
+import fs from "node:fs";
+import { createRequire } from "node:module";
+import path from "node:path";
+
+// The Pyodide runtime, so the site serves it from its own origin (school
+// network filters block the public CDNs).
+const PYODIDE = [
+  "pyodide.mjs",
+  "pyodide.asm.mjs",
+  "pyodide.asm.wasm",
+  "python_stdlib.zip",
+  "pyodide-lock.json",
+];
+const pyodideFrom = path.dirname(createRequire(import.meta.url).resolve("pyodide/package.json"));
+const pyodideTo = path.resolve("public/pyodide");
+fs.mkdirSync(pyodideTo, { recursive: true });
+for (const file of PYODIDE)
+  fs.copyFileSync(path.join(pyodideFrom, file), path.join(pyodideTo, file));
+
+// The printables. They are served from a bucket and must stay out of a
+// deployed build. LOCAL_PRINTABLES (set by `pnpm run dev` and `build:local`)
+// copies the PDFs that scripts/printables/generate.py wrote to out/ into the
+// path the Django site used, so downloads work without the bucket.
+const printablesTo = path.resolve("public/static");
+fs.rmSync(printablesTo, { recursive: true, force: true });
+if (process.env.LOCAL_PRINTABLES && fs.existsSync("out/resources")) {
+  fs.cpSync("out/resources", path.join(printablesTo, "resources/en"), { recursive: true });
+}

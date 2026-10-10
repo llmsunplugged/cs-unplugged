@@ -1,0 +1,24 @@
+/* The CS Unplugged brand layer: the Django site's palette and heading face
+   over astro-theme-university. Unlayered, so it wins over the theme's
+   @layer at.tokens whatever the import order. */
+
+:root {
+  --at-primary: #cc0423;
+  --at-secondary: #3044b3;
+  --at-tertiary: #00554e;
+
+  /* computational-thinking strands, as the Django site colours them */
+  --csu-ct-abstraction: #e30613;
+  --csu-ct-algorithm: #0b983a;
+  --csu-ct-decomposition: #e4ab0d;
+  --csu-ct-evaluation: #0f70b7;
+  --csu-ct-logic: #ea5b0c;
+  --csu-ct-pattern: #82358c;
+}
+
+h1,
+h2,
+.at-hero__title {
+  font-family: var(--font-csu-headings), var(--at-font-body);
+  font-weight: 400;
+}

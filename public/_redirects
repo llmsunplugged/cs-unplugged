@@ -1,0 +1,10 @@
+# Server-side redirects, applied by Cloudflare before any page is served.
+# Every other URL of the Django site is unchanged, so needs no rule.
+
+/ /en/ 302
+
+# the "unit plan" level was removed from topic URLs before this port
+/en/topics/:topic/unit-plan/ /en/topics/:topic/ 301
+/en/topics/:topic/unit-plan/description/ /en/topics/:topic/whats-it-all-about/ 301
+/en/topics/:topic/unit-plan/:lesson/programming/ /en/topics/:topic/:lesson/programming/ 301
+/en/topics/:topic/unit-plan/:lesson/ /en/topics/:topic/:lesson/ 301

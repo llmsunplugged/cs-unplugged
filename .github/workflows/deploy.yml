@@ -1,0 +1,65 @@
+name: deploy
+
+# Checks and builds on every push and pull request; pushes to main also
+# deploy to Cloudflare.
+#
+# One-time setup, in the repository settings:
+#   variable  RESOURCE_BASE_URL      public URL of the printables bucket
+#   secret    CLOUDFLARE_API_TOKEN   token allowed to deploy Workers
+#   secret    CLOUDFLARE_ACCOUNT_ID
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PUBLIC_RESOURCE_BASE_URL: ${{ vars.RESOURCE_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v7
+      # node and pnpm come from mise.toml, so CI and local machines agree
+      - uses: jdx/mise-action@v5
+      - uses: actions/cache@v6
+        with:
+          path: ~/.local/share/pnpm/store
+          key: pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-store-
+      - uses: actions/cache@v6
+        with:
+          path: node_modules/.astro
+          key: astro-cache-${{ github.sha }}
+          restore-keys: astro-cache-
+      - run: pnpm install --frozen-lockfile
+      - name: Check
+        run: pnpm run check
+      # the build also runs the theme's accessibility and broken-link checks
+      # and builds the search index
+      - name: Build
+        run: pnpm run build
+      - name: Keep printables out of the site
+        run: |
+          if find dist -name '*.pdf' | grep -q .; then
+            echo "::error::dist/ contains PDFs; they belong in the bucket"
+            exit 1
+          fi
+      # the Django site served the PDFs from /static/resources/
+      - name: Redirect old printable URLs to the bucket
+        run: echo "/static/resources/* ${PUBLIC_RESOURCE_BASE_URL%/}/:splat 301" >> dist/_redirects
+      - name: Deploy
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: pnpm exec wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

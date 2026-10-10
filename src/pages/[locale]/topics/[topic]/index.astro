@@ -1,0 +1,118 @@
+---
+import { Image } from "astro:assets";
+import Doc from "../../../../components/Doc.astro";
+import Page from "../../../../layouts/Page.astro";
+import type { Locale, Topic } from "../../../../lib/content";
+import { image } from "../../../../lib/images";
+import { topicPaths } from "../../../../lib/paths";
+import {
+  integrationUrl,
+  lessonChallengesUrl,
+  lessonUrl,
+  topicUrl,
+  url,
+} from "../../../../lib/urls";
+
+export const getStaticPaths = topicPaths;
+
+const locale = Astro.params.locale as Locale;
+const { topic } = Astro.props as { topic: Topic };
+
+// the lessons of each age group, in teaching order
+const ageGroups = [
+  ...new Map(
+    topic.lessons
+      .flatMap((lesson) => lesson.ages)
+      .map((age) => [age.slug, age]),
+  ).values(),
+]
+  .toSorted((a, b) => a.min - b.min)
+  .map((group) => ({
+    ...group,
+    lessons: topic.lessons
+      .flatMap((lesson) => {
+        const age = lesson.ages.find((a) => a.slug === group.slug);
+        return age ? { lesson, number: age.number } : [];
+      })
+      .toSorted((a, b) => a.number - b.number),
+  }));
+---
+
+<Page
+  {locale}
+  title={topic.title}
+  kind="Topic"
+  breadcrumbs={[{ text: "Topics", href: url(locale, "topics") }]}
+>
+  <Image src={image(topic.icon)} alt="" class="topic-icon" />
+  <Doc {locale} file={`${topic.slug}/${topic.slug}`} />
+  <p>
+    <a href={`${topicUrl(locale, topic.slug)}whats-it-all-about/`}>
+      What’s it all about?
+    </a>
+  </p>
+
+  <h2>Lessons</h2>
+  {ageGroups.map((group) => (
+    <>
+      <h3>
+        Ages {group.min} to {group.max}
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Lesson</th>
+            <th>Duration</th>
+            <th>Programming</th>
+          </tr>
+        </thead>
+        <tbody>
+          {group.lessons.map(({ lesson, number }) => (
+            <tr>
+              <td>
+                {number}. <a href={lessonUrl(locale, lesson)}>{lesson.title}</a>
+              </td>
+              <td>{lesson.duration && `${lesson.duration} minutes`}</td>
+              <td>
+                {lesson.challenges.length > 0 && (
+                  <a href={lessonChallengesUrl(locale, lesson)}>
+                    {lesson.challenges.length} challenges
+                  </a>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  ))}
+
+  {topic.integrations.length > 0 && (
+    <>
+      <h2>Curriculum integrations</h2>
+      <ul>
+        {topic.integrations.map((integration) => (
+          <li>
+            <a href={integrationUrl(locale, integration)}>
+              {integration.title}
+            </a>{" "}
+            {integration.areas.map((area) => (
+              <span class:list={["badge", `badge--${area.colour}`]}>
+                {area.name}
+              </span>
+            ))}
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  <h2>Computational thinking</h2>
+  <Doc {locale} file={`${topic.slug}/ct-links`} />
+
+  <p>
+    <a href={`${topicUrl(locale, topic.slug)}other-resources/`}>
+      Other resources for this topic
+    </a>
+  </p>
+</Page>

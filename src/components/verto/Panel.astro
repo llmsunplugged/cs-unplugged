@@ -1,0 +1,19 @@
+---
+interface Props {
+  type: string;
+  title?: string;
+  subtitle?: string;
+}
+
+const { type, title, subtitle } = Astro.props;
+---
+
+<details class:list={["panel", `panel--${type}`]}>
+  <summary>
+    <strong>{title}</strong>
+    {subtitle && <span class="panel__subtitle">{subtitle}</span>}
+  </summary>
+  <div class="panel__body">
+    <slot />
+  </div>
+</details>

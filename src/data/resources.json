@@ -1,0 +1,909 @@
+[
+  {
+    "slug": "binary-cards",
+    "name": "Binary Cards",
+    "description": "<p>This resource contains printouts for binary numbers activities.</p>",
+    "options": [
+      {
+        "name": "black_back",
+        "label": "Black on Card Back",
+        "default": "no",
+        "values": [
+          {
+            "value": "yes",
+            "label": "Yes - Uses a lot of black ink, but conveys clearer card state. Print double sided."
+          },
+          {
+            "value": "no",
+            "label": "No - Print single sided."
+          }
+        ]
+      },
+      {
+        "name": "display_numbers",
+        "label": "Display Numbers",
+        "default": "yes",
+        "values": [
+          {
+            "value": "yes",
+            "label": "Yes"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          }
+        ]
+      },
+      {
+        "name": "paper_size",
+        "label": "Paper Size",
+        "default": "a4",
+        "values": [
+          {
+            "value": "a4",
+            "label": "A4"
+          },
+          {
+            "value": "letter",
+            "label": "US Letter"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "options": {
+          "black_back": "yes",
+          "display_numbers": "yes",
+          "paper_size": "a4"
+        },
+        "filename": "Binary Cards (with numbers - with black back - a4).pdf",
+        "bytes": 664846
+      },
+      {
+        "options": {
+          "black_back": "yes",
+          "display_numbers": "yes",
+          "paper_size": "letter"
+        },
+        "filename": "Binary Cards (with numbers - with black back - letter).pdf",
+        "bytes": 614108
+      },
+      {
+        "options": {
+          "black_back": "yes",
+          "display_numbers": "no",
+          "paper_size": "a4"
+        },
+        "filename": "Binary Cards (without numbers - with black back - a4).pdf",
+        "bytes": 366146
+      },
+      {
+        "options": {
+          "black_back": "yes",
+          "display_numbers": "no",
+          "paper_size": "letter"
+        },
+        "filename": "Binary Cards (without numbers - with black back - letter).pdf",
+        "bytes": 337247
+      },
+      {
+        "options": {
+          "black_back": "no",
+          "display_numbers": "yes",
+          "paper_size": "a4"
+        },
+        "filename": "Binary Cards (with numbers - without black back - a4).pdf",
+        "bytes": 656248
+      },
+      {
+        "options": {
+          "black_back": "no",
+          "display_numbers": "yes",
+          "paper_size": "letter"
+        },
+        "filename": "Binary Cards (with numbers - without black back - letter).pdf",
+        "bytes": 606164
+      },
+      {
+        "options": {
+          "black_back": "no",
+          "display_numbers": "no",
+          "paper_size": "a4"
+        },
+        "filename": "Binary Cards (without numbers - without black back - a4).pdf",
+        "bytes": 357102
+      },
+      {
+        "options": {
+          "black_back": "no",
+          "display_numbers": "no",
+          "paper_size": "letter"
+        },
+        "filename": "Binary Cards (without numbers - without black back - letter).pdf",
+        "bytes": 328942
+      }
+    ]
+  },
+  {
+    "slug": "binary-cards-small",
+    "name": "Binary Cards (Small)",
+    "description": "<p>This resource contains printouts for binary numbers activities.</p>",
+    "options": [
+      {
+        "name": "black_back",
+        "label": "Black on Card Back",
+        "default": "no",
+        "values": [
+          {
+            "value": "yes",
+            "label": "Yes - Uses a lot of black ink, but conveys clearer card state. Print double sided."
+          },
+          {
+            "value": "no",
+            "label": "No - Print single sided."
+          }
+        ]
+      },
+      {
+        "name": "dot_counts",
+        "label": "Display Dot Counts",
+        "default": "yes",
+        "values": [
+          {
+            "value": "yes",
+            "label": "Yes"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          }
+        ]
+      },
+      {
+        "name": "number_bits",
+        "label": "Number of Bits",
+        "default": "4",
+        "values": [
+          {
+            "value": "4",
+            "label": "Four (1 to 8)"
+          },
+          {
+            "value": "8",
+            "label": "Eight (1 to 128)"
+          },
+          {
+            "value": "12",
+            "label": "Twelve (1 to 2048)"
+          }
+        ]
+      },
+      {
+        "name": "paper_size",
+        "label": "Paper Size",
+        "default": "a4",
+        "values": [
+          {
+            "value": "a4",
+            "label": "A4"
+          },
+          {
+            "value": "letter",
+            "label": "US Letter"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "options": {
+          "black_back": "yes",
+          "dot_counts": "yes",
+          "number_bits": "4",
+          "paper_size": "a4"
+        },
+        "filename": "Binary Cards (Small) (Four (1 to 8) - with dot counts - with black back - a4).pdf",
+        "bytes": 49900
+      },
+      {
+        "options": {
+          "black_back": "yes",
+          "dot_counts": "yes",
+          "number_bits": "4",
+          "paper_size": "letter"
+        },
+        "filename": "Binary Cards (Small) (Four (1 to 8) - with dot counts - with black back - letter).pdf",
+        "bytes": 44989
+      },
+      {
+        "options": {
+          "black_back": "yes",
+          "dot_counts": "yes",
+          "number_bits": "8",
+          "paper_size": "a4"
+        },
+        "filename": "Binary Cards (Small) (Eight (1 to 128) - with dot counts - with black back - a4).pdf",
+        "bytes": 157745
+      },
+      {
+        "options": {
+          "black_back": "yes",
+          "dot_counts": "yes",
+          "number_bits": "8",
+          "paper_size": "letter"
+        },
+        "filename": "Binary Cards (Small) (Eight (1 to 128) - with dot counts - with black back - letter).pdf",
+        "bytes": 142788
+      },
+      {
+        "options": {
+          "black_back": "yes",
+          "dot_counts": "yes",
+          "number_bits": "12",
+          "paper_size": "a4"
+        },
+        "filename": "Binary Cards (Small) (Twelve (1 to 2048) - with dot counts - with black back - a4).pdf",
+        "bytes": 501753
+      },
+      {
+        "options": {
+          "black_back": "yes",
+          "dot_counts": "yes",
+          "number_bits": "12",
+          "paper_size": "letter"
+        },
+        "filename": "Binary Cards (Small) (Twelve (1 to 2048) - with dot counts - with black back - letter).pdf",
+        "bytes": 455305
+      },
+      {
+        "options": {
+          "black_back": "yes",
+          "dot_counts": "no",
+          "number_bits": "4",
+          "paper_size": "a4"
+        },
+        "filename": "Binary Cards (Small) (Four (1 to 8) - without dot counts - with black back - a4).pdf",
+        "bytes": 44817
+      },
+      {
+        "options": {
+          "black_back": "yes",
+          "dot_counts": "no",
+          "number_bits": "4",
+          "paper_size": "letter"
+        },
+        "filename": "Binary Cards (Small) (Four (1 to 8) - without dot counts - with black back - letter).pdf",
+        "bytes": 40163
+      },
+      {
+        "options": {
+          "black_back": "yes",
+          "dot_counts": "no",
+          "number_bits": "8",
+          "paper_size": "a4"
+        },
+        "filename": "Binary Cards (Small) (Eight (1 to 128) - without dot counts - with black back - a4).pdf",
+        "bytes": 142273
+      },
+      {
+        "options": {
+          "black_back": "yes",
+          "dot_counts": "no",
+          "number_bits": "8",
+          "paper_size": "letter"
+        },
+        "filename": "Binary Cards (Small) (Eight (1 to 128) - without dot counts - with black back - letter).pdf",
+        "bytes": 127915
+      },
+      {
+        "options": {
+          "black_back": "yes",
+          "dot_counts": "no",
+          "number_bits": "12",
+          "paper_size": "a4"
+        },
+        "filename": "Binary Cards (Small) (Twelve (1 to 2048) - without dot counts - with black back - a4).pdf",
+        "bytes": 470508
+      },
+      {
+        "options": {
+          "black_back": "yes",
+          "dot_counts": "no",
+          "number_bits": "12",
+          "paper_size": "letter"
+        },
+        "filename": "Binary Cards (Small) (Twelve (1 to 2048) - without dot counts - with black back - letter).pdf",
+        "bytes": 426094
+      },
+      {
+        "options": {
+          "black_back": "no",
+          "dot_counts": "yes",
+          "number_bits": "4",
+          "paper_size": "a4"
+        },
+        "filename": "Binary Cards (Small) (Four (1 to 8) - with dot counts - without black back - a4).pdf",
+        "bytes": 43084
+      },
+      {
+        "options": {
+          "black_back": "no",
+          "dot_counts": "yes",
+          "number_bits": "4",
+          "paper_size": "letter"
+        },
+        "filename": "Binary Cards (Small) (Four (1 to 8) - with dot counts - without black back - letter).pdf",
+        "bytes": 38972
+      },
+      {
+        "options": {
+          "black_back": "no",
+          "dot_counts": "yes",
+          "number_bits": "8",
+          "paper_size": "a4"
+        },
+        "filename": "Binary Cards (Small) (Eight (1 to 128) - with dot counts - without black back - a4).pdf",
+        "bytes": 150493
+      },
+      {
+        "options": {
+          "black_back": "no",
+          "dot_counts": "yes",
+          "number_bits": "8",
+          "paper_size": "letter"
+        },
+        "filename": "Binary Cards (Small) (Eight (1 to 128) - with dot counts - without black back - letter).pdf",
+        "bytes": 136326
+      },
+      {
+        "options": {
+          "black_back": "no",
+          "dot_counts": "yes",
+          "number_bits": "12",
+          "paper_size": "a4"
+        },
+        "filename": "Binary Cards (Small) (Twelve (1 to 2048) - with dot counts - without black back - a4).pdf",
+        "bytes": 494061
+      },
+      {
+        "options": {
+          "black_back": "no",
+          "dot_counts": "yes",
+          "number_bits": "12",
+          "paper_size": "letter"
+        },
+        "filename": "Binary Cards (Small) (Twelve (1 to 2048) - with dot counts - without black back - letter).pdf",
+        "bytes": 448409
+      },
+      {
+        "options": {
+          "black_back": "no",
+          "dot_counts": "no",
+          "number_bits": "4",
+          "paper_size": "a4"
+        },
+        "filename": "Binary Cards (Small) (Four (1 to 8) - without dot counts - without black back - a4).pdf",
+        "bytes": 37998
+      },
+      {
+        "options": {
+          "black_back": "no",
+          "dot_counts": "no",
+          "number_bits": "4",
+          "paper_size": "letter"
+        },
+        "filename": "Binary Cards (Small) (Four (1 to 8) - without dot counts - without black back - letter).pdf",
+        "bytes": 34142
+      },
+      {
+        "options": {
+          "black_back": "no",
+          "dot_counts": "no",
+          "number_bits": "8",
+          "paper_size": "a4"
+        },
+        "filename": "Binary Cards (Small) (Eight (1 to 128) - without dot counts - without black back - a4).pdf",
+        "bytes": 135016
+      },
+      {
+        "options": {
+          "black_back": "no",
+          "dot_counts": "no",
+          "number_bits": "8",
+          "paper_size": "letter"
+        },
+        "filename": "Binary Cards (Small) (Eight (1 to 128) - without dot counts - without black back - letter).pdf",
+        "bytes": 121449
+      },
+      {
+        "options": {
+          "black_back": "no",
+          "dot_counts": "no",
+          "number_bits": "12",
+          "paper_size": "a4"
+        },
+        "filename": "Binary Cards (Small) (Twelve (1 to 2048) - without dot counts - without black back - a4).pdf",
+        "bytes": 462811
+      },
+      {
+        "options": {
+          "black_back": "no",
+          "dot_counts": "no",
+          "number_bits": "12",
+          "paper_size": "letter"
+        },
+        "filename": "Binary Cards (Small) (Twelve (1 to 2048) - without dot counts - without black back - letter).pdf",
+        "bytes": 419191
+      }
+    ]
+  },
+  {
+    "slug": "binary-to-alphabet",
+    "name": "Binary to Alphabet",
+    "description": "<p>This resource will show you how to use binary numbers to represent letters.</p>",
+    "options": [
+      {
+        "name": "paper_size",
+        "label": "Paper Size",
+        "default": "a4",
+        "values": [
+          {
+            "value": "a4",
+            "label": "A4"
+          },
+          {
+            "value": "letter",
+            "label": "US Letter"
+          }
+        ]
+      },
+      {
+        "name": "worksheet_version",
+        "label": "Worksheet Version",
+        "default": "student",
+        "values": [
+          {
+            "value": "student",
+            "label": "Student"
+          },
+          {
+            "value": "teacher",
+            "label": "Teacher (solutions)"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "options": {
+          "paper_size": "a4",
+          "worksheet_version": "student"
+        },
+        "filename": "Binary to Alphabet (Student - a4).pdf",
+        "bytes": 12173
+      },
+      {
+        "options": {
+          "paper_size": "a4",
+          "worksheet_version": "teacher"
+        },
+        "filename": "Binary to Alphabet (Teacher (solutions) - a4).pdf",
+        "bytes": 13171
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "worksheet_version": "student"
+        },
+        "filename": "Binary to Alphabet (Student - letter).pdf",
+        "bytes": 12157
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "worksheet_version": "teacher"
+        },
+        "filename": "Binary to Alphabet (Teacher (solutions) - letter).pdf",
+        "bytes": 13158
+      }
+    ]
+  },
+  {
+    "slug": "binary-windows",
+    "name": "Binary Windows",
+    "description": "<p>This resource contains printouts for binary numbers activities.</p>\n<div class=\"alert alert-info\" role=\"alert\">\n  <p class=\"mb-1\">Note: This resource should be printed double sided on short edge.</p>\n</div>",
+    "options": [
+      {
+        "name": "dot_counts",
+        "label": "Display Dot Counts",
+        "default": "yes",
+        "values": [
+          {
+            "value": "yes",
+            "label": "Yes"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          }
+        ]
+      },
+      {
+        "name": "number_bits",
+        "label": "Number of Bits",
+        "default": "4",
+        "values": [
+          {
+            "value": "4",
+            "label": "Four (1 to 8)"
+          },
+          {
+            "value": "5",
+            "label": "Five (1 to 16)"
+          },
+          {
+            "value": "6",
+            "label": "Six (1 to 32)"
+          },
+          {
+            "value": "8",
+            "label": "Eight (1 to 128)"
+          }
+        ]
+      },
+      {
+        "name": "paper_size",
+        "label": "Paper Size",
+        "default": "a4",
+        "values": [
+          {
+            "value": "a4",
+            "label": "A4"
+          },
+          {
+            "value": "letter",
+            "label": "US Letter"
+          }
+        ]
+      },
+      {
+        "name": "value_type",
+        "label": "Value Representation",
+        "default": "binary",
+        "values": [
+          {
+            "value": "binary",
+            "label": "Binary (0 or 1)"
+          },
+          {
+            "value": "lightbulb",
+            "label": "Lightbulb (off or on)"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "options": {
+          "dot_counts": "yes",
+          "number_bits": "4",
+          "paper_size": "a4",
+          "value_type": "binary"
+        },
+        "filename": "Binary Windows (Four (1 to 8) - Binary (0 or 1) - with dot counts - a4).pdf",
+        "bytes": 120829
+      },
+      {
+        "options": {
+          "dot_counts": "yes",
+          "number_bits": "4",
+          "paper_size": "a4",
+          "value_type": "lightbulb"
+        },
+        "filename": "Binary Windows (Four (1 to 8) - Lightbulb (off or on) - with dot counts - a4).pdf",
+        "bytes": 373054
+      },
+      {
+        "options": {
+          "dot_counts": "yes",
+          "number_bits": "4",
+          "paper_size": "letter",
+          "value_type": "binary"
+        },
+        "filename": "Binary Windows (Four (1 to 8) - Binary (0 or 1) - with dot counts - letter).pdf",
+        "bytes": 113239
+      },
+      {
+        "options": {
+          "dot_counts": "yes",
+          "number_bits": "4",
+          "paper_size": "letter",
+          "value_type": "lightbulb"
+        },
+        "filename": "Binary Windows (Four (1 to 8) - Lightbulb (off or on) - with dot counts - letter).pdf",
+        "bytes": 342988
+      },
+      {
+        "options": {
+          "dot_counts": "yes",
+          "number_bits": "5",
+          "paper_size": "a4",
+          "value_type": "binary"
+        },
+        "filename": "Binary Windows (Five (1 to 16) - Binary (0 or 1) - with dot counts - a4).pdf",
+        "bytes": 153842
+      },
+      {
+        "options": {
+          "dot_counts": "yes",
+          "number_bits": "5",
+          "paper_size": "a4",
+          "value_type": "lightbulb"
+        },
+        "filename": "Binary Windows (Five (1 to 16) - Lightbulb (off or on) - with dot counts - a4).pdf",
+        "bytes": 384327
+      },
+      {
+        "options": {
+          "dot_counts": "yes",
+          "number_bits": "5",
+          "paper_size": "letter",
+          "value_type": "binary"
+        },
+        "filename": "Binary Windows (Five (1 to 16) - Binary (0 or 1) - with dot counts - letter).pdf",
+        "bytes": 143950
+      },
+      {
+        "options": {
+          "dot_counts": "yes",
+          "number_bits": "5",
+          "paper_size": "letter",
+          "value_type": "lightbulb"
+        },
+        "filename": "Binary Windows (Five (1 to 16) - Lightbulb (off or on) - with dot counts - letter).pdf",
+        "bytes": 353378
+      },
+      {
+        "options": {
+          "dot_counts": "yes",
+          "number_bits": "6",
+          "paper_size": "a4",
+          "value_type": "binary"
+        },
+        "filename": "Binary Windows (Six (1 to 32) - Binary (0 or 1) - with dot counts - a4).pdf",
+        "bytes": 189195
+      },
+      {
+        "options": {
+          "dot_counts": "yes",
+          "number_bits": "6",
+          "paper_size": "a4",
+          "value_type": "lightbulb"
+        },
+        "filename": "Binary Windows (Six (1 to 32) - Lightbulb (off or on) - with dot counts - a4).pdf",
+        "bytes": 402658
+      },
+      {
+        "options": {
+          "dot_counts": "yes",
+          "number_bits": "6",
+          "paper_size": "letter",
+          "value_type": "binary"
+        },
+        "filename": "Binary Windows (Six (1 to 32) - Binary (0 or 1) - with dot counts - letter).pdf",
+        "bytes": 177244
+      },
+      {
+        "options": {
+          "dot_counts": "yes",
+          "number_bits": "6",
+          "paper_size": "letter",
+          "value_type": "lightbulb"
+        },
+        "filename": "Binary Windows (Six (1 to 32) - Lightbulb (off or on) - with dot counts - letter).pdf",
+        "bytes": 370113
+      },
+      {
+        "options": {
+          "dot_counts": "yes",
+          "number_bits": "8",
+          "paper_size": "a4",
+          "value_type": "binary"
+        },
+        "filename": "Binary Windows (Eight (1 to 128) - Binary (0 or 1) - with dot counts - a4).pdf",
+        "bytes": 255457
+      },
+      {
+        "options": {
+          "dot_counts": "yes",
+          "number_bits": "8",
+          "paper_size": "a4",
+          "value_type": "lightbulb"
+        },
+        "filename": "Binary Windows (Eight (1 to 128) - Lightbulb (off or on) - with dot counts - a4).pdf",
+        "bytes": 435780
+      },
+      {
+        "options": {
+          "dot_counts": "yes",
+          "number_bits": "8",
+          "paper_size": "letter",
+          "value_type": "binary"
+        },
+        "filename": "Binary Windows (Eight (1 to 128) - Binary (0 or 1) - with dot counts - letter).pdf",
+        "bytes": 238063
+      },
+      {
+        "options": {
+          "dot_counts": "yes",
+          "number_bits": "8",
+          "paper_size": "letter",
+          "value_type": "lightbulb"
+        },
+        "filename": "Binary Windows (Eight (1 to 128) - Lightbulb (off or on) - with dot counts - letter).pdf",
+        "bytes": 399055
+      },
+      {
+        "options": {
+          "dot_counts": "no",
+          "number_bits": "4",
+          "paper_size": "a4",
+          "value_type": "binary"
+        },
+        "filename": "Binary Windows (Four (1 to 8) - Binary (0 or 1) - without dot counts - a4).pdf",
+        "bytes": 110504
+      },
+      {
+        "options": {
+          "dot_counts": "no",
+          "number_bits": "4",
+          "paper_size": "a4",
+          "value_type": "lightbulb"
+        },
+        "filename": "Binary Windows (Four (1 to 8) - Lightbulb (off or on) - without dot counts - a4).pdf",
+        "bytes": 362644
+      },
+      {
+        "options": {
+          "dot_counts": "no",
+          "number_bits": "4",
+          "paper_size": "letter",
+          "value_type": "binary"
+        },
+        "filename": "Binary Windows (Four (1 to 8) - Binary (0 or 1) - without dot counts - letter).pdf",
+        "bytes": 103509
+      },
+      {
+        "options": {
+          "dot_counts": "no",
+          "number_bits": "4",
+          "paper_size": "letter",
+          "value_type": "lightbulb"
+        },
+        "filename": "Binary Windows (Four (1 to 8) - Lightbulb (off or on) - without dot counts - letter).pdf",
+        "bytes": 333564
+      },
+      {
+        "options": {
+          "dot_counts": "no",
+          "number_bits": "5",
+          "paper_size": "a4",
+          "value_type": "binary"
+        },
+        "filename": "Binary Windows (Five (1 to 16) - Binary (0 or 1) - without dot counts - a4).pdf",
+        "bytes": 139029
+      },
+      {
+        "options": {
+          "dot_counts": "no",
+          "number_bits": "5",
+          "paper_size": "a4",
+          "value_type": "lightbulb"
+        },
+        "filename": "Binary Windows (Five (1 to 16) - Lightbulb (off or on) - without dot counts - a4).pdf",
+        "bytes": 369478
+      },
+      {
+        "options": {
+          "dot_counts": "no",
+          "number_bits": "5",
+          "paper_size": "letter",
+          "value_type": "binary"
+        },
+        "filename": "Binary Windows (Five (1 to 16) - Binary (0 or 1) - without dot counts - letter).pdf",
+        "bytes": 130659
+      },
+      {
+        "options": {
+          "dot_counts": "no",
+          "number_bits": "5",
+          "paper_size": "letter",
+          "value_type": "lightbulb"
+        },
+        "filename": "Binary Windows (Five (1 to 16) - Lightbulb (off or on) - without dot counts - letter).pdf",
+        "bytes": 339924
+      },
+      {
+        "options": {
+          "dot_counts": "no",
+          "number_bits": "6",
+          "paper_size": "a4",
+          "value_type": "binary"
+        },
+        "filename": "Binary Windows (Six (1 to 32) - Binary (0 or 1) - without dot counts - a4).pdf",
+        "bytes": 168543
+      },
+      {
+        "options": {
+          "dot_counts": "no",
+          "number_bits": "6",
+          "paper_size": "a4",
+          "value_type": "lightbulb"
+        },
+        "filename": "Binary Windows (Six (1 to 32) - Lightbulb (off or on) - without dot counts - a4).pdf",
+        "bytes": 380979
+      },
+      {
+        "options": {
+          "dot_counts": "no",
+          "number_bits": "6",
+          "paper_size": "letter",
+          "value_type": "binary"
+        },
+        "filename": "Binary Windows (Six (1 to 32) - Binary (0 or 1) - without dot counts - letter).pdf",
+        "bytes": 158623
+      },
+      {
+        "options": {
+          "dot_counts": "no",
+          "number_bits": "6",
+          "paper_size": "letter",
+          "value_type": "lightbulb"
+        },
+        "filename": "Binary Windows (Six (1 to 32) - Lightbulb (off or on) - without dot counts - letter).pdf",
+        "bytes": 350650
+      },
+      {
+        "options": {
+          "dot_counts": "no",
+          "number_bits": "8",
+          "paper_size": "a4",
+          "value_type": "binary"
+        },
+        "filename": "Binary Windows (Eight (1 to 128) - Binary (0 or 1) - without dot counts - a4).pdf",
+        "bytes": 224549
+      },
+      {
+        "options": {
+          "dot_counts": "no",
+          "number_bits": "8",
+          "paper_size": "a4",
+          "value_type": "lightbulb"
+        },
+        "filename": "Binary Windows (Eight (1 to 128) - Lightbulb (off or on) - without dot counts - a4).pdf",
+        "bytes": 403498
+      },
+      {
+        "options": {
+          "dot_counts": "no",
+          "number_bits": "8",
+          "paper_size": "letter",
+          "value_type": "binary"
+        },
+        "filename": "Binary Windows (Eight (1 to 128) - Binary (0 or 1) - without dot counts - letter).pdf",
+        "bytes": 208726
+      },
+      {
+        "options": {
+          "dot_counts": "no",
+          "number_bits": "8",
+          "paper_size": "letter",
+          "value_type": "lightbulb"
+        },
+        "filename": "Binary Windows (Eight (1 to 128) - Lightbulb (off or on) - without dot counts - letter).pdf",
+        "bytes": 369687
+      }
+    ]
+  }
+]

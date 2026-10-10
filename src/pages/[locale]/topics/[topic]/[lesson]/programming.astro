@@ -1,0 +1,50 @@
+---
+import Page from "../../../../../layouts/Page.astro";
+import type { Lesson, Locale, Topic } from "../../../../../lib/content";
+import { lessonCrumbs, lessonPaths } from "../../../../../lib/paths";
+import { challengeUrl, editorLessonUrl } from "../../../../../lib/urls";
+
+export const getStaticPaths = () =>
+  lessonPaths().filter(({ props }) => props.lesson.challenges.length > 0);
+
+const locale = Astro.params.locale as Locale;
+const { topic, lesson } = Astro.props as { topic: Topic; lesson: Lesson };
+---
+
+<Page
+  {locale}
+  title="Programming challenges"
+  breadcrumbs={lessonCrumbs(locale, topic, lesson)}
+>
+  <p>
+    Programming challenges for <strong>{lesson.title}</strong>. Students can
+    write and test their Python in the browser in{" "}
+    <a href={editorLessonUrl(locale, lesson)}>Plugging it in</a>.
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Number</th>
+        <th>Challenge</th>
+        <th>Level</th>
+        <th>Languages</th>
+      </tr>
+    </thead>
+    <tbody>
+      {lesson.challenges.map((challenge) => (
+        <tr>
+          <td>
+            {challenge.set}.{challenge.number}
+          </td>
+          <td>
+            <a href={challengeUrl(locale, challenge)}>{challenge.title}</a>
+          </td>
+          <td>{challenge.difficulty.name}</td>
+          <td>
+            {challenge.languages.map((language) => language.name).join(", ")}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</Page>

@@ -1,0 +1,25 @@
+---
+import YouTubeEmbed from "astro-theme-university/components/YouTubeEmbed.astro";
+
+interface Props {
+  url: string;
+}
+
+const { url } = Astro.props;
+const youtube =
+  /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([\w-]+)/.exec(url)?.[1];
+const vimeo = /vimeo\.com\/(?:video\/)?(\d+)/.exec(url)?.[1];
+if (!youtube && !vimeo) throw new Error(`unsupported video host: ${url}`);
+---
+
+{youtube ? (
+  <YouTubeEmbed id={youtube} title="Video" />
+) : (
+  <iframe
+    class="embed embed--video"
+    src={`https://player.vimeo.com/video/${vimeo}`}
+    title="Video"
+    loading="lazy"
+    allowfullscreen
+  />
+)}

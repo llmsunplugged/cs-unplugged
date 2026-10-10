@@ -1,0 +1,97 @@
+---
+import Doc from "../../../../../../components/Doc.astro";
+import Outcomes from "../../../../../../components/Outcomes.astro";
+import Page from "../../../../../../layouts/Page.astro";
+import {
+  type Challenge,
+  docId,
+  lessonsOf,
+  type Locale,
+  type Topic,
+} from "../../../../../../lib/content";
+import { topicCrumbs, topicPaths } from "../../../../../../lib/paths";
+import { editorUrl, lessonUrl, solutionUrl } from "../../../../../../lib/urls";
+
+export const getStaticPaths = () =>
+  topicPaths().flatMap(({ params, props: { topic } }) =>
+    topic.challenges.map((challenge) => ({
+      params: { ...params, challenge: challenge.slug },
+      props: { topic, challenge },
+    })),
+  );
+
+const locale = Astro.params.locale as Locale;
+const { topic, challenge } = Astro.props as {
+  topic: Topic;
+  challenge: Challenge;
+};
+const dir = `${topic.slug}/programming-challenges/${challenge.slug}`;
+const lessons = lessonsOf(topic, challenge);
+---
+
+<Page
+  {locale}
+  title={challenge.title}
+  kind="Programming challenge"
+  breadcrumbs={topicCrumbs(locale, topic)}
+>
+  <p data-pagefind-ignore>
+    <span class="difficulty">Challenge level: {challenge.difficulty.name}</span>
+  </p>
+  {lessons.length > 0 && (
+    <p data-pagefind-ignore>
+      This programming challenge is linked to:{" "}
+      {lessons.map((lesson) => (
+        <a href={lessonUrl(locale, lesson)}>
+          Challenge {challenge.set}.{challenge.number} for {lesson.title}
+        </a>
+      ))}
+    </p>
+  )}
+  <Outcomes outcomes={challenge.outcomes} />
+  <Doc {locale} file={`${dir}/${challenge.slug}`} />
+  <Doc {locale} file={`${dir}/testing-examples`} />
+  {challenge.hasExtraChallenge && (
+    <>
+      <h2>Extra challenge</h2>
+      <Doc {locale} file={`${dir}/extra-challenge`} />
+    </>
+  )}
+
+  <h2>Languages</h2>
+  {challenge.languages.map((language) => (
+    <details class="panel">
+      <summary>
+        <strong>{language.name}</strong>
+      </summary>
+      <div class="panel__body">
+        {language.slug === "python" && lessons[0] && (
+          <p>
+            <a href={editorUrl(locale, lessons[0], challenge, "python")}>
+              Try this challenge out in Plugging it in
+            </a>
+          </p>
+        )}
+        <h3>What it should look like</h3>
+        <Doc {locale} file={`${dir}/${language.slug}-expected`} />
+        {docId(locale, `${dir}/${language.slug}-hints`) && (
+          <details class="panel panel--help">
+            <summary>
+              <strong>Hints</strong>
+            </summary>
+            <div class="panel__body">
+              <Doc {locale} file={`${dir}/${language.slug}-hints`} />
+            </div>
+          </details>
+        )}
+        {docId(locale, `${dir}/${language.slug}-solution`) && (
+          <p>
+            <a href={solutionUrl(locale, challenge, language.slug)}>
+              Show {language.name} solution
+            </a>
+          </p>
+        )}
+      </div>
+    </details>
+  ))}
+</Page>

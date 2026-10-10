@@ -1,0 +1,20 @@
+---
+interface Props {
+  src: string;
+}
+
+const { src } = Astro.props;
+const title = src.includes("scratch.mit.edu")
+  ? "Scratch project"
+  : "Embedded content";
+---
+
+<iframe
+  class="embed"
+  {src}
+  {title}
+  width="485"
+  height="402"
+  loading="lazy"
+  allowfullscreen
+></iframe>

@@ -1,0 +1,50 @@
+---
+import Page from "../../../layouts/Page.astro";
+import { getTopics, type Locale } from "../../../lib/content";
+import { localePaths } from "../../../lib/paths";
+import { integrationUrl, topicUrl, url } from "../../../lib/urls";
+
+export const getStaticPaths = localePaths;
+
+const locale = Astro.params.locale as Locale;
+const topics = getTopics(locale);
+---
+
+<Page
+  {locale}
+  title="Curriculum integrations"
+  breadcrumbs={[{ text: "Topics", href: url(locale, "topics") }]}
+>
+  <table>
+    <thead>
+      <tr>
+        <th>Topic</th>
+        <th>Activity</th>
+        <th>Curriculum areas</th>
+      </tr>
+    </thead>
+    <tbody>
+      {topics.flatMap((topic) =>
+        topic.integrations.map((integration) => (
+          <tr>
+            <td>
+              <a href={topicUrl(locale, topic.slug)}>{topic.title}</a>
+            </td>
+            <td>
+              <a href={integrationUrl(locale, integration)}>
+                {integration.title}
+              </a>
+            </td>
+            <td>
+              {integration.areas.map((area) => (
+                <span class:list={["badge", `badge--${area.colour}`]}>
+                  {area.name}
+                </span>
+              ))}
+            </td>
+          </tr>
+        )),
+      )}
+    </tbody>
+  </table>
+</Page>
