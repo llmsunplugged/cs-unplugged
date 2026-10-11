@@ -55,6 +55,12 @@ describe("vertoToMdx", () => {
     );
   });
 
+  it("resolves the what's-it-all-about route", () => {
+    expect(
+      vertoToMdx("[a]('topics:topic_whats_it_all_about' 'error-detection-and-correction')\n").mdx,
+    ).toBe("[a](/en/topics/error-detection-and-correction/whats-it-all-about/)\n");
+  });
+
   it("refuses a tag it does not know", () => {
     expect(() => vertoToMdx('{boxed-text type="x"}\n')).toThrow(/unknown verto tag/);
   });

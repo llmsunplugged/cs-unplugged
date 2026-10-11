@@ -17,6 +17,7 @@ const PANEL_TYPE_FIXES: Record<string, string> = { teachering: "teaching" };
 const NAMED_ROUTES: Record<string, (...args: string[]) => string> = {
   "resources:resource": (slug) => `/en/resources/${slug}/`,
   "topics:topic": (topic) => `/en/topics/${topic}/`,
+  "topics:topic_whats_it_all_about": (topic) => `/en/topics/${topic}/whats-it-all-about/`,
   "topics:lesson": (topic, lesson) => `/en/topics/${topic}/${lesson}/`,
   "topics:programming_challenge": (topic, challenge) =>
     `/en/topics/${TOPIC_RENAMES[topic!] ?? topic}/programming/${challenge}/`,
