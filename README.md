@@ -8,9 +8,9 @@ doing the work of the Django, Postgres and Jobe services of
 [uccser/cs-unplugged](https://github.com/uccser/cs-unplugged) with files in git
 and a build. The live site remains [www.csunplugged.org](https://www.csunplugged.org).
 
-This is a spike: all seven topics, in English. The at-home section is ported
-(`pnpm run port:at-home <upstream csunplugged dir>`; its challenges are checked in
-the browser). The at-a-distance and general pages (about, principles, and so on) are not ported yet.
+This is a spike of the whole site, in English: the seven topics, the at-home
+activities, the at-a-distance lessons and their slide decks, and the general
+pages.
 
 ## Commands
 
@@ -61,6 +61,18 @@ The script (`scripts/port-topic.ts`) copies the topic's structure YAML and test
 cases, converts its Markdown to MDX and copies the images it uses. It stops on
 any verto tag it does not know. Re-running it overwrites the topic, so port
 first and edit afterwards.
+
+## At a distance
+
+```bash
+pnpm run port:at-a-distance <path to uccser/cs-unplugged>/csunplugged
+pnpm run pdfs:at-a-distance   # against `pnpm run preview`; writes out/slides/
+```
+
+The port script also converts the nine reveal.js decks from Django templates to
+HTML fragments (`src/content/en/at-a-distance/<lesson>/slides.html`). The slides
+and speaker-notes PDFs go to the printables bucket: upload `out/slides/` to
+`<bucket>/slides/`.
 
 ## Printables
 
