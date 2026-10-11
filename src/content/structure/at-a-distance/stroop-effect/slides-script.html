@@ -1,0 +1,55 @@
+<script>
+    var timers = {
+        1: {
+            limit: 20,
+        },
+        2: {
+            limit: 20,
+        },
+    };
+
+    document.addEventListener("DOMContentLoaded", function(event) {
+        Reveal.on( 'slidechanged', event => {
+            if ("timer" in event.currentSlide.dataset) {
+                var id = event.currentSlide.dataset.timer;
+                if (timers[id].timer) {
+                    stopTimer(id);
+                }
+                startTimer(event.currentSlide.dataset.timer);
+            }
+        });
+    });
+
+    function startTimer(id) {
+        timers[id].time = 0;
+        timers[id].element_value = document.querySelector(`#timer-${id} > .r-timer-value`);
+        timers[id].element_unit = document.querySelector(`#timer-${id} > .r-timer-unit`);
+        displayTime(timers[id]);
+        timers[id].timer = setInterval(() => {
+            timers[id].time = timers[id].time += 1;
+            displayTime(timers[id]);
+            if (timers[id].time > timers[id].limit) {
+                clearInterval(timers[id].timer);
+            }
+        }, 1000);
+    }
+
+    function displayTime(timer) {
+        if (timer.time == 1) {
+            var unit = "second<span class='r-hidden'>s</span>";
+        } else {
+            var unit = "seconds";
+        }
+        if (timer.time > timer.limit ) {
+            var time = `${timer.limit}+`;
+        } else {
+            var time = timer.time;
+        }
+        timer.element_value.innerHTML = time;
+        timer.element_unit.innerHTML = unit;
+    }
+
+    function stopTimer(id) {
+        clearInterval(timers[id].timer);
+    }
+</script>

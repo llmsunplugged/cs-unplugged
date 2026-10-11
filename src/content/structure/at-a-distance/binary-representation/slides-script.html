@@ -1,0 +1,17 @@
+<script>
+    var word_animation;
+
+    document.addEventListener("DOMContentLoaded", function(event) {
+        word_animation = document.getElementById('binary-digit-word-animation');
+        Reveal.on('ready', checkWordAnimation);
+        Reveal.on('slidechanged', checkWordAnimation);
+    });
+
+    function checkWordAnimation(event) {
+        if ('customAnimation' in event.currentSlide.dataset) {
+            word_animation.classList.add('animate');
+        } else {
+            word_animation.classList.remove('animate');
+        }
+    }
+</script>
