@@ -1,0 +1,52 @@
+---
+import { Image } from "astro:assets";
+import Card from "astro-theme-university/components/Card.astro";
+import CardGrid from "astro-theme-university/components/CardGrid.astro";
+import Doc from "../../../components/Doc.astro";
+import Page from "../../../layouts/Page.astro";
+import {
+  activityChallengesUrl,
+  activityUrl,
+  getActivities,
+} from "../../../lib/at-home";
+import type { Locale } from "../../../lib/content";
+import { image } from "../../../lib/images";
+import { localePaths } from "../../../lib/paths";
+
+export const getStaticPaths = localePaths;
+
+const locale = Astro.params.locale as Locale;
+---
+
+<Page
+  {locale}
+  title="CS Unplugged at home"
+  description="Try something different away from the screen"
+>
+  <div class="at-home-intro">
+    <Image src={image("img/topics/exercise-2.png")} alt="" />
+    <div class="lead">
+      <Doc {locale} file="at-home/index" />
+    </div>
+    <Image src={image("img/topics/searching-algorithms-icon.png")} alt="" />
+  </div>
+  <CardGrid columns={3}>
+    {getActivities(locale).map((activity) => (
+      <Card
+        headingLevel="h2"
+        title={activity.title}
+        href={activityUrl(locale, activity.slug)}
+        image={image(activity.icon)}
+        imageAlt=""
+      >
+        {activity.challenges.length > 0 && (
+          <Fragment slot="actions">
+            <a href={activityChallengesUrl(locale, activity.slug)}>
+              Arnold's Challenges
+            </a>
+          </Fragment>
+        )}
+      </Card>
+    ))}
+  </CardGrid>
+</Page>

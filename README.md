@@ -8,8 +8,9 @@ doing the work of the Django, Postgres and Jobe services of
 [uccser/cs-unplugged](https://github.com/uccser/cs-unplugged) with files in git
 and a build. The live site remains [www.csunplugged.org](https://www.csunplugged.org).
 
-This is a spike: all seven topics, in English. The at-home, at-a-distance and
-general pages (about, principles, and so on) are not ported yet.
+This is a spike: all seven topics, in English. The at-home section is ported
+(`pnpm run port:at-home <upstream csunplugged dir>`; its challenges are checked in
+the browser). The at-a-distance and general pages (about, principles, and so on) are not ported yet.
 
 ## Commands
 

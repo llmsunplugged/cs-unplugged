@@ -1,0 +1,110 @@
+---
+import { Image } from "astro:assets";
+import Doc from "../../../../components/Doc.astro";
+import Page from "../../../../layouts/Page.astro";
+import {
+  type Activity,
+  activityChallengesUrl,
+  activityDoc,
+  activityPaths,
+  atHomeUrl,
+} from "../../../../lib/at-home";
+import type { Locale } from "../../../../lib/content";
+import { image } from "../../../../lib/images";
+
+export const getStaticPaths = activityPaths;
+
+const locale = Astro.params.locale as Locale;
+const { activity } = Astro.props as { activity: Activity };
+const { sections } = activity;
+const doc = (file: string) => activityDoc(activity.slug, file);
+
+const contents = [
+  { id: "activity-steps", text: "Activity steps" },
+  sections["inside-the-computer"] && {
+    id: "inside-the-computer",
+    text: "Inside the computer",
+  },
+  sections.project && { id: "project", text: "Project" },
+  activity.challenges.length > 0 && {
+    id: "challenges",
+    text: "Arnold's challenges",
+  },
+  sections["more-information"] && {
+    id: "more-information",
+    text: "More information",
+  },
+].filter((entry) => entry !== false);
+---
+
+<Page
+  {locale}
+  title={activity.title}
+  kind="At home activity"
+  breadcrumbs={[{ text: "At home", href: atHomeUrl(locale) }]}
+>
+  <nav class="contents" aria-labelledby="contents-heading" data-pagefind-ignore>
+    <h2 id="contents-heading">Table of contents</h2>
+    <ul>
+      {contents.map((entry) => (
+        <li>
+          <a href={`#${entry.id}`}>{entry.text}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <Doc {locale} file={doc("introduction")} />
+
+  <h2 id="activity-steps">Activity steps</h2>
+  <ol class="steps">
+    {activity.steps.map((step, index) => (
+      <li class="step">
+        <h3>Step {index + 1}</h3>
+        <Image
+          src={image(step.image)}
+          alt={step.imageDescription}
+          class="step__image"
+        />
+        {step.says && <blockquote class="speech-bubble" set:html={step.says} />}
+        {step.commentary && <p set:html={step.commentary} />}
+      </li>
+    ))}
+  </ol>
+  {sections["activity-extra-information"] && (
+    <Doc {locale} file={doc("activity-extra-information")} />
+  )}
+
+  {sections["inside-the-computer"] && (
+    <>
+      <h2 id="inside-the-computer">Inside the computer</h2>
+      <Doc {locale} file={doc("inside-the-computer")} />
+    </>
+  )}
+
+  {sections.project && (
+    <>
+      <h2 id="project">Project</h2>
+      <Doc {locale} file={doc("project")} />
+    </>
+  )}
+
+  {activity.challenges.length > 0 && (
+    <>
+      <h2 id="challenges">Arnold's challenges</h2>
+      <p>Click here to view Arnold's challenges:</p>
+      <p>
+        <a class="button" href={activityChallengesUrl(locale, activity.slug)}>
+          Arnold's Challenges
+        </a>
+      </p>
+    </>
+  )}
+
+  {sections["more-information"] && (
+    <>
+      <h2 id="more-information">More information</h2>
+      <Doc {locale} file={doc("more-information")} />
+    </>
+  )}
+</Page>

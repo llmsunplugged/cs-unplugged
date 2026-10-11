@@ -1,0 +1,82 @@
+---
+import { Image } from "astro:assets";
+import Doc from "../../../../components/Doc.astro";
+import Page from "../../../../layouts/Page.astro";
+import {
+  type Activity,
+  activityUrl,
+  atHomeUrl,
+  challengePaths,
+} from "../../../../lib/at-home";
+import type { Locale } from "../../../../lib/content";
+import { image } from "../../../../lib/images";
+
+export const getStaticPaths = challengePaths;
+
+const locale = Astro.params.locale as Locale;
+const { activity } = Astro.props as { activity: Activity };
+---
+
+<Page
+  {locale}
+  title={activity.title}
+  description="Arnold's Challenges"
+  breadcrumbs={[
+    { text: "At home", href: atHomeUrl(locale) },
+    { text: activity.title, href: activityUrl(locale, activity.slug) },
+  ]}
+>
+  <Doc {locale} file="at-home/challenges-intro" />
+
+  <h2 id="challenges">Challenges</h2>
+  <ol class="challenges" data-activity={activity.slug}>
+    {activity.challenges.map((challenge) => (
+      <li class="challenge" id={`challenge-${challenge.number}`}>
+        <h3>{challenge.title}</h3>
+        <p>{challenge.question}</p>
+        {challenge.image && (
+          <Image
+            src={image(challenge.image)}
+            alt={challenge.imageDescription}
+            class="challenge__image"
+          />
+        )}
+        {challenge.answer !== undefined && (
+          <form
+            class="challenge__form"
+            data-number={challenge.number}
+            data-answer={challenge.answer}
+            novalidate
+            hidden
+          >
+            <label for={`challenge-user-input-${challenge.number}`}>
+              Your answer
+            </label>
+            <input
+              id={`challenge-user-input-${challenge.number}`}
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="Enter your answer here"
+              aria-describedby={`challenge-feedback-${challenge.number}`}
+            />
+            <button type="submit">Submit answer</button>
+            <p
+              id={`challenge-feedback-${challenge.number}`}
+              class="challenge__feedback"
+              role="status"
+            />
+          </form>
+        )}
+      </li>
+    ))}
+  </ol>
+  <noscript>
+    <p>Your browser needs JavaScript on to check your answers.</p>
+  </noscript>
+</Page>
+
+<script>
+  import "../../../../scripts/at-home-challenges.ts";
+</script>

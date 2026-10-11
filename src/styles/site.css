@@ -174,3 +174,146 @@ pre.scratchblocks {
   flex: none;
   border: 1px solid color-mix(in oklab, currentcolor 20%, transparent);
 }
+
+/* CS Unplugged at home */
+
+.at-home-intro {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin-block-end: 2rem;
+}
+
+.at-home-intro img {
+  width: 8rem;
+  height: auto;
+  margin-inline: auto;
+}
+
+@media (width >= 48rem) {
+  .at-home-intro {
+    grid-template-columns: 8rem 1fr 8rem;
+  }
+}
+
+.contents ul {
+  columns: 2 14rem;
+}
+
+.steps {
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  margin-block-end: 1.5rem;
+  padding-block-end: 1rem;
+  border-block-end: 1px solid color-mix(in oklab, currentcolor 20%, transparent);
+}
+
+.step__image {
+  display: block;
+  max-width: min(100%, 40rem);
+  height: auto;
+  margin-block: 0.5rem 1rem;
+  border-radius: 0.25rem;
+}
+
+.speech-bubble {
+  position: relative;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--at-tertiary);
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--at-tertiary) 8%, transparent);
+  font-size: 1.125em;
+}
+
+.speech-bubble > :first-child {
+  margin-block-start: 0;
+}
+
+.speech-bubble > :last-child {
+  margin-block-end: 0;
+}
+
+.challenges {
+  padding: 0;
+  list-style: none;
+}
+
+.challenge {
+  margin-block-end: 1.5rem;
+  padding: 0.25rem 1rem 1rem;
+  border: 1px solid color-mix(in oklab, currentcolor 25%, transparent);
+  border-radius: 0.25rem;
+}
+
+.challenge__image {
+  display: block;
+  max-width: min(100%, 32rem);
+  height: auto;
+  margin-block: 0.5rem 1rem;
+}
+
+.challenge__form input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 24rem;
+  margin-block: 0.25rem 0.75rem;
+  padding: 0.5rem;
+  border: 2px solid currentcolor;
+  border-radius: 0.25rem;
+  font: inherit;
+}
+
+.challenge__form[data-state="correct"] input {
+  border-color: var(--csu-ct-algorithm);
+}
+
+.challenge__form[data-state="incorrect"] input,
+.challenge__form[data-state="empty"] input {
+  border-color: var(--at-primary);
+}
+
+.challenge__feedback {
+  min-height: 1.5em;
+  margin-block: 0.5rem 0;
+  font-weight: bold;
+}
+
+.challenge__form[data-state="correct"] .challenge__feedback {
+  color: var(--csu-ct-algorithm);
+}
+
+.challenge__form[data-state="incorrect"] .challenge__feedback,
+.challenge__form[data-state="empty"] .challenge__feedback {
+  color: var(--at-primary);
+}
+
+.at-card-actions a {
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.25rem;
+  background: Canvas;
+}
+
+.button,
+.challenge__form button {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--at-primary);
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--at-primary);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover,
+.challenge__form button:hover {
+  background: var(--at-primary);
+  color: white;
+}

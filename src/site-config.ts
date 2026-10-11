@@ -15,6 +15,7 @@ export const siteConfig = (locale: Locale) =>
       { text: "Topics", href: url(locale, "topics") },
       { text: "Printables", href: url(locale, "resources") },
       { text: "Plugging it in", href: url(locale, "plugging-it-in") },
+      { text: "At home", href: url(locale, "at-home") },
       { text: "Search", href: url(locale, "search") },
     ],
     licence: "CC-BY-SA-4.0",
