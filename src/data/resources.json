@@ -1,5 +1,114 @@
 [
   {
+    "slug": "arrows",
+    "name": "Arrows",
+    "description": "<p>This resource contains different arrows for Kidbots activities.</p>",
+    "options": [
+      {
+        "name": "paper_size",
+        "label": "Paper Size",
+        "default": "a4",
+        "values": [
+          {
+            "value": "a4",
+            "label": "A4"
+          },
+          {
+            "value": "letter",
+            "label": "US Letter"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "options": {
+          "paper_size": "a4"
+        },
+        "filename": "Arrows (a4).pdf",
+        "bytes": 275051
+      },
+      {
+        "options": {
+          "paper_size": "letter"
+        },
+        "filename": "Arrows (letter).pdf",
+        "bytes": 254009
+      }
+    ]
+  },
+  {
+    "slug": "barcode-checksum-poster",
+    "name": "Barcode Checksum Poster",
+    "description": "<p>This resource is a poster showing how to calculate the checksum for a 12 or 13 digit barcode.</p>",
+    "options": [
+      {
+        "name": "barcode_length",
+        "label": "Barcode length",
+        "default": "12",
+        "values": [
+          {
+            "value": "12",
+            "label": "12 digits"
+          },
+          {
+            "value": "13",
+            "label": "13 digits"
+          }
+        ]
+      },
+      {
+        "name": "paper_size",
+        "label": "Paper Size",
+        "default": "a4",
+        "values": [
+          {
+            "value": "a4",
+            "label": "A4"
+          },
+          {
+            "value": "letter",
+            "label": "US Letter"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "options": {
+          "barcode_length": "12",
+          "paper_size": "a4"
+        },
+        "filename": "Barcode Checksum Poster (12 digits - a4).pdf",
+        "bytes": 318223
+      },
+      {
+        "options": {
+          "barcode_length": "12",
+          "paper_size": "letter"
+        },
+        "filename": "Barcode Checksum Poster (12 digits - letter).pdf",
+        "bytes": 295107
+      },
+      {
+        "options": {
+          "barcode_length": "13",
+          "paper_size": "a4"
+        },
+        "filename": "Barcode Checksum Poster (13 digits - a4).pdf",
+        "bytes": 318409
+      },
+      {
+        "options": {
+          "barcode_length": "13",
+          "paper_size": "letter"
+        },
+        "filename": "Barcode Checksum Poster (13 digits - letter).pdf",
+        "bytes": 295386
+      }
+    ]
+  },
+  {
     "slug": "binary-cards",
     "name": "Binary Cards",
     "description": "<p>This resource contains printouts for binary numbers activities.</p>",
@@ -58,7 +167,7 @@
           "paper_size": "a4"
         },
         "filename": "Binary Cards (with numbers - with black back - a4).pdf",
-        "bytes": 664846
+        "bytes": 665640
       },
       {
         "options": {
@@ -67,7 +176,7 @@
           "paper_size": "letter"
         },
         "filename": "Binary Cards (with numbers - with black back - letter).pdf",
-        "bytes": 614108
+        "bytes": 614880
       },
       {
         "options": {
@@ -76,7 +185,7 @@
           "paper_size": "a4"
         },
         "filename": "Binary Cards (without numbers - with black back - a4).pdf",
-        "bytes": 366146
+        "bytes": 366875
       },
       {
         "options": {
@@ -85,7 +194,7 @@
           "paper_size": "letter"
         },
         "filename": "Binary Cards (without numbers - with black back - letter).pdf",
-        "bytes": 337247
+        "bytes": 338052
       },
       {
         "options": {
@@ -94,7 +203,7 @@
           "paper_size": "a4"
         },
         "filename": "Binary Cards (with numbers - without black back - a4).pdf",
-        "bytes": 656248
+        "bytes": 656639
       },
       {
         "options": {
@@ -103,7 +212,7 @@
           "paper_size": "letter"
         },
         "filename": "Binary Cards (with numbers - without black back - letter).pdf",
-        "bytes": 606164
+        "bytes": 606553
       },
       {
         "options": {
@@ -112,7 +221,7 @@
           "paper_size": "a4"
         },
         "filename": "Binary Cards (without numbers - without black back - a4).pdf",
-        "bytes": 357102
+        "bytes": 357463
       },
       {
         "options": {
@@ -121,7 +230,7 @@
           "paper_size": "letter"
         },
         "filename": "Binary Cards (without numbers - without black back - letter).pdf",
-        "bytes": 328942
+        "bytes": 329338
       }
     ]
   },
@@ -204,7 +313,7 @@
           "paper_size": "a4"
         },
         "filename": "Binary Cards (Small) (Four (1 to 8) - with dot counts - with black back - a4).pdf",
-        "bytes": 49900
+        "bytes": 49987
       },
       {
         "options": {
@@ -214,7 +323,7 @@
           "paper_size": "letter"
         },
         "filename": "Binary Cards (Small) (Four (1 to 8) - with dot counts - with black back - letter).pdf",
-        "bytes": 44989
+        "bytes": 45085
       },
       {
         "options": {
@@ -224,7 +333,7 @@
           "paper_size": "a4"
         },
         "filename": "Binary Cards (Small) (Eight (1 to 128) - with dot counts - with black back - a4).pdf",
-        "bytes": 157745
+        "bytes": 157919
       },
       {
         "options": {
@@ -234,7 +343,7 @@
           "paper_size": "letter"
         },
         "filename": "Binary Cards (Small) (Eight (1 to 128) - with dot counts - with black back - letter).pdf",
-        "bytes": 142788
+        "bytes": 142981
       },
       {
         "options": {
@@ -244,7 +353,7 @@
           "paper_size": "a4"
         },
         "filename": "Binary Cards (Small) (Twelve (1 to 2048) - with dot counts - with black back - a4).pdf",
-        "bytes": 501753
+        "bytes": 502014
       },
       {
         "options": {
@@ -254,7 +363,7 @@
           "paper_size": "letter"
         },
         "filename": "Binary Cards (Small) (Twelve (1 to 2048) - with dot counts - with black back - letter).pdf",
-        "bytes": 455305
+        "bytes": 455593
       },
       {
         "options": {
@@ -264,7 +373,7 @@
           "paper_size": "a4"
         },
         "filename": "Binary Cards (Small) (Four (1 to 8) - without dot counts - with black back - a4).pdf",
-        "bytes": 44817
+        "bytes": 44907
       },
       {
         "options": {
@@ -274,7 +383,7 @@
           "paper_size": "letter"
         },
         "filename": "Binary Cards (Small) (Four (1 to 8) - without dot counts - with black back - letter).pdf",
-        "bytes": 40163
+        "bytes": 40259
       },
       {
         "options": {
@@ -284,7 +393,7 @@
           "paper_size": "a4"
         },
         "filename": "Binary Cards (Small) (Eight (1 to 128) - without dot counts - with black back - a4).pdf",
-        "bytes": 142273
+        "bytes": 142449
       },
       {
         "options": {
@@ -294,7 +403,7 @@
           "paper_size": "letter"
         },
         "filename": "Binary Cards (Small) (Eight (1 to 128) - without dot counts - with black back - letter).pdf",
-        "bytes": 127915
+        "bytes": 128105
       },
       {
         "options": {
@@ -304,7 +413,7 @@
           "paper_size": "a4"
         },
         "filename": "Binary Cards (Small) (Twelve (1 to 2048) - without dot counts - with black back - a4).pdf",
-        "bytes": 470508
+        "bytes": 470773
       },
       {
         "options": {
@@ -314,7 +423,7 @@
           "paper_size": "letter"
         },
         "filename": "Binary Cards (Small) (Twelve (1 to 2048) - without dot counts - with black back - letter).pdf",
-        "bytes": 426094
+        "bytes": 426382
       },
       {
         "options": {
@@ -324,7 +433,7 @@
           "paper_size": "a4"
         },
         "filename": "Binary Cards (Small) (Four (1 to 8) - with dot counts - without black back - a4).pdf",
-        "bytes": 43084
+        "bytes": 43130
       },
       {
         "options": {
@@ -334,7 +443,7 @@
           "paper_size": "letter"
         },
         "filename": "Binary Cards (Small) (Four (1 to 8) - with dot counts - without black back - letter).pdf",
-        "bytes": 38972
+        "bytes": 39019
       },
       {
         "options": {
@@ -344,7 +453,7 @@
           "paper_size": "a4"
         },
         "filename": "Binary Cards (Small) (Eight (1 to 128) - with dot counts - without black back - a4).pdf",
-        "bytes": 150493
+        "bytes": 150586
       },
       {
         "options": {
@@ -354,7 +463,7 @@
           "paper_size": "letter"
         },
         "filename": "Binary Cards (Small) (Eight (1 to 128) - with dot counts - without black back - letter).pdf",
-        "bytes": 136326
+        "bytes": 136422
       },
       {
         "options": {
@@ -364,7 +473,7 @@
           "paper_size": "a4"
         },
         "filename": "Binary Cards (Small) (Twelve (1 to 2048) - with dot counts - without black back - a4).pdf",
-        "bytes": 494061
+        "bytes": 494199
       },
       {
         "options": {
@@ -374,7 +483,7 @@
           "paper_size": "letter"
         },
         "filename": "Binary Cards (Small) (Twelve (1 to 2048) - with dot counts - without black back - letter).pdf",
-        "bytes": 448409
+        "bytes": 448549
       },
       {
         "options": {
@@ -384,7 +493,7 @@
           "paper_size": "a4"
         },
         "filename": "Binary Cards (Small) (Four (1 to 8) - without dot counts - without black back - a4).pdf",
-        "bytes": 37998
+        "bytes": 38046
       },
       {
         "options": {
@@ -394,7 +503,7 @@
           "paper_size": "letter"
         },
         "filename": "Binary Cards (Small) (Four (1 to 8) - without dot counts - without black back - letter).pdf",
-        "bytes": 34142
+        "bytes": 34189
       },
       {
         "options": {
@@ -404,7 +513,7 @@
           "paper_size": "a4"
         },
         "filename": "Binary Cards (Small) (Eight (1 to 128) - without dot counts - without black back - a4).pdf",
-        "bytes": 135016
+        "bytes": 135109
       },
       {
         "options": {
@@ -414,7 +523,7 @@
           "paper_size": "letter"
         },
         "filename": "Binary Cards (Small) (Eight (1 to 128) - without dot counts - without black back - letter).pdf",
-        "bytes": 121449
+        "bytes": 121543
       },
       {
         "options": {
@@ -424,7 +533,7 @@
           "paper_size": "a4"
         },
         "filename": "Binary Cards (Small) (Twelve (1 to 2048) - without dot counts - without black back - a4).pdf",
-        "bytes": 462811
+        "bytes": 462951
       },
       {
         "options": {
@@ -434,7 +543,7 @@
           "paper_size": "letter"
         },
         "filename": "Binary Cards (Small) (Twelve (1 to 2048) - without dot counts - without black back - letter).pdf",
-        "bytes": 419191
+        "bytes": 419334
       }
     ]
   },
@@ -481,7 +590,7 @@
           "worksheet_version": "student"
         },
         "filename": "Binary to Alphabet (Student - a4).pdf",
-        "bytes": 12173
+        "bytes": 13866
       },
       {
         "options": {
@@ -489,7 +598,7 @@
           "worksheet_version": "teacher"
         },
         "filename": "Binary to Alphabet (Teacher (solutions) - a4).pdf",
-        "bytes": 13171
+        "bytes": 14902
       },
       {
         "options": {
@@ -497,7 +606,7 @@
           "worksheet_version": "student"
         },
         "filename": "Binary to Alphabet (Student - letter).pdf",
-        "bytes": 12157
+        "bytes": 13827
       },
       {
         "options": {
@@ -505,7 +614,7 @@
           "worksheet_version": "teacher"
         },
         "filename": "Binary to Alphabet (Teacher (solutions) - letter).pdf",
-        "bytes": 13158
+        "bytes": 14866
       }
     ]
   },
@@ -592,7 +701,7 @@
           "value_type": "binary"
         },
         "filename": "Binary Windows (Four (1 to 8) - Binary (0 or 1) - with dot counts - a4).pdf",
-        "bytes": 120829
+        "bytes": 120921
       },
       {
         "options": {
@@ -602,7 +711,7 @@
           "value_type": "lightbulb"
         },
         "filename": "Binary Windows (Four (1 to 8) - Lightbulb (off or on) - with dot counts - a4).pdf",
-        "bytes": 373054
+        "bytes": 373146
       },
       {
         "options": {
@@ -612,7 +721,7 @@
           "value_type": "binary"
         },
         "filename": "Binary Windows (Four (1 to 8) - Binary (0 or 1) - with dot counts - letter).pdf",
-        "bytes": 113239
+        "bytes": 113339
       },
       {
         "options": {
@@ -622,7 +731,7 @@
           "value_type": "lightbulb"
         },
         "filename": "Binary Windows (Four (1 to 8) - Lightbulb (off or on) - with dot counts - letter).pdf",
-        "bytes": 342988
+        "bytes": 343087
       },
       {
         "options": {
@@ -632,7 +741,7 @@
           "value_type": "binary"
         },
         "filename": "Binary Windows (Five (1 to 16) - Binary (0 or 1) - with dot counts - a4).pdf",
-        "bytes": 153842
+        "bytes": 153936
       },
       {
         "options": {
@@ -642,7 +751,7 @@
           "value_type": "lightbulb"
         },
         "filename": "Binary Windows (Five (1 to 16) - Lightbulb (off or on) - with dot counts - a4).pdf",
-        "bytes": 384327
+        "bytes": 384416
       },
       {
         "options": {
@@ -652,7 +761,7 @@
           "value_type": "binary"
         },
         "filename": "Binary Windows (Five (1 to 16) - Binary (0 or 1) - with dot counts - letter).pdf",
-        "bytes": 143950
+        "bytes": 144049
       },
       {
         "options": {
@@ -662,7 +771,7 @@
           "value_type": "lightbulb"
         },
         "filename": "Binary Windows (Five (1 to 16) - Lightbulb (off or on) - with dot counts - letter).pdf",
-        "bytes": 353378
+        "bytes": 353479
       },
       {
         "options": {
@@ -672,7 +781,7 @@
           "value_type": "binary"
         },
         "filename": "Binary Windows (Six (1 to 32) - Binary (0 or 1) - with dot counts - a4).pdf",
-        "bytes": 189195
+        "bytes": 189283
       },
       {
         "options": {
@@ -682,7 +791,7 @@
           "value_type": "lightbulb"
         },
         "filename": "Binary Windows (Six (1 to 32) - Lightbulb (off or on) - with dot counts - a4).pdf",
-        "bytes": 402658
+        "bytes": 402746
       },
       {
         "options": {
@@ -692,7 +801,7 @@
           "value_type": "binary"
         },
         "filename": "Binary Windows (Six (1 to 32) - Binary (0 or 1) - with dot counts - letter).pdf",
-        "bytes": 177244
+        "bytes": 177343
       },
       {
         "options": {
@@ -702,7 +811,7 @@
           "value_type": "lightbulb"
         },
         "filename": "Binary Windows (Six (1 to 32) - Lightbulb (off or on) - with dot counts - letter).pdf",
-        "bytes": 370113
+        "bytes": 370213
       },
       {
         "options": {
@@ -712,7 +821,7 @@
           "value_type": "binary"
         },
         "filename": "Binary Windows (Eight (1 to 128) - Binary (0 or 1) - with dot counts - a4).pdf",
-        "bytes": 255457
+        "bytes": 255548
       },
       {
         "options": {
@@ -722,7 +831,7 @@
           "value_type": "lightbulb"
         },
         "filename": "Binary Windows (Eight (1 to 128) - Lightbulb (off or on) - with dot counts - a4).pdf",
-        "bytes": 435780
+        "bytes": 435868
       },
       {
         "options": {
@@ -732,7 +841,7 @@
           "value_type": "binary"
         },
         "filename": "Binary Windows (Eight (1 to 128) - Binary (0 or 1) - with dot counts - letter).pdf",
-        "bytes": 238063
+        "bytes": 238165
       },
       {
         "options": {
@@ -742,7 +851,7 @@
           "value_type": "lightbulb"
         },
         "filename": "Binary Windows (Eight (1 to 128) - Lightbulb (off or on) - with dot counts - letter).pdf",
-        "bytes": 399055
+        "bytes": 399153
       },
       {
         "options": {
@@ -752,7 +861,7 @@
           "value_type": "binary"
         },
         "filename": "Binary Windows (Four (1 to 8) - Binary (0 or 1) - without dot counts - a4).pdf",
-        "bytes": 110504
+        "bytes": 110597
       },
       {
         "options": {
@@ -762,7 +871,7 @@
           "value_type": "lightbulb"
         },
         "filename": "Binary Windows (Four (1 to 8) - Lightbulb (off or on) - without dot counts - a4).pdf",
-        "bytes": 362644
+        "bytes": 362733
       },
       {
         "options": {
@@ -772,7 +881,7 @@
           "value_type": "binary"
         },
         "filename": "Binary Windows (Four (1 to 8) - Binary (0 or 1) - without dot counts - letter).pdf",
-        "bytes": 103509
+        "bytes": 103608
       },
       {
         "options": {
@@ -782,7 +891,7 @@
           "value_type": "lightbulb"
         },
         "filename": "Binary Windows (Four (1 to 8) - Lightbulb (off or on) - without dot counts - letter).pdf",
-        "bytes": 333564
+        "bytes": 333663
       },
       {
         "options": {
@@ -792,7 +901,7 @@
           "value_type": "binary"
         },
         "filename": "Binary Windows (Five (1 to 16) - Binary (0 or 1) - without dot counts - a4).pdf",
-        "bytes": 139029
+        "bytes": 139122
       },
       {
         "options": {
@@ -802,7 +911,7 @@
           "value_type": "lightbulb"
         },
         "filename": "Binary Windows (Five (1 to 16) - Lightbulb (off or on) - without dot counts - a4).pdf",
-        "bytes": 369478
+        "bytes": 369570
       },
       {
         "options": {
@@ -812,7 +921,7 @@
           "value_type": "binary"
         },
         "filename": "Binary Windows (Five (1 to 16) - Binary (0 or 1) - without dot counts - letter).pdf",
-        "bytes": 130659
+        "bytes": 130754
       },
       {
         "options": {
@@ -822,7 +931,7 @@
           "value_type": "lightbulb"
         },
         "filename": "Binary Windows (Five (1 to 16) - Lightbulb (off or on) - without dot counts - letter).pdf",
-        "bytes": 339924
+        "bytes": 340024
       },
       {
         "options": {
@@ -832,7 +941,7 @@
           "value_type": "binary"
         },
         "filename": "Binary Windows (Six (1 to 32) - Binary (0 or 1) - without dot counts - a4).pdf",
-        "bytes": 168543
+        "bytes": 168635
       },
       {
         "options": {
@@ -842,7 +951,7 @@
           "value_type": "lightbulb"
         },
         "filename": "Binary Windows (Six (1 to 32) - Lightbulb (off or on) - without dot counts - a4).pdf",
-        "bytes": 380979
+        "bytes": 381067
       },
       {
         "options": {
@@ -852,7 +961,7 @@
           "value_type": "binary"
         },
         "filename": "Binary Windows (Six (1 to 32) - Binary (0 or 1) - without dot counts - letter).pdf",
-        "bytes": 158623
+        "bytes": 158724
       },
       {
         "options": {
@@ -862,7 +971,7 @@
           "value_type": "lightbulb"
         },
         "filename": "Binary Windows (Six (1 to 32) - Lightbulb (off or on) - without dot counts - letter).pdf",
-        "bytes": 350650
+        "bytes": 350751
       },
       {
         "options": {
@@ -872,7 +981,7 @@
           "value_type": "binary"
         },
         "filename": "Binary Windows (Eight (1 to 128) - Binary (0 or 1) - without dot counts - a4).pdf",
-        "bytes": 224549
+        "bytes": 224638
       },
       {
         "options": {
@@ -882,7 +991,7 @@
           "value_type": "lightbulb"
         },
         "filename": "Binary Windows (Eight (1 to 128) - Lightbulb (off or on) - without dot counts - a4).pdf",
-        "bytes": 403498
+        "bytes": 403587
       },
       {
         "options": {
@@ -892,7 +1001,7 @@
           "value_type": "binary"
         },
         "filename": "Binary Windows (Eight (1 to 128) - Binary (0 or 1) - without dot counts - letter).pdf",
-        "bytes": 208726
+        "bytes": 208825
       },
       {
         "options": {
@@ -902,7 +1011,2370 @@
           "value_type": "lightbulb"
         },
         "filename": "Binary Windows (Eight (1 to 128) - Lightbulb (off or on) - without dot counts - letter).pdf",
-        "bytes": 369687
+        "bytes": 369786
+      }
+    ]
+  },
+  {
+    "slug": "grid",
+    "name": "Grid",
+    "description": "<p>This resource contains a 8 by 8 grid on a page.</p>",
+    "options": [
+      {
+        "name": "paper_size",
+        "label": "Paper Size",
+        "default": "a4",
+        "values": [
+          {
+            "value": "a4",
+            "label": "A4"
+          },
+          {
+            "value": "letter",
+            "label": "US Letter"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "options": {
+          "paper_size": "a4"
+        },
+        "filename": "Grid (a4).pdf",
+        "bytes": 24304
+      },
+      {
+        "options": {
+          "paper_size": "letter"
+        },
+        "filename": "Grid (letter).pdf",
+        "bytes": 23205
+      }
+    ]
+  },
+  {
+    "slug": "job-badges",
+    "name": "Job Badges",
+    "description": "<p>This resource contains printouts for Kidbots activities.</p>",
+    "options": [
+      {
+        "name": "paper_size",
+        "label": "Paper Size",
+        "default": "a4",
+        "values": [
+          {
+            "value": "a4",
+            "label": "A4"
+          },
+          {
+            "value": "letter",
+            "label": "US Letter"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "options": {
+          "paper_size": "a4"
+        },
+        "filename": "Job Badges (a4).pdf",
+        "bytes": 372982
+      },
+      {
+        "options": {
+          "paper_size": "letter"
+        },
+        "filename": "Job Badges (letter).pdf",
+        "bytes": 334804
+      }
+    ]
+  },
+  {
+    "slug": "left-right-cards",
+    "name": "Left and Right Cards",
+    "description": "<p>This resource contains printouts for Kidbots activities.</p>",
+    "options": [
+      {
+        "name": "paper_size",
+        "label": "Paper Size",
+        "default": "a4",
+        "values": [
+          {
+            "value": "a4",
+            "label": "A4"
+          },
+          {
+            "value": "letter",
+            "label": "US Letter"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "options": {
+          "paper_size": "a4"
+        },
+        "filename": "Left and Right Cards (a4).pdf",
+        "bytes": 103603
+      },
+      {
+        "options": {
+          "paper_size": "letter"
+        },
+        "filename": "Left and Right Cards (letter).pdf",
+        "bytes": 98356
+      }
+    ]
+  },
+  {
+    "slug": "modulo-clock",
+    "name": "Modulo Clock",
+    "description": "<p>This resource contains printouts for modulo activities.</p>",
+    "options": [
+      {
+        "name": "modulo_number",
+        "label": "Modulo",
+        "default": "10",
+        "values": [
+          {
+            "value": "1",
+            "label": "Blank"
+          },
+          {
+            "value": "2",
+            "label": "2"
+          },
+          {
+            "value": "10",
+            "label": "10"
+          }
+        ]
+      },
+      {
+        "name": "paper_size",
+        "label": "Paper Size",
+        "default": "a4",
+        "values": [
+          {
+            "value": "a4",
+            "label": "A4"
+          },
+          {
+            "value": "letter",
+            "label": "US Letter"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "options": {
+          "modulo_number": "1",
+          "paper_size": "a4"
+        },
+        "filename": "Modulo Clock (Blank - a4).pdf",
+        "bytes": 70258
+      },
+      {
+        "options": {
+          "modulo_number": "1",
+          "paper_size": "letter"
+        },
+        "filename": "Modulo Clock (Blank - letter).pdf",
+        "bytes": 64595
+      },
+      {
+        "options": {
+          "modulo_number": "2",
+          "paper_size": "a4"
+        },
+        "filename": "Modulo Clock (2 - a4).pdf",
+        "bytes": 73271
+      },
+      {
+        "options": {
+          "modulo_number": "2",
+          "paper_size": "letter"
+        },
+        "filename": "Modulo Clock (2 - letter).pdf",
+        "bytes": 67447
+      },
+      {
+        "options": {
+          "modulo_number": "10",
+          "paper_size": "a4"
+        },
+        "filename": "Modulo Clock (10 - a4).pdf",
+        "bytes": 96425
+      },
+      {
+        "options": {
+          "modulo_number": "10",
+          "paper_size": "letter"
+        },
+        "filename": "Modulo Clock (10 - letter).pdf",
+        "bytes": 88752
+      }
+    ]
+  },
+  {
+    "slug": "number-hunt",
+    "name": "Number Hunt",
+    "description": "<p>This resource contains printouts for searching algorithms activities.</p>",
+    "options": [
+      {
+        "name": "number_order",
+        "label": "Numbers Unsorted/Sorted",
+        "default": "sorted",
+        "values": [
+          {
+            "value": "sorted",
+            "label": "Sorted Numbers"
+          },
+          {
+            "value": "unsorted",
+            "label": "Unsorted Numbers"
+          }
+        ]
+      },
+      {
+        "name": "paper_size",
+        "label": "Paper Size",
+        "default": "a4",
+        "values": [
+          {
+            "value": "a4",
+            "label": "A4"
+          },
+          {
+            "value": "letter",
+            "label": "US Letter"
+          }
+        ]
+      },
+      {
+        "name": "prefilled_values",
+        "label": "Prefill with Numbers",
+        "default": "easy",
+        "values": [
+          {
+            "value": "easy",
+            "label": "Easy Numbers (2 digits)"
+          },
+          {
+            "value": "medium",
+            "label": "Medium Numbers (3 digits)"
+          },
+          {
+            "value": "hard",
+            "label": "Hard Numbers (4 digits)"
+          },
+          {
+            "value": "blank",
+            "label": "None (Blank)"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "options": {
+          "number_order": "sorted",
+          "paper_size": "a4",
+          "prefilled_values": "easy"
+        },
+        "filename": "Number Hunt (Sorted Numbers - 0 to 99 - a4).pdf",
+        "bytes": 3495788
+      },
+      {
+        "options": {
+          "number_order": "sorted",
+          "paper_size": "a4",
+          "prefilled_values": "medium"
+        },
+        "filename": "Number Hunt (Sorted Numbers - 0 to 999 - a4).pdf",
+        "bytes": 3624000
+      },
+      {
+        "options": {
+          "number_order": "sorted",
+          "paper_size": "a4",
+          "prefilled_values": "hard"
+        },
+        "filename": "Number Hunt (Sorted Numbers - 0 to 9999 - a4).pdf",
+        "bytes": 3728701
+      },
+      {
+        "options": {
+          "number_order": "sorted",
+          "paper_size": "a4",
+          "prefilled_values": "blank"
+        },
+        "filename": "Number Hunt (Blank - a4).pdf",
+        "bytes": 195915
+      },
+      {
+        "options": {
+          "number_order": "sorted",
+          "paper_size": "letter",
+          "prefilled_values": "easy"
+        },
+        "filename": "Number Hunt (Sorted Numbers - 0 to 99 - letter).pdf",
+        "bytes": 3178332
+      },
+      {
+        "options": {
+          "number_order": "sorted",
+          "paper_size": "letter",
+          "prefilled_values": "medium"
+        },
+        "filename": "Number Hunt (Sorted Numbers - 0 to 999 - letter).pdf",
+        "bytes": 3292286
+      },
+      {
+        "options": {
+          "number_order": "sorted",
+          "paper_size": "letter",
+          "prefilled_values": "hard"
+        },
+        "filename": "Number Hunt (Sorted Numbers - 0 to 9999 - letter).pdf",
+        "bytes": 3395983
+      },
+      {
+        "options": {
+          "number_order": "sorted",
+          "paper_size": "letter",
+          "prefilled_values": "blank"
+        },
+        "filename": "Number Hunt (Blank - letter).pdf",
+        "bytes": 181568
+      },
+      {
+        "options": {
+          "number_order": "unsorted",
+          "paper_size": "a4",
+          "prefilled_values": "easy"
+        },
+        "filename": "Number Hunt (Unsorted Numbers - 0 to 99 - a4).pdf",
+        "bytes": 3499982
+      },
+      {
+        "options": {
+          "number_order": "unsorted",
+          "paper_size": "a4",
+          "prefilled_values": "medium"
+        },
+        "filename": "Number Hunt (Unsorted Numbers - 0 to 999 - a4).pdf",
+        "bytes": 3638062
+      },
+      {
+        "options": {
+          "number_order": "unsorted",
+          "paper_size": "a4",
+          "prefilled_values": "hard"
+        },
+        "filename": "Number Hunt (Unsorted Numbers - 0 to 9999 - a4).pdf",
+        "bytes": 3743187
+      },
+      {
+        "options": {
+          "number_order": "unsorted",
+          "paper_size": "a4",
+          "prefilled_values": "blank"
+        },
+        "filename": "Number Hunt (Blank - a4).pdf",
+        "bytes": 195915
+      },
+      {
+        "options": {
+          "number_order": "unsorted",
+          "paper_size": "letter",
+          "prefilled_values": "easy"
+        },
+        "filename": "Number Hunt (Unsorted Numbers - 0 to 99 - letter).pdf",
+        "bytes": 3182223
+      },
+      {
+        "options": {
+          "number_order": "unsorted",
+          "paper_size": "letter",
+          "prefilled_values": "medium"
+        },
+        "filename": "Number Hunt (Unsorted Numbers - 0 to 999 - letter).pdf",
+        "bytes": 3306218
+      },
+      {
+        "options": {
+          "number_order": "unsorted",
+          "paper_size": "letter",
+          "prefilled_values": "hard"
+        },
+        "filename": "Number Hunt (Unsorted Numbers - 0 to 9999 - letter).pdf",
+        "bytes": 3398149
+      },
+      {
+        "options": {
+          "number_order": "unsorted",
+          "paper_size": "letter",
+          "prefilled_values": "blank"
+        },
+        "filename": "Number Hunt (Blank - letter).pdf",
+        "bytes": 181568
+      }
+    ]
+  },
+  {
+    "slug": "parity-cards",
+    "name": "Parity Cards",
+    "description": "<p>This resource contains printouts for parity card activities. To use this resource:</p>\n<ul>\n<li>Print the PDF double sided.</li>\n<li>Printing on 120 gsm card also can be useful.</li>\n</ul>\n<p>Each page contains 20 parity cards, so we recommend printing at least 2 pages of cards as 40 cards is a useful number for most activities.</p>",
+    "options": [
+      {
+        "name": "back_colour",
+        "label": "Card back colour",
+        "default": "black",
+        "values": [
+          {
+            "value": "black",
+            "label": "Black"
+          },
+          {
+            "value": "blue",
+            "label": "Blue"
+          },
+          {
+            "value": "green",
+            "label": "Green"
+          },
+          {
+            "value": "purple",
+            "label": "Purple"
+          },
+          {
+            "value": "red",
+            "label": "Red"
+          }
+        ]
+      },
+      {
+        "name": "paper_size",
+        "label": "Paper Size",
+        "default": "a4",
+        "values": [
+          {
+            "value": "a4",
+            "label": "A4"
+          },
+          {
+            "value": "letter",
+            "label": "US Letter"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "options": {
+          "back_colour": "black",
+          "paper_size": "a4"
+        },
+        "filename": "Parity Cards (Black - a4).pdf",
+        "bytes": 27716
+      },
+      {
+        "options": {
+          "back_colour": "black",
+          "paper_size": "letter"
+        },
+        "filename": "Parity Cards (Black - letter).pdf",
+        "bytes": 25807
+      },
+      {
+        "options": {
+          "back_colour": "blue",
+          "paper_size": "a4"
+        },
+        "filename": "Parity Cards (Blue - a4).pdf",
+        "bytes": 31168
+      },
+      {
+        "options": {
+          "back_colour": "blue",
+          "paper_size": "letter"
+        },
+        "filename": "Parity Cards (Blue - letter).pdf",
+        "bytes": 29029
+      },
+      {
+        "options": {
+          "back_colour": "green",
+          "paper_size": "a4"
+        },
+        "filename": "Parity Cards (Green - a4).pdf",
+        "bytes": 31165
+      },
+      {
+        "options": {
+          "back_colour": "green",
+          "paper_size": "letter"
+        },
+        "filename": "Parity Cards (Green - letter).pdf",
+        "bytes": 29029
+      },
+      {
+        "options": {
+          "back_colour": "purple",
+          "paper_size": "a4"
+        },
+        "filename": "Parity Cards (Purple - a4).pdf",
+        "bytes": 31171
+      },
+      {
+        "options": {
+          "back_colour": "purple",
+          "paper_size": "letter"
+        },
+        "filename": "Parity Cards (Purple - letter).pdf",
+        "bytes": 29030
+      },
+      {
+        "options": {
+          "back_colour": "red",
+          "paper_size": "a4"
+        },
+        "filename": "Parity Cards (Red - a4).pdf",
+        "bytes": 31172
+      },
+      {
+        "options": {
+          "back_colour": "red",
+          "paper_size": "letter"
+        },
+        "filename": "Parity Cards (Red - letter).pdf",
+        "bytes": 29024
+      }
+    ]
+  },
+  {
+    "slug": "piano-keys",
+    "name": "Piano Keys",
+    "description": "<p>This resource contains printouts for the modulo activities.</p>",
+    "options": [
+      {
+        "name": "label",
+        "label": "Piano key labels",
+        "default": "type-1",
+        "values": [
+          {
+            "value": "no",
+            "label": "Blank"
+          },
+          {
+            "value": "type-1",
+            "label": "C, D, E, F, G, A, B"
+          },
+          {
+            "value": "type-2",
+            "label": "C, D, E, F, G, A, H"
+          },
+          {
+            "value": "type-3",
+            "label": "Do, Re, Mi, Fa, So, La, Ti"
+          },
+          {
+            "value": "type-4",
+            "label": "Do, Re, Mi, Fa, Sol, La, Si"
+          }
+        ]
+      },
+      {
+        "name": "paper_size",
+        "label": "Paper Size",
+        "default": "a4",
+        "values": [
+          {
+            "value": "a4",
+            "label": "A4"
+          },
+          {
+            "value": "letter",
+            "label": "US Letter"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "options": {
+          "label": "no",
+          "paper_size": "a4"
+        },
+        "filename": "Piano Keys (Blank - a4).pdf",
+        "bytes": 103012
+      },
+      {
+        "options": {
+          "label": "no",
+          "paper_size": "letter"
+        },
+        "filename": "Piano Keys (Blank - letter).pdf",
+        "bytes": 93898
+      },
+      {
+        "options": {
+          "label": "type-1",
+          "paper_size": "a4"
+        },
+        "filename": "Piano Keys (C, D, E, F, G, A, B - a4).pdf",
+        "bytes": 135833
+      },
+      {
+        "options": {
+          "label": "type-1",
+          "paper_size": "letter"
+        },
+        "filename": "Piano Keys (C, D, E, F, G, A, B - letter).pdf",
+        "bytes": 123853
+      },
+      {
+        "options": {
+          "label": "type-2",
+          "paper_size": "a4"
+        },
+        "filename": "Piano Keys (C, D, E, F, G, A, H - a4).pdf",
+        "bytes": 133451
+      },
+      {
+        "options": {
+          "label": "type-2",
+          "paper_size": "letter"
+        },
+        "filename": "Piano Keys (C, D, E, F, G, A, H - letter).pdf",
+        "bytes": 121911
+      },
+      {
+        "options": {
+          "label": "type-3",
+          "paper_size": "a4"
+        },
+        "filename": "Piano Keys (Do, Re, Mi, Fa, So, La, Ti - a4).pdf",
+        "bytes": 154717
+      },
+      {
+        "options": {
+          "label": "type-3",
+          "paper_size": "letter"
+        },
+        "filename": "Piano Keys (Do, Re, Mi, Fa, So, La, Ti - letter).pdf",
+        "bytes": 141106
+      },
+      {
+        "options": {
+          "label": "type-4",
+          "paper_size": "a4"
+        },
+        "filename": "Piano Keys (Do, Re, Mi, Fa, Sol, La, Si - a4).pdf",
+        "bytes": 160900
+      },
+      {
+        "options": {
+          "label": "type-4",
+          "paper_size": "letter"
+        },
+        "filename": "Piano Keys (Do, Re, Mi, Fa, Sol, La, Si - letter).pdf",
+        "bytes": 146653
+      }
+    ]
+  },
+  {
+    "slug": "pixel-painter",
+    "name": "Pixel Painter",
+    "description": "<p>This resource allows students to create an image by colouring in grids of pixels.</p>",
+    "options": [
+      {
+        "name": "image",
+        "label": "Image",
+        "default": "fish",
+        "values": [
+          {
+            "value": "star",
+            "label": "Star - 1 page"
+          },
+          {
+            "value": "teacup",
+            "label": "Teacup - 1 page"
+          },
+          {
+            "value": "cat",
+            "label": "Cat - 1 page"
+          },
+          {
+            "value": "fish",
+            "label": "Fish - 6 pages"
+          },
+          {
+            "value": "kauri-tree",
+            "label": "Kauri tree - 6 pages"
+          },
+          {
+            "value": "butterfly",
+            "label": "Butterfly - 6 pages"
+          },
+          {
+            "value": "hot-air-balloon",
+            "label": "Hot air balloon - 8 pages"
+          },
+          {
+            "value": "boat",
+            "label": "Boat - 9 pages"
+          },
+          {
+            "value": "parrots",
+            "label": "Parrots - 32 pages"
+          }
+        ]
+      },
+      {
+        "name": "method",
+        "label": "Colouring type",
+        "default": "black-white",
+        "values": [
+          {
+            "value": "black-white",
+            "label": "Black and White (2 possible binary values)"
+          },
+          {
+            "value": "run-length-encoding",
+            "label": "Black and White (2 possible binary values) in Run Length Encoding"
+          },
+          {
+            "value": "greyscale",
+            "label": "Greyscale (4 possible binary values)"
+          },
+          {
+            "value": "colour",
+            "label": "Colour (8 possible binary values)"
+          }
+        ]
+      },
+      {
+        "name": "paper_size",
+        "label": "Paper Size",
+        "default": "a4",
+        "values": [
+          {
+            "value": "a4",
+            "label": "A4"
+          },
+          {
+            "value": "letter",
+            "label": "US Letter"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "options": {
+          "image": "star",
+          "method": "black-white",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Star - Black and White - a4).pdf",
+        "bytes": 161969
+      },
+      {
+        "options": {
+          "image": "star",
+          "method": "black-white",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Star - Black and White - letter).pdf",
+        "bytes": 95548
+      },
+      {
+        "options": {
+          "image": "star",
+          "method": "run-length-encoding",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Star - Run length encoding - a4).pdf",
+        "bytes": 51886
+      },
+      {
+        "options": {
+          "image": "star",
+          "method": "run-length-encoding",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Star - Run length encoding - letter).pdf",
+        "bytes": 43018
+      },
+      {
+        "options": {
+          "image": "star",
+          "method": "greyscale",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Star - Greyscale - a4).pdf",
+        "bytes": 263688
+      },
+      {
+        "options": {
+          "image": "star",
+          "method": "greyscale",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Star - Greyscale - letter).pdf",
+        "bytes": 171025
+      },
+      {
+        "options": {
+          "image": "star",
+          "method": "colour",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Star - Colour - a4).pdf",
+        "bytes": 545031
+      },
+      {
+        "options": {
+          "image": "star",
+          "method": "colour",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Star - Colour - letter).pdf",
+        "bytes": 285976
+      },
+      {
+        "options": {
+          "image": "teacup",
+          "method": "black-white",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Teacup - Black and White - a4).pdf",
+        "bytes": 169358
+      },
+      {
+        "options": {
+          "image": "teacup",
+          "method": "black-white",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Teacup - Black and White - letter).pdf",
+        "bytes": 99135
+      },
+      {
+        "options": {
+          "image": "teacup",
+          "method": "run-length-encoding",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Teacup - Run length encoding - a4).pdf",
+        "bytes": 51361
+      },
+      {
+        "options": {
+          "image": "teacup",
+          "method": "run-length-encoding",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Teacup - Run length encoding - letter).pdf",
+        "bytes": 42510
+      },
+      {
+        "options": {
+          "image": "teacup",
+          "method": "greyscale",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Teacup - Greyscale - a4).pdf",
+        "bytes": 256249
+      },
+      {
+        "options": {
+          "image": "teacup",
+          "method": "greyscale",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Teacup - Greyscale - letter).pdf",
+        "bytes": 153827
+      },
+      {
+        "options": {
+          "image": "teacup",
+          "method": "colour",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Teacup - Colour - a4).pdf",
+        "bytes": 553162
+      },
+      {
+        "options": {
+          "image": "teacup",
+          "method": "colour",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Teacup - Colour - letter).pdf",
+        "bytes": 273576
+      },
+      {
+        "options": {
+          "image": "cat",
+          "method": "black-white",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Cat - Black and White - a4).pdf",
+        "bytes": 174326
+      },
+      {
+        "options": {
+          "image": "cat",
+          "method": "black-white",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Cat - Black and White - letter).pdf",
+        "bytes": 108151
+      },
+      {
+        "options": {
+          "image": "cat",
+          "method": "run-length-encoding",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Cat - Run length encoding - a4).pdf",
+        "bytes": 51931
+      },
+      {
+        "options": {
+          "image": "cat",
+          "method": "run-length-encoding",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Cat - Run length encoding - letter).pdf",
+        "bytes": 43077
+      },
+      {
+        "options": {
+          "image": "cat",
+          "method": "greyscale",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Cat - Greyscale - a4).pdf",
+        "bytes": 258942
+      },
+      {
+        "options": {
+          "image": "cat",
+          "method": "greyscale",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Cat - Greyscale - letter).pdf",
+        "bytes": 177745
+      },
+      {
+        "options": {
+          "image": "cat",
+          "method": "colour",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Cat - Colour - a4).pdf",
+        "bytes": 440009
+      },
+      {
+        "options": {
+          "image": "cat",
+          "method": "colour",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Cat - Colour - letter).pdf",
+        "bytes": 311667
+      },
+      {
+        "options": {
+          "image": "fish",
+          "method": "black-white",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Fish - Black and White - a4).pdf",
+        "bytes": 723582
+      },
+      {
+        "options": {
+          "image": "fish",
+          "method": "black-white",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Fish - Black and White - letter).pdf",
+        "bytes": 413016
+      },
+      {
+        "options": {
+          "image": "fish",
+          "method": "run-length-encoding",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Fish - Run length encoding - a4).pdf",
+        "bytes": 168865
+      },
+      {
+        "options": {
+          "image": "fish",
+          "method": "run-length-encoding",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Fish - Run length encoding - letter).pdf",
+        "bytes": 124923
+      },
+      {
+        "options": {
+          "image": "fish",
+          "method": "greyscale",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Fish - Greyscale - a4).pdf",
+        "bytes": 1139553
+      },
+      {
+        "options": {
+          "image": "fish",
+          "method": "greyscale",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Fish - Greyscale - letter).pdf",
+        "bytes": 696151
+      },
+      {
+        "options": {
+          "image": "fish",
+          "method": "colour",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Fish - Colour - a4).pdf",
+        "bytes": 3191933
+      },
+      {
+        "options": {
+          "image": "fish",
+          "method": "colour",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Fish - Colour - letter).pdf",
+        "bytes": 1554442
+      },
+      {
+        "options": {
+          "image": "kauri-tree",
+          "method": "black-white",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Kauri tree - Black and White - a4).pdf",
+        "bytes": 859794
+      },
+      {
+        "options": {
+          "image": "kauri-tree",
+          "method": "black-white",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Kauri tree - Black and White - letter).pdf",
+        "bytes": 468012
+      },
+      {
+        "options": {
+          "image": "kauri-tree",
+          "method": "run-length-encoding",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Kauri tree - Run length encoding - a4).pdf",
+        "bytes": 184073
+      },
+      {
+        "options": {
+          "image": "kauri-tree",
+          "method": "run-length-encoding",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Kauri tree - Run length encoding - letter).pdf",
+        "bytes": 130854
+      },
+      {
+        "options": {
+          "image": "kauri-tree",
+          "method": "greyscale",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Kauri tree - Greyscale - a4).pdf",
+        "bytes": 1363285
+      },
+      {
+        "options": {
+          "image": "kauri-tree",
+          "method": "greyscale",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Kauri tree - Greyscale - letter).pdf",
+        "bytes": 809148
+      },
+      {
+        "options": {
+          "image": "kauri-tree",
+          "method": "colour",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Kauri tree - Colour - a4).pdf",
+        "bytes": 2441661
+      },
+      {
+        "options": {
+          "image": "kauri-tree",
+          "method": "colour",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Kauri tree - Colour - letter).pdf",
+        "bytes": 1338683
+      },
+      {
+        "options": {
+          "image": "butterfly",
+          "method": "black-white",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Butterfly - Black and White - a4).pdf",
+        "bytes": 856856
+      },
+      {
+        "options": {
+          "image": "butterfly",
+          "method": "black-white",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Butterfly - Black and White - letter).pdf",
+        "bytes": 433937
+      },
+      {
+        "options": {
+          "image": "butterfly",
+          "method": "run-length-encoding",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Butterfly - Run length encoding - a4).pdf",
+        "bytes": 185946
+      },
+      {
+        "options": {
+          "image": "butterfly",
+          "method": "run-length-encoding",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Butterfly - Run length encoding - letter).pdf",
+        "bytes": 132572
+      },
+      {
+        "options": {
+          "image": "butterfly",
+          "method": "greyscale",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Butterfly - Greyscale - a4).pdf",
+        "bytes": 1345366
+      },
+      {
+        "options": {
+          "image": "butterfly",
+          "method": "greyscale",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Butterfly - Greyscale - letter).pdf",
+        "bytes": 718125
+      },
+      {
+        "options": {
+          "image": "butterfly",
+          "method": "colour",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Butterfly - Colour - a4).pdf",
+        "bytes": 2465708
+      },
+      {
+        "options": {
+          "image": "butterfly",
+          "method": "colour",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Butterfly - Colour - letter).pdf",
+        "bytes": 1215340
+      },
+      {
+        "options": {
+          "image": "hot-air-balloon",
+          "method": "black-white",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Hot air balloon - Black and White - a4).pdf",
+        "bytes": 1194650
+      },
+      {
+        "options": {
+          "image": "hot-air-balloon",
+          "method": "black-white",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Hot air balloon - Black and White - letter).pdf",
+        "bytes": 643124
+      },
+      {
+        "options": {
+          "image": "hot-air-balloon",
+          "method": "run-length-encoding",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Hot air balloon - Run length encoding - a4).pdf",
+        "bytes": 237725
+      },
+      {
+        "options": {
+          "image": "hot-air-balloon",
+          "method": "run-length-encoding",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Hot air balloon - Run length encoding - letter).pdf",
+        "bytes": 166856
+      },
+      {
+        "options": {
+          "image": "hot-air-balloon",
+          "method": "greyscale",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Hot air balloon - Greyscale - a4).pdf",
+        "bytes": 1786191
+      },
+      {
+        "options": {
+          "image": "hot-air-balloon",
+          "method": "greyscale",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Hot air balloon - Greyscale - letter).pdf",
+        "bytes": 1010863
+      },
+      {
+        "options": {
+          "image": "hot-air-balloon",
+          "method": "colour",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Hot air balloon - Colour - a4).pdf",
+        "bytes": 4262891
+      },
+      {
+        "options": {
+          "image": "hot-air-balloon",
+          "method": "colour",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Hot air balloon - Colour - letter).pdf",
+        "bytes": 2204859
+      },
+      {
+        "options": {
+          "image": "boat",
+          "method": "black-white",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Boat - Black and White - a4).pdf",
+        "bytes": 1175775
+      },
+      {
+        "options": {
+          "image": "boat",
+          "method": "black-white",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Boat - Black and White - letter).pdf",
+        "bytes": 639068
+      },
+      {
+        "options": {
+          "image": "boat",
+          "method": "run-length-encoding",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Boat - Run length encoding - a4).pdf",
+        "bytes": 246184
+      },
+      {
+        "options": {
+          "image": "boat",
+          "method": "run-length-encoding",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Boat - Run length encoding - letter).pdf",
+        "bytes": 179581
+      },
+      {
+        "options": {
+          "image": "boat",
+          "method": "greyscale",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Boat - Greyscale - a4).pdf",
+        "bytes": 1991098
+      },
+      {
+        "options": {
+          "image": "boat",
+          "method": "greyscale",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Boat - Greyscale - letter).pdf",
+        "bytes": 1049994
+      },
+      {
+        "options": {
+          "image": "boat",
+          "method": "colour",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Boat - Colour - a4).pdf",
+        "bytes": 4052636
+      },
+      {
+        "options": {
+          "image": "boat",
+          "method": "colour",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Boat - Colour - letter).pdf",
+        "bytes": 2074253
+      },
+      {
+        "options": {
+          "image": "parrots",
+          "method": "black-white",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Parrots - Black and White - a4).pdf",
+        "bytes": 4416786
+      },
+      {
+        "options": {
+          "image": "parrots",
+          "method": "black-white",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Parrots - Black and White - letter).pdf",
+        "bytes": 2330411
+      },
+      {
+        "options": {
+          "image": "parrots",
+          "method": "run-length-encoding",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Parrots - Run length encoding - a4).pdf",
+        "bytes": 872119
+      },
+      {
+        "options": {
+          "image": "parrots",
+          "method": "run-length-encoding",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Parrots - Run length encoding - letter).pdf",
+        "bytes": 588166
+      },
+      {
+        "options": {
+          "image": "parrots",
+          "method": "greyscale",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Parrots - Greyscale - a4).pdf",
+        "bytes": 8388988
+      },
+      {
+        "options": {
+          "image": "parrots",
+          "method": "greyscale",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Parrots - Greyscale - letter).pdf",
+        "bytes": 4609428
+      },
+      {
+        "options": {
+          "image": "parrots",
+          "method": "colour",
+          "paper_size": "a4"
+        },
+        "filename": "Pixel Painter (Parrots - Colour - a4).pdf",
+        "bytes": 16732986
+      },
+      {
+        "options": {
+          "image": "parrots",
+          "method": "colour",
+          "paper_size": "letter"
+        },
+        "filename": "Pixel Painter (Parrots - Colour - letter).pdf",
+        "bytes": 8706998
+      }
+    ]
+  },
+  {
+    "slug": "run-length-encoding",
+    "name": "Run Length Encoding",
+    "description": "<p>This resource has various worksheets for run length encoding lessons.</p>\n<p>Extra activities are available within the <a href=\"\" title=\"resources:resource' 'pixel-painter\">Pixel Painter printable</a> by selecting the run-length encoding option.</p>\n<p>As a follow up activity, students can make their own run-length encoding image online in the <a href=\"https://www.csfieldguide.org.nz/en/interactives/run-length-encoding/\">Computer Science Field Guide</a>.</p>",
+    "options": [
+      {
+        "name": "paper_size",
+        "label": "Paper Size",
+        "default": "a4",
+        "values": [
+          {
+            "value": "a4",
+            "label": "A4"
+          },
+          {
+            "value": "letter",
+            "label": "US Letter"
+          }
+        ]
+      },
+      {
+        "name": "worksheet_type",
+        "label": "Worksheet Type",
+        "default": "student-basic",
+        "values": [
+          {
+            "value": "student-basic",
+            "label": "Student Worksheet - Kid Fax"
+          },
+          {
+            "value": "student-create",
+            "label": "Student Worksheet - Create your own"
+          },
+          {
+            "value": "student-create-colour",
+            "label": "Student Worksheet - Create your own in colour"
+          },
+          {
+            "value": "teacher",
+            "label": "Teacher Worksheet"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "options": {
+          "paper_size": "a4",
+          "worksheet_type": "student-basic"
+        },
+        "filename": "Run Length Encoding (Student Worksheet - Kid Fax - a4).pdf",
+        "bytes": 32215
+      },
+      {
+        "options": {
+          "paper_size": "a4",
+          "worksheet_type": "student-create"
+        },
+        "filename": "Run Length Encoding (Student Worksheet - Create your own - a4).pdf",
+        "bytes": 48695
+      },
+      {
+        "options": {
+          "paper_size": "a4",
+          "worksheet_type": "student-create-colour"
+        },
+        "filename": "Run Length Encoding (Student Worksheet - Create your own in colour - a4).pdf",
+        "bytes": 49363
+      },
+      {
+        "options": {
+          "paper_size": "a4",
+          "worksheet_type": "teacher"
+        },
+        "filename": "Run Length Encoding (Teacher Worksheet - a4).pdf",
+        "bytes": 128290
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "worksheet_type": "student-basic"
+        },
+        "filename": "Run Length Encoding (Student Worksheet - Kid Fax - letter).pdf",
+        "bytes": 32201
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "worksheet_type": "student-create"
+        },
+        "filename": "Run Length Encoding (Student Worksheet - Create your own - letter).pdf",
+        "bytes": 49098
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "worksheet_type": "student-create-colour"
+        },
+        "filename": "Run Length Encoding (Student Worksheet - Create your own in colour - letter).pdf",
+        "bytes": 49767
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "worksheet_type": "teacher"
+        },
+        "filename": "Run Length Encoding (Teacher Worksheet - letter).pdf",
+        "bytes": 119400
+      }
+    ]
+  },
+  {
+    "slug": "searching-cards",
+    "name": "Searching Cards",
+    "description": "<p>This resource contains printouts for searching algorithms activities.</p>",
+    "options": [
+      {
+        "name": "help_sheet",
+        "label": "Include teacher guide sheet",
+        "default": "yes",
+        "values": [
+          {
+            "value": "yes",
+            "label": "Yes"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          }
+        ]
+      },
+      {
+        "name": "max_number",
+        "label": "Range of numbers",
+        "default": "cards",
+        "values": [
+          {
+            "value": "cards",
+            "label": "Number of cards (15 or 31)"
+          },
+          {
+            "value": "99",
+            "label": "1 to 99"
+          },
+          {
+            "value": "999",
+            "label": "1 to 999"
+          },
+          {
+            "value": "blank",
+            "label": "Blank"
+          }
+        ]
+      },
+      {
+        "name": "number_cards",
+        "label": "Number of cards",
+        "default": "15",
+        "values": [
+          {
+            "value": "15",
+            "label": "15"
+          },
+          {
+            "value": "31",
+            "label": "31"
+          }
+        ]
+      },
+      {
+        "name": "paper_size",
+        "label": "Paper Size",
+        "default": "a4",
+        "values": [
+          {
+            "value": "a4",
+            "label": "A4"
+          },
+          {
+            "value": "letter",
+            "label": "US Letter"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "options": {
+          "help_sheet": "yes",
+          "max_number": "cards",
+          "number_cards": "15",
+          "paper_size": "a4"
+        },
+        "filename": "Searching Cards (15 cards - 1 to 15 - with helper sheet - a4).pdf",
+        "bytes": 978078
+      },
+      {
+        "options": {
+          "help_sheet": "yes",
+          "max_number": "cards",
+          "number_cards": "15",
+          "paper_size": "letter"
+        },
+        "filename": "Searching Cards (15 cards - 1 to 15 - with helper sheet - letter).pdf",
+        "bytes": 885038
+      },
+      {
+        "options": {
+          "help_sheet": "yes",
+          "max_number": "cards",
+          "number_cards": "31",
+          "paper_size": "a4"
+        },
+        "filename": "Searching Cards (31 cards - 1 to 31 - with helper sheet - a4).pdf",
+        "bytes": 2077341
+      },
+      {
+        "options": {
+          "help_sheet": "yes",
+          "max_number": "cards",
+          "number_cards": "31",
+          "paper_size": "letter"
+        },
+        "filename": "Searching Cards (31 cards - 1 to 31 - with helper sheet - letter).pdf",
+        "bytes": 1883670
+      },
+      {
+        "options": {
+          "help_sheet": "yes",
+          "max_number": "99",
+          "number_cards": "15",
+          "paper_size": "a4"
+        },
+        "filename": "Searching Cards (15 cards - 1 to 99 - with helper sheet - a4).pdf",
+        "bytes": 1018372
+      },
+      {
+        "options": {
+          "help_sheet": "yes",
+          "max_number": "99",
+          "number_cards": "15",
+          "paper_size": "letter"
+        },
+        "filename": "Searching Cards (15 cards - 1 to 99 - with helper sheet - letter).pdf",
+        "bytes": 913196
+      },
+      {
+        "options": {
+          "help_sheet": "yes",
+          "max_number": "99",
+          "number_cards": "31",
+          "paper_size": "a4"
+        },
+        "filename": "Searching Cards (31 cards - 1 to 99 - with helper sheet - a4).pdf",
+        "bytes": 2108200
+      },
+      {
+        "options": {
+          "help_sheet": "yes",
+          "max_number": "99",
+          "number_cards": "31",
+          "paper_size": "letter"
+        },
+        "filename": "Searching Cards (31 cards - 1 to 99 - with helper sheet - letter).pdf",
+        "bytes": 1904956
+      },
+      {
+        "options": {
+          "help_sheet": "yes",
+          "max_number": "999",
+          "number_cards": "15",
+          "paper_size": "a4"
+        },
+        "filename": "Searching Cards (15 cards - 1 to 999 - with helper sheet - a4).pdf",
+        "bytes": 1056496
+      },
+      {
+        "options": {
+          "help_sheet": "yes",
+          "max_number": "999",
+          "number_cards": "15",
+          "paper_size": "letter"
+        },
+        "filename": "Searching Cards (15 cards - 1 to 999 - with helper sheet - letter).pdf",
+        "bytes": 967934
+      },
+      {
+        "options": {
+          "help_sheet": "yes",
+          "max_number": "999",
+          "number_cards": "31",
+          "paper_size": "a4"
+        },
+        "filename": "Searching Cards (31 cards - 1 to 999 - with helper sheet - a4).pdf",
+        "bytes": 2232327
+      },
+      {
+        "options": {
+          "help_sheet": "yes",
+          "max_number": "999",
+          "number_cards": "31",
+          "paper_size": "letter"
+        },
+        "filename": "Searching Cards (31 cards - 1 to 999 - with helper sheet - letter).pdf",
+        "bytes": 2019441
+      },
+      {
+        "options": {
+          "help_sheet": "yes",
+          "max_number": "blank",
+          "number_cards": "15",
+          "paper_size": "a4"
+        },
+        "filename": "Searching Cards (15 cards - Blank - with helper sheet - a4).pdf",
+        "bytes": 910803
+      },
+      {
+        "options": {
+          "help_sheet": "yes",
+          "max_number": "blank",
+          "number_cards": "15",
+          "paper_size": "letter"
+        },
+        "filename": "Searching Cards (15 cards - Blank - with helper sheet - letter).pdf",
+        "bytes": 822094
+      },
+      {
+        "options": {
+          "help_sheet": "yes",
+          "max_number": "blank",
+          "number_cards": "31",
+          "paper_size": "a4"
+        },
+        "filename": "Searching Cards (31 cards - Blank - with helper sheet - a4).pdf",
+        "bytes": 1892069
+      },
+      {
+        "options": {
+          "help_sheet": "yes",
+          "max_number": "blank",
+          "number_cards": "31",
+          "paper_size": "letter"
+        },
+        "filename": "Searching Cards (31 cards - Blank - with helper sheet - letter).pdf",
+        "bytes": 1709634
+      },
+      {
+        "options": {
+          "help_sheet": "no",
+          "max_number": "cards",
+          "number_cards": "15",
+          "paper_size": "a4"
+        },
+        "filename": "Searching Cards (15 cards - 1 to 15 - without helper sheet - a4).pdf",
+        "bytes": 961879
+      },
+      {
+        "options": {
+          "help_sheet": "no",
+          "max_number": "cards",
+          "number_cards": "15",
+          "paper_size": "letter"
+        },
+        "filename": "Searching Cards (15 cards - 1 to 15 - without helper sheet - letter).pdf",
+        "bytes": 869737
+      },
+      {
+        "options": {
+          "help_sheet": "no",
+          "max_number": "cards",
+          "number_cards": "31",
+          "paper_size": "a4"
+        },
+        "filename": "Searching Cards (31 cards - 1 to 31 - without helper sheet - a4).pdf",
+        "bytes": 2063754
+      },
+      {
+        "options": {
+          "help_sheet": "no",
+          "max_number": "cards",
+          "number_cards": "31",
+          "paper_size": "letter"
+        },
+        "filename": "Searching Cards (31 cards - 1 to 31 - without helper sheet - letter).pdf",
+        "bytes": 1868958
+      },
+      {
+        "options": {
+          "help_sheet": "no",
+          "max_number": "99",
+          "number_cards": "15",
+          "paper_size": "a4"
+        },
+        "filename": "Searching Cards (15 cards - 1 to 99 - without helper sheet - a4).pdf",
+        "bytes": 1006631
+      },
+      {
+        "options": {
+          "help_sheet": "no",
+          "max_number": "99",
+          "number_cards": "15",
+          "paper_size": "letter"
+        },
+        "filename": "Searching Cards (15 cards - 1 to 99 - without helper sheet - letter).pdf",
+        "bytes": 910797
+      },
+      {
+        "options": {
+          "help_sheet": "no",
+          "max_number": "99",
+          "number_cards": "31",
+          "paper_size": "a4"
+        },
+        "filename": "Searching Cards (31 cards - 1 to 99 - without helper sheet - a4).pdf",
+        "bytes": 2090406
+      },
+      {
+        "options": {
+          "help_sheet": "no",
+          "max_number": "99",
+          "number_cards": "31",
+          "paper_size": "letter"
+        },
+        "filename": "Searching Cards (31 cards - 1 to 99 - without helper sheet - letter).pdf",
+        "bytes": 1900697
+      },
+      {
+        "options": {
+          "help_sheet": "no",
+          "max_number": "999",
+          "number_cards": "15",
+          "paper_size": "a4"
+        },
+        "filename": "Searching Cards (15 cards - 1 to 999 - without helper sheet - a4).pdf",
+        "bytes": 1045411
+      },
+      {
+        "options": {
+          "help_sheet": "no",
+          "max_number": "999",
+          "number_cards": "15",
+          "paper_size": "letter"
+        },
+        "filename": "Searching Cards (15 cards - 1 to 999 - without helper sheet - letter).pdf",
+        "bytes": 953802
+      },
+      {
+        "options": {
+          "help_sheet": "no",
+          "max_number": "999",
+          "number_cards": "31",
+          "paper_size": "a4"
+        },
+        "filename": "Searching Cards (31 cards - 1 to 999 - without helper sheet - a4).pdf",
+        "bytes": 2196369
+      },
+      {
+        "options": {
+          "help_sheet": "no",
+          "max_number": "999",
+          "number_cards": "31",
+          "paper_size": "letter"
+        },
+        "filename": "Searching Cards (31 cards - 1 to 999 - without helper sheet - letter).pdf",
+        "bytes": 1984303
+      },
+      {
+        "options": {
+          "help_sheet": "no",
+          "max_number": "blank",
+          "number_cards": "15",
+          "paper_size": "a4"
+        },
+        "filename": "Searching Cards (15 cards - Blank - without helper sheet - a4).pdf",
+        "bytes": 895301
+      },
+      {
+        "options": {
+          "help_sheet": "no",
+          "max_number": "blank",
+          "number_cards": "15",
+          "paper_size": "letter"
+        },
+        "filename": "Searching Cards (15 cards - Blank - without helper sheet - letter).pdf",
+        "bytes": 806597
+      },
+      {
+        "options": {
+          "help_sheet": "no",
+          "max_number": "blank",
+          "number_cards": "31",
+          "paper_size": "a4"
+        },
+        "filename": "Searching Cards (31 cards - Blank - without helper sheet - a4).pdf",
+        "bytes": 1876570
+      },
+      {
+        "options": {
+          "help_sheet": "no",
+          "max_number": "blank",
+          "number_cards": "31",
+          "paper_size": "letter"
+        },
+        "filename": "Searching Cards (31 cards - Blank - without helper sheet - letter).pdf",
+        "bytes": 1694130
+      }
+    ]
+  },
+  {
+    "slug": "sorting-network",
+    "name": "Sorting Network",
+    "description": "<p>This resource will show you how computers sort random numbers into order using a thing called a sorting network.</p>\n<p>Can be used with the <a href=\"\" title=\"resources:resource&quot; &quot;sorting-network-cards\">Sorting Network cards resource</a>.</p>",
+    "options": [
+      {
+        "name": "paper_size",
+        "label": "Paper Size",
+        "default": "a4",
+        "values": [
+          {
+            "value": "a4",
+            "label": "A4"
+          },
+          {
+            "value": "letter",
+            "label": "US Letter"
+          }
+        ]
+      },
+      {
+        "name": "prefilled_values",
+        "label": "Prefill with Numbers",
+        "default": "easy",
+        "values": [
+          {
+            "value": "easy",
+            "label": "Easy Numbers (1 digits)"
+          },
+          {
+            "value": "medium",
+            "label": "Medium Numbers (2 digits)"
+          },
+          {
+            "value": "hard",
+            "label": "Hard Numbers (3 digits)"
+          },
+          {
+            "value": "blank",
+            "label": "None (Blank - Useful as template)"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "options": {
+          "paper_size": "a4",
+          "prefilled_values": "easy"
+        },
+        "filename": "Sorting Network (Easy Numbers (1 digits) - a4).pdf",
+        "bytes": 6727912
+      },
+      {
+        "options": {
+          "paper_size": "a4",
+          "prefilled_values": "medium"
+        },
+        "filename": "Sorting Network (Medium Numbers (2 digits) - a4).pdf",
+        "bytes": 6761230
+      },
+      {
+        "options": {
+          "paper_size": "a4",
+          "prefilled_values": "hard"
+        },
+        "filename": "Sorting Network (Hard Numbers (3 digits) - a4).pdf",
+        "bytes": 6760420
+      },
+      {
+        "options": {
+          "paper_size": "a4",
+          "prefilled_values": "blank"
+        },
+        "filename": "Sorting Network (None (Blank - Useful as template) - a4).pdf",
+        "bytes": 348028
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "prefilled_values": "easy"
+        },
+        "filename": "Sorting Network (Easy Numbers (1 digits) - letter).pdf",
+        "bytes": 6189751
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "prefilled_values": "medium"
+        },
+        "filename": "Sorting Network (Medium Numbers (2 digits) - letter).pdf",
+        "bytes": 6233029
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "prefilled_values": "hard"
+        },
+        "filename": "Sorting Network (Hard Numbers (3 digits) - letter).pdf",
+        "bytes": 6231588
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "prefilled_values": "blank"
+        },
+        "filename": "Sorting Network (None (Blank - Useful as template) - letter).pdf",
+        "bytes": 321544
+      }
+    ]
+  },
+  {
+    "slug": "sorting-network-cards",
+    "name": "Sorting Network Cards",
+    "description": "<p>These cards are to be used with the <a href=\"\" title=\"resources:resource&quot; &quot;sorting-network\">Sorting Network resource</a>.</p>",
+    "options": [
+      {
+        "name": "paper_size",
+        "label": "Paper Size",
+        "default": "a4",
+        "values": [
+          {
+            "value": "a4",
+            "label": "A4"
+          },
+          {
+            "value": "letter",
+            "label": "US Letter"
+          }
+        ]
+      },
+      {
+        "name": "type",
+        "label": "Card Type",
+        "default": "large_numbers",
+        "values": [
+          {
+            "value": "small_numbers",
+            "label": "Small numbers (1 to 10)"
+          },
+          {
+            "value": "large_numbers",
+            "label": "Large numbers (7 digit numbers)"
+          },
+          {
+            "value": "letters",
+            "label": "Letters"
+          },
+          {
+            "value": "words",
+            "label": "Words"
+          },
+          {
+            "value": "fractions",
+            "label": "Fractions"
+          },
+          {
+            "value": "butterfly",
+            "label": "Butterfly life cycle"
+          },
+          {
+            "value": "riding_hood",
+            "label": "Little Red Riding Hood"
+          },
+          {
+            "value": "kauri_tree",
+            "label": "Kauri tree"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "options": {
+          "paper_size": "a4",
+          "type": "small_numbers"
+        },
+        "filename": "Sorting Network Cards (Small numbers (1 to 10) - a4).pdf",
+        "bytes": 185853
+      },
+      {
+        "options": {
+          "paper_size": "a4",
+          "type": "large_numbers"
+        },
+        "filename": "Sorting Network Cards (Large numbers (7 digit numbers) - a4).pdf",
+        "bytes": 486357
+      },
+      {
+        "options": {
+          "paper_size": "a4",
+          "type": "letters"
+        },
+        "filename": "Sorting Network Cards (Letters - a4).pdf",
+        "bytes": 212378
+      },
+      {
+        "options": {
+          "paper_size": "a4",
+          "type": "words"
+        },
+        "filename": "Sorting Network Cards (Words - a4).pdf",
+        "bytes": 213934
+      },
+      {
+        "options": {
+          "paper_size": "a4",
+          "type": "fractions"
+        },
+        "filename": "Sorting Network Cards (Fractions - a4).pdf",
+        "bytes": 207271
+      },
+      {
+        "options": {
+          "paper_size": "a4",
+          "type": "butterfly"
+        },
+        "filename": "Sorting Network Cards (Butterfly life cycle - a4).pdf",
+        "bytes": 502846
+      },
+      {
+        "options": {
+          "paper_size": "a4",
+          "type": "riding_hood"
+        },
+        "filename": "Sorting Network Cards (Little Red Riding Hood - a4).pdf",
+        "bytes": 1441049
+      },
+      {
+        "options": {
+          "paper_size": "a4",
+          "type": "kauri_tree"
+        },
+        "filename": "Sorting Network Cards (Kauri tree - a4).pdf",
+        "bytes": 562924
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "type": "small_numbers"
+        },
+        "filename": "Sorting Network Cards (Small numbers (1 to 10) - letter).pdf",
+        "bytes": 171021
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "type": "large_numbers"
+        },
+        "filename": "Sorting Network Cards (Large numbers (7 digit numbers) - letter).pdf",
+        "bytes": 467846
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "type": "letters"
+        },
+        "filename": "Sorting Network Cards (Letters - letter).pdf",
+        "bytes": 195820
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "type": "words"
+        },
+        "filename": "Sorting Network Cards (Words - letter).pdf",
+        "bytes": 198191
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "type": "fractions"
+        },
+        "filename": "Sorting Network Cards (Fractions - letter).pdf",
+        "bytes": 191620
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "type": "butterfly"
+        },
+        "filename": "Sorting Network Cards (Butterfly life cycle - letter).pdf",
+        "bytes": 460182
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "type": "riding_hood"
+        },
+        "filename": "Sorting Network Cards (Little Red Riding Hood - letter).pdf",
+        "bytes": 1317085
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "type": "kauri_tree"
+        },
+        "filename": "Sorting Network Cards (Kauri tree - letter).pdf",
+        "bytes": 508775
+      }
+    ]
+  },
+  {
+    "slug": "train-stations",
+    "name": "Train Stations",
+    "description": "<p>This resource contains printouts for the modulo activities.</p>",
+    "options": [
+      {
+        "name": "paper_size",
+        "label": "Paper Size",
+        "default": "a4",
+        "values": [
+          {
+            "value": "a4",
+            "label": "A4"
+          },
+          {
+            "value": "letter",
+            "label": "US Letter"
+          }
+        ]
+      },
+      {
+        "name": "tracks",
+        "label": "Train track shape",
+        "default": "circular",
+        "values": [
+          {
+            "value": "circular",
+            "label": "Circular"
+          },
+          {
+            "value": "twisted",
+            "label": "Twisted"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "options": {
+          "paper_size": "a4",
+          "tracks": "circular"
+        },
+        "filename": "Train Stations (Circular - a4).pdf",
+        "bytes": 299894
+      },
+      {
+        "options": {
+          "paper_size": "a4",
+          "tracks": "twisted"
+        },
+        "filename": "Train Stations (Twisted - a4).pdf",
+        "bytes": 381206
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "tracks": "circular"
+        },
+        "filename": "Train Stations (Circular - letter).pdf",
+        "bytes": 276856
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "tracks": "twisted"
+        },
+        "filename": "Train Stations (Twisted - letter).pdf",
+        "bytes": 351249
+      }
+    ]
+  },
+  {
+    "slug": "treasure-island",
+    "name": "Treasure Island",
+    "description": "<p>This resource contains printouts for the Treasure Island activity for learning about Finite State Automata.\nYou will need a map printout for each participant, and one set of island posters.</p>",
+    "options": [
+      {
+        "name": "paper_size",
+        "label": "Paper Size",
+        "default": "a4",
+        "values": [
+          {
+            "value": "a4",
+            "label": "A4"
+          },
+          {
+            "value": "letter",
+            "label": "US Letter"
+          }
+        ]
+      },
+      {
+        "name": "type",
+        "label": "Printable type",
+        "default": "map",
+        "values": [
+          {
+            "value": "map",
+            "label": "Student map"
+          },
+          {
+            "value": "island",
+            "label": "Island posters"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "options": {
+          "paper_size": "a4",
+          "type": "map"
+        },
+        "filename": "Treasure Island (Student map - a4).pdf",
+        "bytes": 379746
+      },
+      {
+        "options": {
+          "paper_size": "a4",
+          "type": "island"
+        },
+        "filename": "Treasure Island (Island posters - a4).pdf",
+        "bytes": 1704428
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "type": "map"
+        },
+        "filename": "Treasure Island (Student map - letter).pdf",
+        "bytes": 344141
+      },
+      {
+        "options": {
+          "paper_size": "letter",
+          "type": "island"
+        },
+        "filename": "Treasure Island (Island posters - letter).pdf",
+        "bytes": 1567311
       }
     ]
   }

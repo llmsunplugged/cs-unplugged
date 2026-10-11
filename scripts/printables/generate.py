@@ -19,6 +19,8 @@
 
 Runs the upstream generator classes unmodified, with just enough Django
 configured in-process to render their templates (no database, no server).
+Seeds `random` per option combination, so the generators that shuffle (sorting
+networks, number hunt, searching cards) produce the same bytes on every run.
 Writes PDFs to <out>/<slug>/, named exactly as upstream's `makeresources`
 names them (and so as production serves them under /static/resources/en/<slug>/),
 then merges the resource's metadata into resources.json.
@@ -29,16 +31,18 @@ Stubbed/replaced relative to upstream:
 - Resource model rows (slug, name, content, copies): read from
   resources/content/structure/resources.yaml and content/en/<slug>.md instead.
 - css/print-resource-pdf.css: upstream builds it from SCSS + Bootstrap via gulp;
-  here a hand-ported plain-CSS copy of the non-Bootstrap rules is used.
+  here build-print-css.py compiles the same SCSS and the result is committed.
 - Thumbnails: upstream uses WeasyPrint's removed write_png; the default-options
   thumbnail page is rasterised from a one-page PDF with pdfium instead.
 """
 
 import json
 import os
+import random
 import shutil
 import sys
 import time
+import zlib
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -47,23 +51,7 @@ import typer
 REPO_ROOT = Path(__file__).resolve().parents[2]
 LANGUAGE = "en"
 
-# Hand-port of csunplugged/static/scss/print-resource-pdf.scss minus Bootstrap
-# (which only styles text the image-based pages don't contain).
-PRINT_CSS = """
-@page { margin: 10mm 10mm 20mm 10mm; }
-body { margin: 0; font-family: 'Open Sans', 'Noto Sans', sans-serif; }
-footer { bottom: -13mm; }
-header { text-align: center; width: 100%; position: relative; height: 8mm;
-  margin-bottom: -8mm; font-size: 0.8em; color: #888; }
-.fixed-running-element { text-align: center; width: 100%; position: fixed;
-  margin: 0; font-size: 0.8em; color: #888; }
-.fixed-running-element img { max-height: 1.5em; vertical-align: text-bottom; }
-div.page-break { page-break-after: always; }
-div.resource-image-container { text-align: center; }
-img.resource-image { max-width: 100%; }
-body.paper-a4 img.resource-image { max-height: 257mm !important; }
-body.paper-letter img.resource-image { max-height: 239mm !important; }
-"""
+PRINT_CSS = Path(__file__).resolve().parent / "print-resource-pdf.css"
 
 
 def configure_django(upstream: Path, build_root: Path) -> None:
@@ -89,10 +77,30 @@ def configure_django(upstream: Path, build_root: Path) -> None:
     django.setup()
 
 
+def use_upstream_fonts(upstream: Path, build_root: Path) -> None:
+    """Point fontconfig at upstream's fonts, as its Docker image installs them.
+
+    Upstream's CSS names "CS Unplugged Headings" with no @font-face, so the font
+    must be a system font; the OTF's family is just "CS Unplugged", hence the alias.
+    """
+    conf = build_root / "fonts.conf"
+    conf.write_text(f"""<?xml version="1.0"?>
+<fontconfig>
+  <include ignore_missing="yes">/etc/fonts/fonts.conf</include>
+  <dir>{upstream / "static/fonts"}</dir>
+  <match target="pattern">
+    <test name="family"><string>CS Unplugged Headings</string></test>
+    <edit name="family" mode="assign" binding="same"><string>CS Unplugged</string></edit>
+  </match>
+</fontconfig>
+""", encoding="utf-8")
+    os.environ["FONTCONFIG_FILE"] = str(conf)  # before weasyprint loads fontconfig
+
+
 def prepare_build_root(upstream: Path, build_root: Path) -> None:
     (build_root / "css").mkdir(parents=True, exist_ok=True)
     (build_root / "img").mkdir(parents=True, exist_ok=True)
-    (build_root / "css" / "print-resource-pdf.css").write_text(PRINT_CSS, encoding="utf-8")
+    (build_root / "css" / "print-resource-pdf.css").write_bytes(PRINT_CSS.read_bytes())
     shutil.copy(upstream / "static/img/logo-small.png", build_root / "img/logo-small.png")
 
 
@@ -121,6 +129,7 @@ def main(
     out, metadata, thumbnail_dir = out.resolve(), metadata.resolve(), thumbnail_dir.resolve()
     build_root = out.parent / ".build"
     prepare_build_root(upstream, build_root)
+    use_upstream_fonts(upstream, build_root)
     configure_django(upstream, build_root)
 
     from django.http.request import QueryDict
@@ -145,7 +154,9 @@ def main(
     for combo in combos:
         if copies:
             combo = {**combo, "copies": 20}  # settings.RESOURCE_COPY_AMOUNT upstream
-        generator = get_resource_generator(module, QueryDict(urlencode(combo, doseq=True)))
+        query = urlencode(combo, doseq=True)
+        random.seed(zlib.crc32(f"{slug}?{query}".encode()))
+        generator = get_resource_generator(module, QueryDict(query))
         pdf, filename = generator.pdf(name)
         filename = f"{filename}.pdf"
         (pdf_dir / filename).write_bytes(pdf)
@@ -157,7 +168,7 @@ def main(
         print(f"  {filename} ({len(pdf):,} bytes)")
     print(f"{len(files)} PDFs in {time.monotonic() - start:.1f}s -> {pdf_dir}")
 
-    write_thumbnail(module, name, copies, thumbnail_dir / slug / "thumbnail.png", out.parent / ".build")
+    write_thumbnail(slug, module, name, thumbnail_dir / slug / "thumbnail.png")
 
     entry = {
         "slug": slug,
@@ -181,16 +192,17 @@ def main(
     print(f"metadata -> {metadata}")
 
 
-def write_thumbnail(module: str, name: str, copies: bool, path: Path, build_root: Path) -> None:
+def write_thumbnail(slug: str, module: str, name: str, path: Path) -> None:
     """Rasterise the page flagged `thumbnail` (default options) at 72 dpi, as upstream does."""
     import pypdfium2 as pdfium
     from resources.utils.get_resource_generator import get_resource_generator
 
     from django.http.request import QueryDict
 
-    generator = get_resource_generator(module)
     defaults = get_resource_generator(module).get_option_defaults()
-    generator = get_resource_generator(module, QueryDict(urlencode(defaults)))
+    query = urlencode(defaults)
+    random.seed(zlib.crc32(f"{slug}?{query}".encode()))
+    generator = get_resource_generator(module, QueryDict(query))
     generator.copies = False
     original = generator.data
     generator.data = lambda: [p for p in _as_list(original()) if p.get("thumbnail")] or _as_list(original())[:1]
