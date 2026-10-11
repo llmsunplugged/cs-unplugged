@@ -62,6 +62,9 @@ cases, converts its Markdown to MDX and copies the images it uses. It stops on
 any verto tag it does not know. Re-running it overwrites the topic, so port
 first and edit afterwards.
 
+The other sections have their own scripts, run the same way:
+`pnpm run port:at-home` and `pnpm run port:at-a-distance`.
+
 ## At a distance
 
 ```bash
