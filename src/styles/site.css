@@ -318,8 +318,6 @@ pre.scratchblocks {
   color: white;
 }
 
-
-
 .about-nav ul {
   display: flex;
   flex-wrap: wrap;
@@ -336,4 +334,3 @@ pre.scratchblocks {
 .panel__icon {
   float: inline-end;
 }
-
