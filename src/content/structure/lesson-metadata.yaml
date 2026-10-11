@@ -1,0 +1,72 @@
+# Metadata the Django site never recorded for the at-home activities and the
+# at-a-distance lessons, so that every lesson can be described, filtered and
+# searched the same way as a classroom lesson (src/lib/lessons.ts).
+#
+# Written for this site, not ported: the port scripts never touch this file.
+#
+#   topics  the topics the lesson belongs with. Each follows a link the
+#           lesson's own text makes to that topic, except those under
+#           `inferred`.
+#   ages    age groups from age-groups.yaml. The Django site gave none for
+#           these lessons; all are inferred from each activity's "Skills
+#           needed" list and the age groups of its classroom counterpart.
+#
+# `inferred` names the fields that are a judgement and still need checking by
+# the content team. Durations are left out: nothing in the content says how
+# long these take.
+
+at-home:
+  mind-reading-magic:
+    topics: [error-detection-and-correction]
+    ages: [5-7, 8-10]
+    inferred: [topics, ages]
+  binary-challenge:
+    topics: [binary-numbers]
+    ages: [5-7, 8-10]
+    inferred: [ages]
+  guess-my-number:
+    topics: [searching-algorithms]
+    ages: [5-7, 8-10]
+    inferred: [topics, ages]
+  find-my-card:
+    topics: [searching-algorithms, binary-numbers]
+    ages: [5-7, 8-10]
+    inferred: [topics, ages]
+  guess-the-sentence:
+    # information theory, which has no topic on this site
+    topics: []
+    ages: [8-10, 11-14]
+    inferred: [ages]
+  unlocking-the-secret-in-product-codes:
+    topics: [error-detection-and-correction]
+    ages: [8-10, 11-14]
+    inferred: [ages]
+  kidbots:
+    topics: [kidbots]
+    ages: [5-7, 8-10]
+    inferred: [ages]
+  squeezing-pictures:
+    topics: [image-representation]
+    ages: [5-7, 8-10]
+    inferred: [topics, ages]
+
+at-a-distance:
+  stroop-effect:
+    # human-computer interaction, which has no topic on this site
+    topics: []
+  algorithms:
+    topics: [searching-algorithms]
+  binary-representation:
+    topics: [binary-numbers]
+  parity-magic:
+    topics: [error-detection-and-correction]
+  qr-codes:
+    topics: [error-detection-and-correction]
+  product-code-check-digits:
+    topics: [error-detection-and-correction]
+  image-compression:
+    topics: [image-representation]
+  information-theory:
+    topics: []
+  finite-state-automata:
+    topics: []

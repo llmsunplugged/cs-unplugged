@@ -1,0 +1,113 @@
+---
+// The facts about a lesson, shown the same way on every kind of lesson page.
+// Each value is also a search filter: Pagefind reads data-pagefind-filter
+// even here, inside a block whose text stays out of the index.
+import {
+  agesLabel,
+  durationLabel,
+  FORMATS,
+  type LessonSummary,
+} from "../lib/lessons";
+
+interface Props {
+  lesson: LessonSummary;
+}
+
+const { lesson } = Astro.props;
+---
+
+<dl class="lesson-meta" data-pagefind-ignore>
+  <div>
+    <dt>Format</dt>
+    <dd data-pagefind-filter="format">{FORMATS[lesson.format]}</dd>
+  </div>
+  {lesson.topics.length > 0 && (
+    <div>
+      <dt>{lesson.topics.length === 1 ? "Topic" : "Topics"}</dt>
+      {lesson.topics.map((topic) => (
+        <dd>
+          <a href={topic.href} data-pagefind-filter="topic">
+            {topic.title}
+          </a>
+        </dd>
+      ))}
+    </div>
+  )}
+  {lesson.duration && (
+    <div>
+      <dt>Duration</dt>
+      <dd data-pagefind-filter="duration">{durationLabel(lesson.duration)}</dd>
+    </div>
+  )}
+  {lesson.ages.length > 0 && (
+    <div>
+      <dt>Ages</dt>
+      {lesson.ages.map((ages) => (
+        <dd data-pagefind-filter="ages">{agesLabel(ages)}</dd>
+      ))}
+    </div>
+  )}
+  {lesson.audiences.length > 0 && (
+    <div>
+      <dt>Suitability</dt>
+      {lesson.audiences.map((audience) => (
+        <dd
+          class:list={["verdict", `verdict--${audience.verdict}`]}
+          data-pagefind-filter={
+            audience.verdict === "suitable"
+              ? `suitable for:${audience.name}`
+              : undefined
+          }
+        >
+          {audience.name}: <strong>{audience.label}</strong>
+        </dd>
+      ))}
+    </div>
+  )}
+  {lesson.curriculumAreas.length > 0 && (
+    <div>
+      <dt>Curriculum areas</dt>
+      {lesson.curriculumAreas.map((area) => (
+        <dd data-pagefind-filter="curriculum area">{area.name}</dd>
+      ))}
+    </div>
+  )}
+</dl>
+
+<style>
+  .lesson-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 0.75rem 1.5rem;
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid color-mix(in oklab, currentcolor 20%, transparent);
+    border-inline-start: 0.25rem solid var(--at-secondary);
+  }
+
+  dt {
+    font-size: var(--at-font-size-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .verdict::before {
+    content: "✓ ";
+    color: var(--at-success);
+  }
+
+  .verdict--not-recommended::before {
+    content: "~ ";
+    color: var(--at-warning);
+  }
+
+  .verdict--not-suitable::before {
+    content: "✕ ";
+    color: var(--at-error);
+  }
+</style>

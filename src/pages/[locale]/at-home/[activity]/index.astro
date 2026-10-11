@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import Doc from "../../../../components/Doc.astro";
+import LessonMeta from "../../../../components/LessonMeta.astro";
 import Page from "../../../../layouts/Page.astro";
 import {
   type Activity,
@@ -11,6 +12,7 @@ import {
 } from "../../../../lib/at-home";
 import type { Locale } from "../../../../lib/content";
 import { image } from "../../../../lib/images";
+import { findLesson } from "../../../../lib/lessons";
 
 export const getStaticPaths = activityPaths;
 
@@ -43,6 +45,8 @@ const contents = [
   kind="At home activity"
   breadcrumbs={[{ text: "At home", href: atHomeUrl(locale) }]}
 >
+  <LessonMeta lesson={findLesson(locale, "at-home", activity.slug)} />
+
   <nav class="contents" aria-labelledby="contents-heading" data-pagefind-ignore>
     <h2 id="contents-heading">Table of contents</h2>
     <ul>

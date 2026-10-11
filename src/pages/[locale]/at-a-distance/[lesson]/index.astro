@@ -2,8 +2,8 @@
 import { Image } from "astro:assets";
 import Callout from "astro-theme-university/components/Callout.astro";
 import ControlsHelp from "../../../../components/at-a-distance/ControlsHelp.astro";
-import Suitability from "../../../../components/at-a-distance/Suitability.astro";
 import Doc from "../../../../components/Doc.astro";
+import LessonMeta from "../../../../components/LessonMeta.astro";
 import Page from "../../../../layouts/Page.astro";
 import {
   distanceCrumbs,
@@ -14,6 +14,7 @@ import {
 } from "../../../../lib/at-a-distance";
 import type { Locale } from "../../../../lib/content";
 import { image } from "../../../../lib/images";
+import { findLesson } from "../../../../lib/lessons";
 
 export const getStaticPaths = distanceLessonPaths;
 
@@ -28,10 +29,8 @@ const slides = distanceSlidesUrl(locale, lesson);
   kind="At a distance"
   breadcrumbs={distanceCrumbs(locale)}
 >
-  <div class="lesson-suitability" data-pagefind-ignore>
-    {lesson.icon && <Image src={image(lesson.icon)} alt="" />}
-    <Suitability {lesson} />
-  </div>
+  {lesson.icon && <Image src={image(lesson.icon)} alt="" />}
+  <LessonMeta lesson={findLesson(locale, "at-a-distance", lesson.slug)} />
 
   <Doc {locale} file={lesson.introduction} />
 
@@ -111,22 +110,6 @@ const slides = distanceSlidesUrl(locale, lesson);
 </Page>
 
 <style>
-  .lesson-suitability {
-    display: flex;
-    gap: var(--at-spacing-md);
-    align-items: center;
-    max-width: 24rem;
-  }
-
-  .lesson-suitability img {
-    width: auto;
-    max-height: 5rem;
-  }
-
-  .lesson-suitability :global(.suitability) {
-    flex: 1;
-  }
-
   .resource-buttons {
     --atd-colour: #800256;
 

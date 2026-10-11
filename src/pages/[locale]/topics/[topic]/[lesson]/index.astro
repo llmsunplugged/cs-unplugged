@@ -1,9 +1,11 @@
 ---
 import { Image } from "astro:assets";
 import Doc from "../../../../../components/Doc.astro";
+import LessonMeta from "../../../../../components/LessonMeta.astro";
 import Outcomes from "../../../../../components/Outcomes.astro";
 import Page from "../../../../../layouts/Page.astro";
 import type { Lesson, Locale, Topic } from "../../../../../lib/content";
+import { findLesson } from "../../../../../lib/lessons";
 import { lessonPaths, topicCrumbs } from "../../../../../lib/paths";
 import { findResource } from "../../../../../lib/resources";
 import { lessonChallengesUrl, resourceUrl } from "../../../../../lib/urls";
@@ -30,21 +32,14 @@ const thumbnail = (slug: string) =>
   kind="Lesson"
   breadcrumbs={topicCrumbs(locale, topic)}
 >
-  <ul data-pagefind-ignore>
-    {lesson.duration && (
-      <li>
-        <strong>Duration:</strong> {lesson.duration} minutes
-      </li>
-    )}
-    {lesson.ages.map((age) => (
-      <li>
-        <strong>
-          Ages {age.min} to {age.max}:
-        </strong>{" "}
-        Lesson {age.number}
-      </li>
-    ))}
-  </ul>
+  <LessonMeta
+    lesson={findLesson(locale, "classroom", lesson.slug, topic.slug)}
+  />
+  {lesson.ages.length > 0 && (
+    <p data-pagefind-ignore>
+      {`${lesson.ages.map((age) => `Lesson ${age.number} for ages ${age.min} to ${age.max}`).join(", ")}.`}
+    </p>
+  )}
 
   <Outcomes outcomes={lesson.outcomes} />
 

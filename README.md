@@ -48,6 +48,11 @@ public URL of the bucket that holds the printable PDFs.
   is [Blockly](https://developers.google.com/blockly) with the Django site's
   Scratch-style blocks, kept as upstream wrote them in `src/vendor/blockly/`;
   the blocks generate Python for the same runner.
+- Every lesson, whichever section it is in, is described the same way by
+  `src/lib/lessons.ts` and shown by `src/components/LessonMeta.astro`, whose
+  values are also the search filters. What the Django site never recorded for
+  the at-home and at-a-distance lessons is in
+  `src/content/structure/lesson-metadata.yaml`.
 - Search is [Pagefind](https://pagefind.app), with a content-type filter, at
   `/en/search/`.
 
