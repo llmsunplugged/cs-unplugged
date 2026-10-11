@@ -8,11 +8,15 @@ export const HARNESS = `
 import io
 import sys
 import traceback
+import warnings
 
 
 def run_program(source, stdin_text):
     try:
-        code = compile(source, "test.py", "exec")
+        # compiler warnings went nowhere a learner saw on the Jobe server either
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            code = compile(source, "test.py", "exec")
     except SyntaxError as error:
         return {"outcome": "syntax-error", "stdout": "", "detail": "".join(traceback.format_exception_only(error))}
 

@@ -6,6 +6,7 @@ dist/
 
 # Filled by scripts/prepare-public.ts
 public/pyodide/
+public/blockly-media/
 public/static/
 
 # Generated printables: these go to the bucket, never into git

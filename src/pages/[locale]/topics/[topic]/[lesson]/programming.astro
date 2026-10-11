@@ -1,7 +1,11 @@
 ---
 import Page from "../../../../../layouts/Page.astro";
 import type { Lesson, Locale, Topic } from "../../../../../lib/content";
-import { lessonCrumbs, lessonPaths } from "../../../../../lib/paths";
+import {
+  editorChallenges,
+  lessonCrumbs,
+  lessonPaths,
+} from "../../../../../lib/paths";
 import { challengeUrl, editorLessonUrl } from "../../../../../lib/urls";
 
 export const getStaticPaths = () =>
@@ -17,9 +21,14 @@ const { topic, lesson } = Astro.props as { topic: Topic; lesson: Lesson };
   breadcrumbs={lessonCrumbs(locale, topic, lesson)}
 >
   <p>
-    Programming challenges for <strong>{lesson.title}</strong>. Students can
-    write and test their Python in the browser in{" "}
-    <a href={editorLessonUrl(locale, lesson)}>Plugging it in</a>.
+    Programming challenges for <strong>{lesson.title}</strong>.
+    {editorChallenges(lesson).length > 0 && (
+      <>
+        {" "}
+        Students can write and test their programs in the browser in{" "}
+        <a href={editorLessonUrl(locale, lesson)}>Plugging it in</a>.
+      </>
+    )}
   </p>
   <table>
     <thead>

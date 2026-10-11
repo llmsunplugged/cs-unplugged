@@ -1,6 +1,11 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
-  "ignorePatterns": ["public/pyodide/**", "src/content/**"],
+  "ignorePatterns": [
+    "public/pyodide/**",
+    "public/blockly-media/**",
+    "src/content/**",
+    "src/vendor/**"
+  ],
   "overrides": [
     {
       "files": ["**/*.md", "**/*.mdx"],

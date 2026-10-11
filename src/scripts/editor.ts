@@ -1,15 +1,20 @@
-// The Plugging it in code editor: CodeMirror over the page's <textarea>, the
+// The Plugging it in code editor: a typed-Python or block-based editor, the
 // Pyodide runner behind the "Test code" button, and attempts kept in
 // localStorage.
 
-import { indentWithTab } from "@codemirror/commands";
-import { python } from "@codemirror/lang-python";
-import { indentUnit } from "@codemirror/language";
-import { keymap } from "@codemirror/view";
-import { basicSetup, EditorView } from "codemirror";
 import { type AttemptStatus, loadAttempts, saveAttempt } from "../lib/attempts";
-import { blankInputPrompts, type TestCase, type Verdict } from "../lib/runner/check";
+import type { TestCase, Verdict } from "../lib/runner/check";
 import { runTestCases, warmUp } from "../lib/runner/client";
+
+/** What either kind of editor gives the page. */
+export interface ProgramEditor {
+  /** The attempt as it is kept in localStorage. */
+  saved: () => string;
+  /** The Python the "Download" button hands over. */
+  download: () => string;
+  /** The Python to run against the test cases. */
+  program: () => string;
+}
 
 interface EditorData {
   challenge: string;
@@ -18,7 +23,6 @@ interface EditorData {
 }
 
 const data = JSON.parse(document.querySelector("#editor-data")!.textContent) as EditorData;
-const textarea = document.querySelector<HTMLTextAreaElement>("#code")!;
 const checkButton = document.querySelector<HTMLButtonElement>("#check")!;
 const downloadButton = document.querySelector<HTMLButtonElement>("#download")!;
 const status = document.querySelector<HTMLElement>("#runner-status")!;
@@ -41,28 +45,19 @@ function showAttempts() {
 const save = (attemptStatus: AttemptStatus) => {
   saveAttempt(data.challenge, data.language, {
     status: attemptStatus,
-    code: view.state.doc.toString(),
+    code: editor.saved(),
   });
   showAttempts();
 };
 
 let saveTimer: ReturnType<typeof setTimeout> | undefined;
-const view = new EditorView({
-  doc: loadAttempts()[data.challenge]?.[data.language]?.code ?? "",
-  extensions: [
-    basicSetup,
-    python(),
-    indentUnit.of("    "),
-    keymap.of([indentWithTab]),
-    EditorView.updateListener.of((update) => {
-      if (!update.docChanged) return;
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(save, 1000, "started");
-    }),
-  ],
+// each editor is its own chunk, so a page loads only the one it shows
+const { createEditor } =
+  data.language === "python" ? await import("./editor-python") : await import("./editor-blocks");
+const editor = createEditor(loadAttempts()[data.challenge]?.[data.language]?.code ?? "", () => {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(save, 1000, "started");
 });
-textarea.hidden = true;
-textarea.after(view.dom);
 showAttempts();
 
 function showVerdict(verdict: Verdict) {
@@ -76,8 +71,7 @@ function showVerdict(verdict: Verdict) {
 checkButton.addEventListener("click", async () => {
   checkButton.disabled = true;
   status.textContent = "Running your code…";
-  // the prompt text of input("...") would otherwise count as output
-  const verdicts = await runTestCases(blankInputPrompts(view.state.doc.toString()), data.testCases);
+  const verdicts = await runTestCases(editor.program(), data.testCases);
   verdicts.forEach(showVerdict);
   const passed = verdicts.every((verdict) => verdict.status === "Passed");
   clearTimeout(saveTimer);
@@ -88,7 +82,7 @@ checkButton.addEventListener("click", async () => {
 
 downloadButton.addEventListener("click", () => {
   const link = document.createElement("a");
-  link.href = URL.createObjectURL(new Blob([view.state.doc.toString()], { type: "text/x-python" }));
+  link.href = URL.createObjectURL(new Blob([editor.download()], { type: "text/x-python" }));
   link.download = `${data.challenge}.py`;
   link.click();
   URL.revokeObjectURL(link.href);

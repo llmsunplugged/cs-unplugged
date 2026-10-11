@@ -19,6 +19,13 @@ fs.mkdirSync(pyodideTo, { recursive: true });
 for (const file of PYODIDE)
   fs.copyFileSync(path.join(pyodideFrom, file), path.join(pyodideTo, file));
 
+// Blockly's cursors and icons, for the same reason.
+const blocklyFrom = path.dirname(createRequire(import.meta.url).resolve("blockly"));
+fs.cpSync(path.join(blocklyFrom, "media"), path.resolve("public/blockly-media"), {
+  recursive: true,
+  filter: (file) => !file.endsWith(".mp3"),
+});
+
 // The printables. They are served from a bucket and must stay out of a
 // deployed build. LOCAL_PRINTABLES (set by `pnpm run dev` and `build:local`)
 // copies the PDFs that scripts/printables/generate.py wrote to out/ into the

@@ -8,7 +8,8 @@ doing the work of the Django, Postgres and Jobe services of
 [uccser/cs-unplugged](https://github.com/uccser/cs-unplugged) with files in git
 and a build. The live site remains [www.csunplugged.org](https://www.csunplugged.org).
 
-This is a spike: one topic, Binary numbers, ported end to end in English.
+This is a spike: all seven topics, in English. The at-home, at-a-distance and
+general pages (about, principles, and so on) are not ported yet.
 
 ## Commands
 
@@ -42,6 +43,10 @@ public URL of the bucket that holds the printable PDFs.
   [Pyodide](https://pyodide.org) in a Web Worker, served from this site's own
   origin, and stops an infinite loop by terminating the worker. Attempts are
   kept in the browser's `localStorage`.
+- A challenge is attempted as typed Python or as blocks. The block-based editor
+  is [Blockly](https://developers.google.com/blockly) with the Django site's
+  Scratch-style blocks, kept as upstream wrote them in `src/vendor/blockly/`;
+  the blocks generate Python for the same runner.
 - Search is [Pagefind](https://pagefind.app), with a content-type filter, at
   `/en/search/`.
 
@@ -59,8 +64,7 @@ first and edit afterwards.
 ## Printables
 
 The PDFs are generated offline by the Django site's own generator classes and
-served from a bucket; they are never committed and never part of the built
-site.
+served from a bucket; they are never committed and never part of the built site.
 
 ```bash
 uv run scripts/printables/generate.py <path to uccser/cs-unplugged>/csunplugged <resource-slug>

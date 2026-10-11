@@ -1,11 +1,17 @@
 ---
 import Page from "../../../../../layouts/Page.astro";
 import type { Lesson, Locale, Topic } from "../../../../../lib/content";
-import { editorChallenges, lessonPaths } from "../../../../../lib/paths";
+import {
+  editorChallenges,
+  editorLanguages,
+  lessonPaths,
+} from "../../../../../lib/paths";
 import { editorUrl, lessonUrl, url } from "../../../../../lib/urls";
 
 export const getStaticPaths = () =>
-  lessonPaths().filter(({ props }) => props.lesson.challenges.length > 0);
+  lessonPaths().filter(
+    ({ props }) => editorChallenges(props.lesson).length > 0,
+  );
 
 const locale = Astro.params.locale as Locale;
 const { lesson } = Astro.props as { topic: Topic; lesson: Lesson };
@@ -27,6 +33,7 @@ const { lesson } = Astro.props as { topic: Topic; lesson: Lesson };
       <tr>
         <th>Number</th>
         <th>Challenge</th>
+        <th>Try it in</th>
         <th>Level</th>
       </tr>
     </thead>
@@ -36,10 +43,22 @@ const { lesson } = Astro.props as { topic: Topic; lesson: Lesson };
           <td>
             {challenge.set}.{challenge.number}
           </td>
+          <td>{challenge.title}</td>
           <td>
-            <a href={editorUrl(locale, lesson, challenge, "python")}>
-              {challenge.title}
-            </a>
+            {challenge.languages
+              .filter((language) =>
+                editorLanguages(challenge).some(
+                  (slug) => slug === language.slug,
+                ),
+              )
+              .map((language) => (
+                <a
+                  class="language-link"
+                  href={editorUrl(locale, lesson, challenge, language.slug)}
+                >
+                  {language.name}
+                </a>
+              ))}
           </td>
           <td>{challenge.difficulty.name}</td>
         </tr>
@@ -47,3 +66,9 @@ const { lesson } = Astro.props as { topic: Topic; lesson: Lesson };
     </tbody>
   </table>
 </Page>
+
+<style>
+  .language-link + .language-link {
+    margin-inline-start: 0.75rem;
+  }
+</style>

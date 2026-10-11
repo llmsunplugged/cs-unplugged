@@ -51,5 +51,12 @@
     "e18e/prefer-timer-args": "error",
     "e18e/prefer-url-canparse": "error"
   },
-  "ignorePatterns": ["dist/", ".astro/", "**/*.astro", "public/pyodide/"]
+  "ignorePatterns": [
+    "dist/",
+    ".astro/",
+    "**/*.astro",
+    "public/pyodide/",
+    "public/blockly-media/",
+    "src/vendor/"
+  ]
 }

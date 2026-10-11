@@ -9,7 +9,11 @@ import {
   type Locale,
   type Topic,
 } from "../../../../../../lib/content";
-import { topicCrumbs, topicPaths } from "../../../../../../lib/paths";
+import {
+  editorLanguages,
+  topicCrumbs,
+  topicPaths,
+} from "../../../../../../lib/paths";
 import { editorUrl, lessonUrl, solutionUrl } from "../../../../../../lib/urls";
 
 export const getStaticPaths = () =>
@@ -65,13 +69,14 @@ const lessons = lessonsOf(topic, challenge);
         <strong>{language.name}</strong>
       </summary>
       <div class="panel__body">
-        {language.slug === "python" && lessons[0] && (
-          <p>
-            <a href={editorUrl(locale, lessons[0], challenge, "python")}>
-              Try this challenge out in Plugging it in
-            </a>
-          </p>
-        )}
+        {editorLanguages(challenge).some((slug) => slug === language.slug) &&
+          lessons[0] && (
+            <p>
+              <a href={editorUrl(locale, lessons[0], challenge, language.slug)}>
+                Try this challenge out in Plugging it in
+              </a>
+            </p>
+          )}
         <h3>What it should look like</h3>
         <Doc {locale} file={`${dir}/${language.slug}-expected`} />
         {docId(locale, `${dir}/${language.slug}-hints`) && (

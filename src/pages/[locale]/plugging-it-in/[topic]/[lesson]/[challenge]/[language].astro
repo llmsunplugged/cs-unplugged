@@ -9,8 +9,9 @@ import {
   type Topic,
 } from "../../../../../../lib/content";
 import {
-  EDITOR_LANGUAGE,
+  type EditorLanguage,
   editorChallenges,
+  editorLanguages,
   editorPaths,
 } from "../../../../../../lib/paths";
 import { TIME_LIMIT_SECONDS } from "../../../../../../lib/runner/check";
@@ -18,7 +19,7 @@ import { editorLessonUrl, editorUrl, url } from "../../../../../../lib/urls";
 
 export const getStaticPaths = editorPaths;
 
-const LANGUAGE = EDITOR_LANGUAGE;
+const LANGUAGE = Astro.params.language as EditorLanguage;
 const locale = Astro.params.locale as Locale;
 const { topic, lesson, challenge } = Astro.props as {
   topic: Topic;
@@ -26,7 +27,12 @@ const { topic, lesson, challenge } = Astro.props as {
   challenge: Challenge;
 };
 const dir = `${topic.slug}/programming-challenges/${challenge.slug}`;
-const challenges = editorChallenges(lesson);
+const challenges = editorChallenges(lesson, LANGUAGE);
+const otherLanguages = challenge.languages.filter(
+  (language) =>
+    language.slug !== LANGUAGE &&
+    editorLanguages(challenge).some((slug) => slug === language.slug),
+);
 const index = challenges.findIndex((c) => c.slug === challenge.slug);
 const previous = challenges[index - 1];
 const next = challenges[index + 1];
@@ -49,6 +55,14 @@ const data = {
     <span class="difficulty">
       Challenge {challenge.set}.{challenge.number}: {challenge.difficulty.name}
     </span>
+    {otherLanguages.map((language) => (
+      <>
+        {" · "}
+        <a href={editorUrl(locale, lesson, challenge, language.slug)}>
+          Try it in {language.name}
+        </a>
+      </>
+    ))}
   </p>
 
   <section class="editor">
@@ -74,14 +88,30 @@ const data = {
       </details>
     </div>
 
-    <div class="editor__code">
-      <label for="code">Enter your code in the editor below</label>
-      <textarea
-        id="code"
-        rows="16"
-        spellcheck="false"
-        autocapitalize="off"
-      ></textarea>
+    <div
+      class:list={[
+        "editor__code",
+        LANGUAGE !== "python" && "editor__code--wide",
+      ]}
+    >
+      {LANGUAGE === "python" ? (
+        <>
+          <label for="code">Enter your code in the editor below</label>
+          <textarea
+            id="code"
+            rows="16"
+            spellcheck="false"
+            autocapitalize="off"
+          />
+        </>
+      ) : (
+        <>
+          <p class="editor__label" id="blocks-label">
+            Build your program from the blocks below
+          </p>
+          <div id="blocks" role="application" aria-labelledby="blocks-label" />
+        </>
+      )}
       <div class="editor__actions">
         <button type="button" id="check" class="at-button">
           Test code
@@ -204,11 +234,14 @@ const data = {
     margin-block-start: 0;
   }
 
+  /* a block workspace needs the room of both columns */
+  .editor__code--wide,
   .editor__results {
     grid-column: 1 / -1;
   }
 
-  .editor__code label {
+  .editor__code label,
+  .editor__label {
     display: block;
     margin-block-end: 0.5rem;
     font-weight: 600;
@@ -223,6 +256,11 @@ const data = {
     min-height: 20rem;
     border: 1px solid color-mix(in oklab, currentcolor 30%, transparent);
     font-size: var(--at-font-size-sm);
+  }
+
+  #blocks {
+    height: 32rem;
+    border: 1px solid color-mix(in oklab, currentcolor 30%, transparent);
   }
 
   .editor__actions {
