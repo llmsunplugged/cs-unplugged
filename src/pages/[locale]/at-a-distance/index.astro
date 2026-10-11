@@ -11,14 +11,12 @@ import {
 import type { Locale } from "../../../lib/content";
 import { image } from "../../../lib/images";
 import { localePaths } from "../../../lib/paths";
+import { url } from "../../../lib/urls";
 
 export const getStaticPaths = localePaths;
 
 const locale = Astro.params.locale as Locale;
-// The principles page is one of the general pages, which are not ported yet;
-// the build fails on a link to a page it did not build, so until then this
-// goes to the Django site's page. Afterwards: url(locale, "principles").
-const principles = `https://www.csunplugged.org/${locale}/principles/`;
+const principles = url(locale, "principles");
 ---
 
 <Page

@@ -18,7 +18,6 @@ export const siteConfig = (locale: Locale) =>
       { text: "At home", href: url(locale, "at-home") },
       { text: "At a distance", href: url(locale, "at-a-distance") },
       { text: "About", href: url(locale, "about") },
-      { text: "Search", href: url(locale, "search") },
     ],
     legalLinks: [
       { text: "Contact us", href: url(locale, "contact") },
