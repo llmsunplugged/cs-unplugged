@@ -1,0 +1,45 @@
+---
+// A page whose prose is src/content/<locale>/general/<page>.mdx. Pages in the
+// "About pages" group carry that navigation and an About breadcrumb.
+import Page from "../layouts/Page.astro";
+import type { Locale } from "../lib/content";
+import { aboutLinks, generalTitle, isAboutPage } from "../lib/general";
+import { url } from "../lib/urls";
+import Doc from "./Doc.astro";
+
+interface Props {
+  locale: Locale;
+  page: string;
+  kind?: string;
+}
+
+const { locale, page, kind = "About" } = Astro.props;
+const about = isAboutPage(page);
+const links = aboutLinks(locale);
+const breadcrumbs =
+  about && page !== "about"
+    ? [{ text: generalTitle(locale, "about"), href: url(locale, "about") }]
+    : [];
+---
+
+<Page {locale} title={generalTitle(locale, page)} {kind} {breadcrumbs}>
+  {about && (
+    <nav class="about-nav" aria-label="About pages" data-pagefind-ignore>
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              aria-current={
+                link.href === url(locale, page) ? "page" : undefined
+              }
+            >
+              {link.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+  <Doc {locale} file={`general/${page}`} />
+</Page>

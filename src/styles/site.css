@@ -317,3 +317,23 @@ pre.scratchblocks {
   background: var(--at-primary);
   color: white;
 }
+
+
+
+.about-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.about-nav a[aria-current="page"] {
+  font-weight: 700;
+}
+
+.panel__icon {
+  float: inline-end;
+}
+

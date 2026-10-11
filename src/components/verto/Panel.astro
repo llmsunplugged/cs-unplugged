@@ -1,17 +1,27 @@
 ---
+import { Image } from "astro:assets";
+import { image } from "../../lib/images";
+
 interface Props {
   type: string;
+  /** Open on load, as upstream's Computational Thinking panels are. */
+  open?: boolean;
+  /** Image shown at the end of the summary. */
+  icon?: string;
   title?: string;
   subtitle?: string;
 }
 
-const { type, title, subtitle } = Astro.props;
+const { type, title, subtitle, open, icon } = Astro.props;
 ---
 
-<details class:list={["panel", `panel--${type}`]}>
+<details class:list={["panel", `panel--${type}`]} {open}>
   <summary>
     <strong>{title}</strong>
     {subtitle && <span class="panel__subtitle">{subtitle}</span>}
+    {icon && (
+      <Image src={image(icon)} alt="" class="inline-image panel__icon" />
+    )}
   </summary>
   <div class="panel__body">
     <slot />

@@ -1,0 +1,11 @@
+---
+import GeneralPage from "../../../components/GeneralPage.astro";
+import type { Locale } from "../../../lib/content";
+import { localePaths } from "../../../lib/paths";
+
+export const getStaticPaths = localePaths;
+
+const locale = Astro.params.locale as Locale;
+---
+
+<GeneralPage {locale} page="moocs" kind="Online course" />
