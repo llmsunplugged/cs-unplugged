@@ -3,7 +3,9 @@
    lesson page's slide preview, the speaker window and the speaker-notes PDF
    (scripts/at-a-distance-pdfs.ts reads this file). */
 
-.speaker-notes {
+/* the second selector outranks the reveal.js rule for notes shown in a deck */
+.speaker-notes,
+#slides .speaker-notes {
   --atd-colour: #800256;
   --atd-bubble: color-mix(in srgb, white 95%, var(--atd-colour));
 

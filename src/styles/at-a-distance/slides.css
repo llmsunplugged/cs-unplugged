@@ -713,8 +713,11 @@ section.has-dark-background :is(h1, h2, h3, h4, h5, h6) {
 
 /* --- the lesson page's preview: slides beside their notes ---------------- */
 
+/* reveal.js stacks the notes under the slide on a narrow viewport, which an
+   embedded frame always is; the preview keeps them side by side */
 .slides-preview .reveal.show-notes {
   max-width: 60%;
+  max-height: none;
 }
 
 .slides-preview .reveal.show-notes .speaker-notes {
