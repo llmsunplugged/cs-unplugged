@@ -3,70 +3,112 @@
 # searched the same way as a classroom lesson (src/lib/lessons.ts).
 #
 # Written for this site, not ported: the port scripts never touch this file.
+# Every lesson must have a duration and at least one age group.
 #
-#   topics  the topics the lesson belongs with. Each follows a link the
-#           lesson's own text makes to that topic, except those under
-#           `inferred`.
-#   ages    age groups from age-groups.yaml. The Django site gave none for
-#           these lessons; all are inferred from each activity's "Skills
-#           needed" list and the age groups of its classroom counterpart.
+#   topics    the topics the lesson belongs with; may be empty. Each follows a
+#             link the lesson's own text makes to that topic, except those
+#             under `inferred`.
+#   ages      age groups from age-groups.yaml. At home: from the activity's
+#             "Skills needed" list and the age groups of its classroom
+#             counterpart. At a distance: the older age group of the classroom
+#             counterpart and up, since the lesson is taught over video; 11-14
+#             only where there is no classroom counterpart.
+#   duration  minutes. The duration of the classroom lesson on the same
+#             activity where there is one. Otherwise 30, or 45 for an
+#             at-a-distance deck of 16 slides or more.
 #
-# `inferred` names the fields that are a judgement and still need checking by
-# the content team. Durations are left out: nothing in the content says how
-# long these take.
+# `inferred` names the fields that are a best guess and still need checking by
+# the content team.
 
 at-home:
   mind-reading-magic:
     topics: [error-detection-and-correction]
     ages: [5-7, 8-10]
-    inferred: [topics, ages]
+    duration: 30
+    inferred: [topics, ages, duration]
   binary-challenge:
     topics: [binary-numbers]
     ages: [5-7, 8-10]
-    inferred: [ages]
+    duration: 45
+    inferred: [ages, duration]
   guess-my-number:
     topics: [searching-algorithms]
     ages: [5-7, 8-10]
-    inferred: [topics, ages]
+    duration: 30
+    inferred: [topics, ages, duration]
   find-my-card:
     topics: [searching-algorithms, binary-numbers]
     ages: [5-7, 8-10]
-    inferred: [topics, ages]
+    duration: 30
+    inferred: [topics, ages, duration]
   guess-the-sentence:
     # information theory, which has no topic on this site
     topics: []
     ages: [8-10, 11-14]
-    inferred: [ages]
+    duration: 30
+    inferred: [ages, duration]
   unlocking-the-secret-in-product-codes:
     topics: [error-detection-and-correction]
     ages: [8-10, 11-14]
-    inferred: [ages]
+    duration: 30
+    inferred: [ages, duration]
   kidbots:
     topics: [kidbots]
     ages: [5-7, 8-10]
-    inferred: [ages]
+    duration: 30
+    inferred: [ages, duration]
   squeezing-pictures:
     topics: [image-representation]
     ages: [5-7, 8-10]
-    inferred: [topics, ages]
+    duration: 45
+    inferred: [topics, ages, duration]
 
 at-a-distance:
   stroop-effect:
     # human-computer interaction, which has no topic on this site
     topics: []
+    ages: [11-14]
+    duration: 45
+    inferred: [ages, duration]
   algorithms:
     topics: [searching-algorithms]
+    ages: [8-10, 11-14]
+    duration: 45
+    inferred: [ages, duration]
   binary-representation:
     topics: [binary-numbers]
+    ages: [8-10, 11-14]
+    duration: 45
+    inferred: [ages, duration]
   parity-magic:
     topics: [error-detection-and-correction]
+    ages: [8-10, 11-14]
+    duration: 30
+    inferred: [ages, duration]
   qr-codes:
     topics: [error-detection-and-correction]
+    ages: [11-14]
+    duration: 30
+    inferred: [ages, duration]
   product-code-check-digits:
     topics: [error-detection-and-correction]
+    ages: [8-10, 11-14]
+    duration: 30
+    inferred: [ages, duration]
   image-compression:
     topics: [image-representation]
+    ages: [8-10, 11-14]
+    duration: 45
+    inferred: [ages, duration]
   information-theory:
+    # no topic on this site
     topics: []
+    ages: [11-14]
+    duration: 30
+    inferred: [ages, duration]
   finite-state-automata:
+    # no topic on this site
     topics: []
+    ages: [11-14]
+    duration: 45
+    inferred: [ages, duration]

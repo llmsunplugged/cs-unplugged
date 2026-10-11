@@ -38,7 +38,8 @@ export interface LessonSummary {
   /** The topics the lesson belongs with; a classroom lesson has exactly one. */
   topics: { slug: string; title: string; href: string }[];
   /** Minutes. */
-  duration?: number;
+  duration: number;
+  /** At least one age group. */
   ages: { min: number; max: number }[];
   curriculumAreas: CurriculumArea[];
   /** Whether an at-a-distance lesson suits each audience it might be taught to. */
@@ -61,9 +62,10 @@ function read<T>(file: string, schema: z.ZodType<T>): T {
 const extraSchema = z.record(
   z.string(),
   z.strictObject({
-    topics: z.array(z.string()).default([]),
-    ages: z.array(z.string()).default([]),
-    inferred: z.array(z.enum(["topics", "ages"])).default([]),
+    topics: z.array(z.string()),
+    ages: z.array(z.string()).min(1),
+    duration: z.number().int().positive(),
+    inferred: z.array(z.enum(["topics", "ages", "duration"])).default([]),
   }),
 );
 
@@ -102,18 +104,26 @@ function summarise(locale: Locale): LessonSummary[] {
       return {
         topics: entry.topics.map((t) => topic(t, slug)),
         ages: entry.ages.map((group) => ages(group, slug)),
+        duration: entry.duration,
         inferred: entry.inferred,
       };
     };
   };
 
-  const classroom = (lesson: Lesson): LessonSummary => ({
+  const classroom = (lesson: Lesson): LessonSummary => {
+    // the upstream YAML leaves both optional; this site does not
+    if (lesson.duration === undefined || lesson.ages.length === 0) {
+      throw new Error(`${lesson.topic}/${lesson.slug}: a lesson needs a duration and an age group`);
+    }
+    return classroomSummary(lesson, lesson.duration);
+  };
+  const classroomSummary = (lesson: Lesson, duration: number): LessonSummary => ({
     format: "classroom",
     slug: lesson.slug,
     title: lesson.title,
     href: lessonUrl(locale, lesson),
     topics: [topic(lesson.topic, lesson.slug)],
-    duration: lesson.duration,
+    duration,
     ages: lesson.ages.map(({ min, max }) => ({ min, max })),
     curriculumAreas: lesson.outcomes
       .flatMap((outcome) => outcome.areas)

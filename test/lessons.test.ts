@@ -27,7 +27,7 @@ describe("the lesson summaries", () => {
     expect(lessons.find((l) => l.slug === "binary-challenge")).toMatchObject({
       format: "at-home",
       topics: [{ slug: "binary-numbers" }],
-      inferred: ["ages"],
+      inferred: ["ages", "duration"],
     });
     expect(lessons.find((l) => l.slug === "binary-representation")).toMatchObject({
       format: "at-a-distance",
@@ -37,6 +37,13 @@ describe("the lesson summaries", () => {
         { name: "Teaching educators", verdict: "suitable" },
       ],
     });
+  });
+
+  it("give every lesson a duration and an age group", () => {
+    for (const lesson of lessons) {
+      expect(lesson.duration, lesson.slug).toBeGreaterThan(0);
+      expect(lesson.ages.length, lesson.slug).toBeGreaterThan(0);
+    }
   });
 
   it("link every lesson to a page of its own", () => {

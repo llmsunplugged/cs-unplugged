@@ -33,20 +33,16 @@ const { lesson } = Astro.props;
       ))}
     </div>
   )}
-  {lesson.duration && (
-    <div>
-      <dt>Duration</dt>
-      <dd data-pagefind-filter="duration">{durationLabel(lesson.duration)}</dd>
-    </div>
-  )}
-  {lesson.ages.length > 0 && (
-    <div>
-      <dt>Ages</dt>
-      {lesson.ages.map((ages) => (
-        <dd data-pagefind-filter="ages">{agesLabel(ages)}</dd>
-      ))}
-    </div>
-  )}
+  <div>
+    <dt>Duration</dt>
+    <dd data-pagefind-filter="duration">{durationLabel(lesson.duration)}</dd>
+  </div>
+  <div>
+    <dt>Ages</dt>
+    {lesson.ages.map((ages) => (
+      <dd data-pagefind-filter="ages">{agesLabel(ages)}</dd>
+    ))}
+  </div>
   {lesson.audiences.length > 0 && (
     <div>
       <dt>Suitability</dt>
