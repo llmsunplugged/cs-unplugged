@@ -17,7 +17,14 @@ export const siteConfig = (locale: Locale) =>
       { text: "Plugging it in", href: url(locale, "plugging-it-in") },
       { text: "At home", href: url(locale, "at-home") },
       { text: "At a distance", href: url(locale, "at-a-distance") },
+      { text: "About", href: url(locale, "about") },
       { text: "Search", href: url(locale, "search") },
+    ],
+    legalLinks: [
+      { text: "Contact us", href: url(locale, "contact") },
+      { text: "People", href: url(locale, "people") },
+      { text: "Principles", href: url(locale, "principles") },
+      { text: "Online courses", href: url(locale, "moocs") },
     ],
     licence: "CC-BY-SA-4.0",
     meta: [

@@ -1,34 +1,102 @@
 ---
+import { getEntry } from "astro:content";
+import { Image } from "astro:assets";
 import Card from "astro-theme-university/components/Card.astro";
 import CardGrid from "astro-theme-university/components/CardGrid.astro";
 import Page from "../../layouts/Page.astro";
-import type { Locale } from "../../lib/content";
+import { docId, type Locale } from "../../lib/content";
+import { generalTitle } from "../../lib/general";
+import { image } from "../../lib/images";
 import { localePaths } from "../../lib/paths";
 import { url } from "../../lib/urls";
 
 export const getStaticPaths = localePaths;
 
 const locale = Astro.params.locale as Locale;
+// the hero's lead is the home document's one paragraph
+const home = await getEntry("docs", docId(locale, "general/home")!);
 ---
 
 <Page
   {locale}
-  title="Computer Science without a computer"
-  description="CS Unplugged is a collection of free teaching material that teaches Computer Science through engaging games and puzzles that use cards, string, crayons and lots of running around."
+  title={generalTitle(locale, "home")}
+  description={home?.body?.trim()}
 >
-  <CardGrid columns={3}>
-    <Card headingLevel="h2" title="Topics" href={url(locale, "topics")}>
-      Lessons and curriculum integrations, by topic.
-    </Card>
-    <Card headingLevel="h2" title="Printables" href={url(locale, "resources")}>
-      Cards and worksheets to print for the lessons.
-    </Card>
+  <p>
+    <a class="at-button" href={url(locale, "at-a-distance")}>
+      <strong>New!</strong> Adapted CS Unplugged lessons for teaching students
+      and educators online
+    </a>
+  </p>
+
+  <CardGrid columns={2}>
     <Card
       headingLevel="h2"
+      title="What is Computer Science?"
+      href={url(locale, "what-is-computer-science")}
+      image={image("img/general/what-is-cs.png")}
+      imageAlt=""
+    />
+    <Card
+      headingLevel="h2"
+      title="How do I teach CS Unplugged?"
+      href={url(locale, "how-do-i-teach-cs-unplugged")}
+      image={image("img/general/how-do-i-teach-this.png")}
+      imageAlt=""
+    />
+  </CardGrid>
+
+  <h2>For educators</h2>
+  <CardGrid columns={3}>
+    <Card headingLevel="h3" title="Topics" href={url(locale, "topics")} />
+    <Card
+      headingLevel="h3"
+      title="Printables"
+      href={url(locale, "resources")}
+    />
+    <Card
+      headingLevel="h3"
+      title="Curriculum Integrations"
+      href={url(locale, "topics", "curriculum-integrations")}
+    />
+  </CardGrid>
+
+  <h2>For remote educators</h2>
+  <CardGrid columns={3}>
+    <Card
+      headingLevel="h3"
+      title="Distance lessons"
+      href={url(locale, "at-a-distance")}
+    />
+    <Card
+      headingLevel="h3"
+      title="MOOC (Online Course)"
+      href={url(locale, "moocs")}
+    />
+  </CardGrid>
+
+  <h2>For students</h2>
+  <CardGrid columns={3}>
+    <Card
+      headingLevel="h3"
       title="Plugging it in"
       href={url(locale, "plugging-it-in")}
-    >
-      Programming challenges that follow on from the unplugged lessons.
-    </Card>
+    />
   </CardGrid>
+
+  <h2>At home</h2>
+  <CardGrid columns={3}>
+    <Card headingLevel="h3" title="Activities" href={url(locale, "at-home")} />
+  </CardGrid>
+
+  <p class="lead">The original activities are still available at</p>
+  <p>
+    <a href="https://classic.csunplugged.org/">
+      <Image
+        src={image("img/cs-unplugged-classic-logo.svg")}
+        alt="Classic CS Unplugged"
+        width={280}
+      />
+    </a>
+  </p>
 </Page>
