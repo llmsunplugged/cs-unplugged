@@ -80,19 +80,35 @@ img.figure {
   margin: 1rem auto;
 }
 
-img.figure--left,
-img.figure--right {
+.figure--left,
+.figure--right {
   max-width: 40%;
 }
 
-img.figure--left {
+.figure--left {
   float: inline-start;
   margin: 0 1rem 1rem 0;
 }
 
-img.figure--right {
+.figure--right {
   float: inline-end;
   margin: 0 0 1rem 1rem;
+}
+
+figure.figure {
+  max-width: min(100%, 40rem);
+  margin: 1rem auto;
+  text-align: center;
+}
+
+figure.figure img {
+  max-width: 100%;
+  height: auto;
+}
+
+figure.figure figcaption {
+  font-size: 0.9em;
+  font-style: italic;
 }
 
 img.inline-image {

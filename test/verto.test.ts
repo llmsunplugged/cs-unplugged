@@ -34,6 +34,27 @@ describe("vertoToMdx", () => {
     expect(vertoToMdx(source).mdx).toBe(source.replace("python3", "python"));
   });
 
+  it("wraps a captioned image's caption in the figure", () => {
+    const source =
+      '{image file-path="img/a.png" alt="A" caption="true"}\n\nA caption.\n\n{image end}\n';
+    expect(vertoToMdx(source).mdx).toBe(
+      '<Figure src="img/a.png" alt="A">\n\nA caption.\n\n</Figure>\n',
+    );
+  });
+
+  it("joins a tag split over several lines, and drops comments", () => {
+    const source = '{comment add a video}\n\n{image file-path="img/a.png" alt="One.\nTwo."}\n';
+    expect(vertoToMdx(source).mdx).toBe('<Figure src="img/a.png" alt="One. Two." />\n');
+  });
+
+  it("resolves named routes, following a renamed topic", () => {
+    const source =
+      "[a]('topics:lesson' 'kidbots' 'modulo') [b]('topics:programming_challenge' 'unplugged-programming' 'x')\n";
+    expect(vertoToMdx(source).mdx).toBe(
+      "[a](/en/topics/kidbots/modulo/) [b](/en/topics/kidbots/programming/x/)\n",
+    );
+  });
+
   it("refuses a tag it does not know", () => {
     expect(() => vertoToMdx('{boxed-text type="x"}\n')).toThrow(/unknown verto tag/);
   });

@@ -14,14 +14,21 @@ export interface Conversion {
 const PANEL_TYPE_FIXES: Record<string, string> = { teachering: "teaching" };
 
 // Django `{% url %}`-style link targets, as verto resolves them
-const NAMED_ROUTES: Record<string, (arg: string) => string> = {
+const NAMED_ROUTES: Record<string, (...args: string[]) => string> = {
   "resources:resource": (slug) => `/en/resources/${slug}/`,
+  "topics:topic": (topic) => `/en/topics/${topic}/`,
+  "topics:lesson": (topic, lesson) => `/en/topics/${topic}/${lesson}/`,
+  "topics:programming_challenge": (topic, challenge) =>
+    `/en/topics/${TOPIC_RENAMES[topic!] ?? topic}/programming/${challenge}/`,
 };
+
+// links upstream never updated after a topic changed its slug
+const TOPIC_RENAMES: Record<string, string> = { "unplugged-programming": "kidbots" };
 
 // stands in for a panel's opening tag until its title headings are read
 const PENDING = "\u0001";
 
-const FENCE = /^(\s*)(`{3,})\s*([\w-]*)\s*$/;
+const FENCE = /^(\s*)(`{3,})\s*([\w:-]*)\s*$/;
 const TAG = /^(\s*)\{([a-z-]+)((?:\s+[a-z-]+="[^"]*")*|\s+end)\s*\}\s*$/;
 const HEADING = /^\s*(#{1,6})\s+(.*?)\s*$/;
 
@@ -65,21 +72,41 @@ function inlineTags(line: string, images: string[]): string {
 }
 
 function namedRoutes(line: string, notes: string[]): string {
-  return line.replaceAll(/\]\('([a-z_:]+)'\s+'([^']*)'\)/g, (whole, route: string, arg: string) => {
+  return line.replaceAll(/\]\('([a-z_:]+)'((?:\s+'[^']*')+)\)/g, (whole, route: string, raw) => {
     const resolve = NAMED_ROUTES[route];
     if (!resolve) throw new Error(`unknown named route in link: ${whole}`);
     notes.push(`named route ${route} resolved to a path`);
-    return `](${resolve(arg)})`;
+    const args = Array.from((raw as string).matchAll(/'([^']*)'/g), (m) => m[1]!);
+    return `](${resolve(...args)})`;
   });
 }
 
+/** A block tag whose arguments run over several lines becomes one line. */
+function joinSplitTags(lines: string[]): string[] {
+  const joined: string[] = [];
+  let open = false;
+  for (const line of lines) {
+    if (open) {
+      joined[joined.length - 1] += ` ${line.trim()}`;
+      open = !line.includes("}");
+    } else {
+      joined.push(line);
+      open = /^\s*\{[a-z-]+\s[^}]*$/.test(line);
+    }
+  }
+  if (open) throw new Error("unterminated verto tag");
+  return joined;
+}
+
 export function vertoToMdx(source: string): Conversion {
-  const lines = source.replaceAll("\r\n", "\n").split("\n");
+  const lines = joinSplitTags(source.replaceAll("\r\n", "\n").split("\n"));
   const out: string[] = [];
   const images: string[] = [];
   const notes: string[] = [];
   let title: string | undefined;
   let fence: string | undefined;
+  // inside a captioned image, whose caption runs to {image end}
+  let caption = false;
   // each open panel still waiting on its title (and subtitle) headings
   const panels: {
     at: number;
@@ -108,7 +135,9 @@ export function vertoToMdx(source: string): Conversion {
     if (fenceMatch) {
       fence = fenceMatch[2]!;
       // shiki knows this grammar only as "python"
-      out.push(/^python3?$/i.test(fenceMatch[3]!) ? `${fenceMatch[1]}${fence}python` : line);
+      // and verto's "scratch:" takes options none of the content passes
+      const lang = fenceMatch[3]!.replace(/^python3?$/i, "python").replace(/^scratch:$/, "scratch");
+      out.push(lang === fenceMatch[3] ? line : `${fenceMatch[1]}${fence}${lang}`);
       continue;
     }
 
@@ -141,6 +170,9 @@ export function vertoToMdx(source: string): Conversion {
       continue;
     }
 
+    // authors' notes to each other, never rendered
+    if (/^\s*\{comment\s[^}]*\}\s*$/.test(line)) continue;
+
     const tag = TAG.exec(line);
     if (tag) {
       const [, indent, name, raw] = tag as unknown as [string, string, string, string];
@@ -154,14 +186,19 @@ export function vertoToMdx(source: string): Conversion {
         if (type !== args.type) notes.push(`panel type "${args.type}" read as "${type}"`);
         panels.push({ at: out.length, indent, type, needsSubtitle: args.subtitle === "true" });
         out.push(PENDING);
+      } else if (name === "image" && raw.trim() === "end") {
+        if (!caption) throw new Error(`line ${index + 1}: {image end} without a captioned image`);
+        caption = false;
+        out.push(`${indent}</Figure>`);
       } else if (name === "image") {
         images.push(args["file-path"]!);
-        if (args.caption && args.caption !== "false") {
-          throw new Error(`line ${index + 1}: image captions are not handled yet`);
+        const open = `${indent}<Figure${attr("src", args["file-path"])}${attr("alt", args.alt)}${attr("align", args.alignment ?? args.align)}`;
+        if (args.caption === "true") {
+          caption = true;
+          out.push(`${open}>`);
+        } else {
+          out.push(`${open} />`);
         }
-        out.push(
-          `${indent}<Figure${attr("src", args["file-path"])}${attr("alt", args.alt)}${attr("align", args.alignment)} />`,
-        );
       } else if (name === "iframe") {
         out.push(`${indent}<Embed${attr("src", args.link)} />`);
       } else if (name === "video") {
@@ -188,6 +225,7 @@ export function vertoToMdx(source: string): Conversion {
     );
   }
 
+  if (caption) throw new Error("unterminated captioned {image}");
   if (fence) throw new Error("unterminated code fence");
   if (panels.length > 0) throw new Error("unterminated {panel}");
 

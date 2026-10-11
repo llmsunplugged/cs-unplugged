@@ -11,8 +11,17 @@ interface Props {
 const { src, alt = "", align } = Astro.props;
 ---
 
-<Image
-  src={image(src)}
-  {alt}
-  class:list={["figure", align && `figure--${align}`]}
-/>
+{Astro.slots.has("default") ? (
+  <figure class:list={["figure", align && `figure--${align}`]}>
+    <Image src={image(src)} {alt} />
+    <figcaption>
+      <slot />
+    </figcaption>
+  </figure>
+) : (
+  <Image
+    src={image(src)}
+    {alt}
+    class:list={["figure", align && `figure--${align}`]}
+  />
+)}
