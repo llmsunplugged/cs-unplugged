@@ -52,14 +52,16 @@ jobs:
         run: pnpm run build
       - name: Keep printables out of the site
         run: |
-          if find dist -name '*.pdf' | grep -q .; then
-            echo "::error::dist/ contains PDFs; they belong in the bucket"
+          if [ -e dist/static ]; then
+            echo "::error::dist/static exists; generated PDFs belong in the bucket"
             exit 1
           fi
-      # the Django site served the PDFs from /static/resources/
-      - name: Redirect old printable URLs to the bucket
+      # the Django site served the PDFs from /static/resources/ and /static/slides/
+      - name: Redirect old printable and slide URLs to the bucket
         if: vars.RESOURCE_BASE_URL != ''
-        run: echo "/static/resources/* ${PUBLIC_RESOURCE_BASE_URL%/}/:splat 301" >> dist/_redirects
+        run: |
+          echo "/static/resources/* ${PUBLIC_RESOURCE_BASE_URL%/}/:splat 301" >> dist/_redirects
+          echo "/static/slides/* ${PUBLIC_RESOURCE_BASE_URL%/}/slides/:splat 301" >> dist/_redirects
       - name: Deploy
         if: vars.RESOURCE_BASE_URL != '' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: pnpm exec wrangler deploy

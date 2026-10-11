@@ -59,3 +59,12 @@
 /translations https://classic.csunplugged.org/translations 301
 /videos https://classic.csunplugged.org/videos 301
 /wp-content/* https://classic.csunplugged.org/wp-content/:splat 301
+
+# the MOOC handouts lost the spaces in their file names
+/static/files/mooc/teaching-computational-thinking/Error%20Detection%20and%20Correction%20-%20Will%20It%20Scan.pdf /files/mooc/teaching-computational-thinking/error-detection-and-correction-will-it-scan.pdf 301
+/static/files/mooc/teaching-computational-thinking/HCI%20-%20Heuristics%20lesson%20-%20Bingo%20board.pdf /files/mooc/teaching-computational-thinking/hci-heuristics-lesson-bingo-board.pdf 301
+/static/files/mooc/teaching-computational-thinking/HCI%20-%20Heuristics%20lesson.pdf /files/mooc/teaching-computational-thinking/hci-heuristics-lesson.pdf 301
+/static/files/mooc/teaching-computational-thinking/HCI%20-%20The%20Stroop%20effect%20lesson.pdf /files/mooc/teaching-computational-thinking/hci-the-stroop-effect-lesson.pdf 301
+/static/files/mooc/teaching-computational-thinking/HCI%20-%20The%20Stroop%20effect%20lesson%20-%20Printable.pdf /files/mooc/teaching-computational-thinking/hci-the-stroop-effect-lesson-printable.pdf 301
+/static/files/mooc/teaching-computational-thinking/HCI%20-%20Think-aloud%20lesson.pdf /files/mooc/teaching-computational-thinking/hci-think-aloud-lesson.pdf 301
+/static/files/mooc/teaching-computational-thinking/Image%20representation%20-%20Exploring%20pixels%20worksheets.pdf /files/mooc/teaching-computational-thinking/image-representation-exploring-pixels-worksheets.pdf 301
