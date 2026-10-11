@@ -1,0 +1,35 @@
+---
+// The keyboard help for a deck: which lines show depends on where it is.
+import "../../styles/at-a-distance/controls-help.css";
+
+interface Props {
+  speakerMode?: boolean;
+  fullscreen?: boolean;
+  blank?: boolean;
+}
+
+const { speakerMode = false, fullscreen = false, blank = false } = Astro.props;
+---
+
+<ul class="reveal-controls-help">
+  <li>
+    Press the arrow keys <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> to
+    control the slideshow.
+  </li>
+  {speakerMode && (
+    <li>
+      Press <kbd>S</kbd> to open the speaker/presenter window.
+    </li>
+  )}
+  {fullscreen && (
+    <li>
+      Press <kbd>F</kbd> to enter full screen, and <kbd>Esc</kbd> to exit full
+      screen.
+    </li>
+  )}
+  {blank && (
+    <li>
+      Press <kbd>B</kbd> to blank the screen.
+    </li>
+  )}
+</ul>

@@ -1,0 +1,192 @@
+---
+import { Image } from "astro:assets";
+import Callout from "astro-theme-university/components/Callout.astro";
+import ControlsHelp from "../../../../components/at-a-distance/ControlsHelp.astro";
+import Suitability from "../../../../components/at-a-distance/Suitability.astro";
+import Doc from "../../../../components/Doc.astro";
+import Page from "../../../../layouts/Page.astro";
+import {
+  distanceCrumbs,
+  type DistanceLesson,
+  distanceLessonPaths,
+  distanceSlidesUrl,
+  slidesFileUrl,
+} from "../../../../lib/at-a-distance";
+import type { Locale } from "../../../../lib/content";
+import { image } from "../../../../lib/images";
+
+export const getStaticPaths = distanceLessonPaths;
+
+const locale = Astro.params.locale as Locale;
+const { lesson } = Astro.props as { lesson: DistanceLesson };
+const slides = distanceSlidesUrl(locale, lesson);
+---
+
+<Page
+  {locale}
+  title={lesson.title}
+  kind="At a distance"
+  breadcrumbs={distanceCrumbs(locale)}
+>
+  <div class="lesson-suitability" data-pagefind-ignore>
+    {lesson.icon && <Image src={image(lesson.icon)} alt="" />}
+    <Suitability {lesson} />
+  </div>
+
+  <Doc {locale} file={lesson.introduction} />
+
+  {lesson.supportingResources.length > 0 && (
+    <>
+      <h3>Supporting Resources</h3>
+      <ul id="supporting_resources">
+        {lesson.supportingResources.map((resource) => (
+          <li>
+            <a href={resource.url} target="_blank">
+              {resource.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  <ul class="resource-buttons" data-pagefind-ignore>
+    <li>
+      <a href={slides} target="_blank">
+        <Image src={image("img/at_a_distance/button-open-slides.svg")} alt="" />
+        Open slides in presentation mode
+      </a>
+    </li>
+    <li>
+      <a
+        href={slidesFileUrl(locale, lesson, "speaker-notes")}
+        target="_blank"
+        download={`${lesson.title} - Speaker Notes.pdf`}
+        data-external
+      >
+        <Image
+          src={image("img/at_a_distance/button-download-speaker-notes.svg")}
+          alt=""
+        />
+        Download speaker notes as PDF
+      </a>
+    </li>
+    <li>
+      <a
+        href={slidesFileUrl(locale, lesson, "slides")}
+        target="_blank"
+        download={`${lesson.title} - Slides.pdf`}
+        data-external
+      >
+        <Image
+          src={image("img/at_a_distance/button-download-slides.svg")}
+          alt=""
+        />
+        Download slides as PDF
+      </a>
+      <small>(not recommended - no interactive elements)</small>
+    </li>
+  </ul>
+
+  <h2>Preview slides with notes</h2>
+
+  <div class="preview-narrow" data-pagefind-ignore>
+    <Callout type="error">
+      We recommend previewing these slides on a larger screen to view the slides
+      and speaker notes easily.
+    </Callout>
+  </div>
+
+  <aside class="controls-help" data-pagefind-ignore>
+    <ControlsHelp />
+  </aside>
+
+  <iframe
+    class="slides-embedded"
+    src={`${slides}?preview`}
+    title={`${lesson.title}: slides with notes`}
+    loading="lazy"
+    allowfullscreen
+  ></iframe>
+</Page>
+
+<style>
+  .lesson-suitability {
+    display: flex;
+    gap: var(--at-spacing-md);
+    align-items: center;
+    max-width: 24rem;
+  }
+
+  .lesson-suitability img {
+    width: auto;
+    max-height: 5rem;
+  }
+
+  .lesson-suitability :global(.suitability) {
+    flex: 1;
+  }
+
+  .resource-buttons {
+    --atd-colour: #800256;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: var(--at-spacing-md);
+    padding: 0;
+    list-style: none;
+  }
+
+  .resource-buttons li {
+    text-align: center;
+  }
+
+  .resource-buttons a {
+    display: block;
+    padding: var(--at-spacing-sm);
+    border: 2px solid var(--atd-colour);
+    border-radius: var(--at-border-radius);
+    background-color: color-mix(in srgb, var(--atd-colour) 5%, transparent);
+    color: var(--at-text);
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .resource-buttons a:hover,
+  .resource-buttons a:focus-visible {
+    background-color: color-mix(in srgb, var(--atd-colour) 20%, transparent);
+  }
+
+  .resource-buttons img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 8rem;
+    margin-inline: auto;
+  }
+
+  .resource-buttons small {
+    font-style: italic;
+  }
+
+  /* the Django site showed this warning below Bootstrap's md breakpoint */
+  @media (width >= 48rem) {
+    .preview-narrow {
+      display: none;
+    }
+  }
+
+  .controls-help {
+    margin-block: 1em;
+    padding: 0 1em;
+    border: 1px solid #ffbc00;
+    background-color: color-mix(in srgb, #ffbc00 20%, transparent);
+  }
+
+  .slides-embedded {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--at-border);
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+// A bare document for the pages that are not part of the site's chrome: a
+// lesson's slide deck and the speaker window it opens. No navigation, no
+// footer, and no data-pagefind-body, so the search index leaves them out.
+import { Font } from "astro:assets";
+import favicon from "../assets/brand/logo-mono-small.svg";
+import type { Locale } from "../lib/content";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  bodyClass?: string;
+}
+
+const { locale, title, bodyClass } = Astro.props;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href={favicon.src} />
+    <Font cssVariable="--font-public-sans" />
+    <Font cssVariable="--font-csu-headings" />
+    <title>{title}</title>
+  </head>
+  <body class={bodyClass}>
+    <slot />
+  </body>
+</html>

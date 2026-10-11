@@ -1,0 +1,727 @@
+/* The slide theme of the "at a distance" decks, ported from the Django
+   site's SCSS (static/scss/at-a-distance/_slide-theme.scss, itself the
+   reveal.js theme template with the site's settings). Loaded only by
+   src/layouts/Deck.astro, after reveal.js's own stylesheet. */
+
+:root {
+  --atd-colour: #800256;
+  --atd-help: #ffbc00;
+  --atd-help-light: #fff2cc;
+  --atd-footer-height: 5%;
+  --r-background-color: #f8f9fa;
+  --r-main-font: var(--font-public-sans, "Public Sans"), sans-serif;
+  --r-main-font-size: 3em;
+  --r-main-color: #222;
+  --r-block-margin: 0.2em;
+  --r-heading-margin: 0 0 0.2em 0;
+  --r-heading-font: var(--font-csu-headings), cursive;
+  --r-heading-color: #222;
+  --r-heading-line-height: 1.2;
+  --r-heading-font-weight: normal;
+  --r-heading1-size: 3.77em;
+  --r-heading2-size: 2.11em;
+  --r-heading3-size: 1.55em;
+  --r-heading4-size: 1em;
+  --r-code-font: monospace;
+  --r-link-color: #2a76dd;
+  --r-link-color-hover: #81aeeb;
+  --r-selection-background-color: var(--atd-colour);
+  --r-selection-color: #fff;
+}
+
+html,
+body,
+main {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: var(--r-background-color);
+}
+
+#slides {
+  width: 100%;
+  height: 100%;
+}
+
+/* --- the reveal.js theme template ---------------------------------------- */
+
+.reveal-viewport {
+  background-color: var(--r-background-color);
+}
+
+.reveal {
+  color: var(--r-main-color);
+  font-family: var(--r-main-font);
+  font-size: var(--r-main-font-size);
+  font-weight: normal;
+}
+
+.reveal ::selection {
+  background: var(--r-selection-background-color);
+  color: var(--r-selection-color);
+  text-shadow: none;
+}
+
+.reveal .slides section,
+.reveal .slides section > section {
+  font-weight: inherit;
+  line-height: 1.3;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal h5,
+.reveal h6 {
+  margin: var(--r-heading-margin);
+  color: var(--r-heading-color);
+  font-family: var(--r-heading-font);
+  font-weight: var(--r-heading-font-weight);
+  line-height: var(--r-heading-line-height);
+  overflow-wrap: break-word;
+}
+
+.reveal h1 {
+  font-size: var(--r-heading1-size);
+}
+
+.reveal h2 {
+  font-size: var(--r-heading2-size);
+}
+
+.reveal h3 {
+  font-size: var(--r-heading3-size);
+}
+
+.reveal h4 {
+  font-size: var(--r-heading4-size);
+}
+
+.reveal p {
+  margin: var(--r-block-margin) 0;
+  line-height: 1.3;
+}
+
+.reveal h1:last-child,
+.reveal h2:last-child,
+.reveal h3:last-child,
+.reveal h4:last-child,
+.reveal h5:last-child,
+.reveal h6:last-child {
+  margin-bottom: 0;
+}
+
+.reveal img,
+.reveal video,
+.reveal iframe {
+  max-width: 95%;
+  max-height: 95%;
+}
+
+.reveal strong,
+.reveal b {
+  font-weight: bold;
+}
+
+.reveal em {
+  font-style: italic;
+}
+
+.reveal ol,
+.reveal dl,
+.reveal ul {
+  display: inline-block;
+  margin: 0 0 0 1em;
+  text-align: left;
+}
+
+.reveal ol {
+  list-style-type: decimal;
+}
+
+.reveal ul {
+  list-style-type: disc;
+}
+
+.reveal ul ul {
+  list-style-type: square;
+}
+
+.reveal ul ul,
+.reveal ul ol,
+.reveal ol ol,
+.reveal ol ul {
+  display: block;
+  margin-left: 40px;
+}
+
+.reveal blockquote {
+  display: block;
+  position: relative;
+  width: 70%;
+  margin: var(--r-block-margin) auto;
+  padding: 5px;
+  background: rgb(255 255 255 / 5%);
+  box-shadow: 0 0 2px rgb(0 0 0 / 20%);
+  font-style: italic;
+}
+
+.reveal pre {
+  display: block;
+  position: relative;
+  width: 90%;
+  margin: var(--r-block-margin) auto;
+  box-shadow: 0 5px 15px rgb(0 0 0 / 15%);
+  font-family: var(--r-code-font);
+  font-size: 0.55em;
+  line-height: 1.2em;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+
+.reveal code {
+  font-family: var(--r-code-font);
+  text-transform: none;
+  tab-size: 2;
+}
+
+.reveal pre code {
+  display: block;
+  max-height: 400px;
+  padding: 5px;
+  overflow: auto;
+  overflow-wrap: normal;
+}
+
+.reveal .code-wrapper {
+  white-space: normal;
+}
+
+.reveal .code-wrapper code {
+  white-space: pre;
+}
+
+.reveal sup {
+  font-size: smaller;
+  vertical-align: super;
+}
+
+.reveal sub {
+  font-size: smaller;
+  vertical-align: sub;
+}
+
+.reveal small {
+  display: inline-block;
+  font-size: 0.6em;
+  line-height: 1.2em;
+  vertical-align: top;
+}
+
+.reveal img {
+  margin: var(--r-block-margin) 0;
+}
+
+.reveal a {
+  color: var(--r-link-color);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.reveal a:hover {
+  border: none;
+  color: var(--r-link-color-hover);
+  text-shadow: none;
+}
+
+.reveal .controls {
+  color: var(--r-link-color);
+}
+
+@media print {
+  .backgrounds {
+    background-color: var(--r-background-color);
+  }
+}
+
+section.has-dark-background,
+section.has-dark-background :is(h1, h2, h3, h4, h5, h6) {
+  color: #fff;
+}
+
+/* --- the decks' own rules ------------------------------------------------ */
+
+#slides .r-font-size-2 {
+  font-size: 1em;
+}
+
+#slides .r-font-size-3 {
+  font-size: 1.5em;
+}
+
+#slides .r-font-size-4 {
+  font-size: 2em;
+}
+
+#slides .r-font-size-5 {
+  font-size: 2.5em;
+}
+
+#slides .r-font-size-10 {
+  font-size: 5em;
+}
+
+#slides .r-font-size-20 {
+  font-size: 10em;
+}
+
+#slides .r-left-align {
+  text-align: left;
+}
+
+#slides .r-bold {
+  font-weight: bold;
+}
+
+#slides p {
+  margin: 0 0 1rem;
+}
+
+#slides p:last-child {
+  margin: 0;
+}
+
+#slides li {
+  margin-bottom: var(--r-block-margin);
+}
+
+#slides pre {
+  line-height: inherit;
+}
+
+#slides pre code {
+  max-height: none;
+  padding: 1em;
+}
+
+#slides pre code.hide-line-numbers td.hljs-ln-numbers {
+  visibility: hidden;
+}
+
+#slides .r-monospace {
+  font-family: var(--r-code-font);
+}
+
+#slides .r-text-green {
+  color: #17ba1f;
+}
+
+#slides .r-text-blue {
+  color: #0f70b7;
+}
+
+#slides .r-text-purple {
+  color: #82358c;
+}
+
+#slides .r-text-red {
+  color: #e30613;
+}
+
+#slides .r-text-yellow {
+  color: #f0da18;
+}
+
+#slides .r-text-black {
+  color: black;
+}
+
+#slides .r-text-white {
+  color: white;
+}
+
+#slides .r-text-grey {
+  color: #575757;
+}
+
+#slides .r-text-light-grey {
+  color: #c7c7c7;
+}
+
+#slides .r-red-strikethrough {
+  color: #e30613;
+  text-decoration: line-through;
+}
+
+#slides .r-flex {
+  display: flex !important;
+  top: 0;
+  bottom: 0;
+  flex-flow: column nowrap;
+  justify-content: center;
+}
+
+#slides .r-flex-grow {
+  flex-grow: 1;
+}
+
+#slides .r-grid {
+  display: grid;
+}
+
+#slides .r-grid-columns {
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+}
+
+#slides .r-flex-align-items-end {
+  align-items: flex-end;
+}
+
+#slides .r-flex-justify-content-between {
+  justify-content: space-between;
+}
+
+#slides .r-m-0 {
+  margin: 0;
+}
+
+#slides .r-mr-2 {
+  margin-right: 2em;
+}
+
+#slides .r-inline-block {
+  display: inline-block;
+}
+
+#slides .r-h-100 {
+  height: 100%;
+}
+
+#slides .r-hidden {
+  visibility: hidden;
+}
+
+#slides .r-svg {
+  margin-bottom: 1em;
+}
+
+#slides .r-svg svg {
+  width: auto;
+  height: 100%;
+}
+
+#slides .r-svg.compare-block svg #compare-block,
+#slides .r-svg.say-block svg #say-block {
+  stroke: red;
+  stroke-width: 5px;
+}
+
+#slides .r-title-slide img {
+  max-width: 40%;
+}
+
+#slides iframe {
+  max-width: initial;
+  max-height: initial;
+  border: none;
+}
+
+#slides .r-iframe-scale-1-5 {
+  width: 67%;
+  padding-bottom: 15%;
+  transform: perspective(300em) scale(1.5);
+  transform-origin: top left;
+}
+
+#slides .r-iframe-scale-2 {
+  width: 50%;
+  padding-bottom: 25%;
+  transform: perspective(300em) scale(2);
+  transform-origin: top left;
+}
+
+#slides .r-supporting-resources .raw-link {
+  color: #333;
+  font-family: monospace;
+  font-size: 0.7em;
+}
+
+/* the two Bootstrap utilities the decks borrow */
+#slides .img-fluid {
+  max-width: 100%;
+  height: auto;
+}
+
+#slides .w-100 {
+  width: 100%;
+}
+
+/* The logo under every slide. Behind the slide backgrounds, so a slide with
+   a full background hides it. */
+.reveal > .footer,
+.reveal .pdf-page > .footer {
+  display: flex;
+  position: absolute;
+  bottom: 8px;
+  left: 5px;
+  z-index: 0;
+  align-items: flex-end;
+  width: 80%;
+  height: var(--atd-footer-height);
+}
+
+.reveal .footer img {
+  height: 100%;
+  margin: 0;
+}
+
+/* keeps a slide's content clear of the footer */
+.reveal .slides section::after {
+  display: block;
+  height: var(--atd-footer-height);
+  content: " ";
+}
+
+/* --- single slides ------------------------------------------------------- */
+
+.binary-digit-word {
+  display: flex;
+  justify-content: center;
+}
+
+.binary-digit-word h2 {
+  position: relative;
+}
+
+#binary-digit-word-animation-start {
+  left: 0;
+  transition: left 1.5s ease-in-out 0.5s;
+}
+
+#binary-digit-word-animation-middle {
+  opacity: 1;
+  transition: all 1s ease-in;
+}
+
+#binary-digit-word-animation-end {
+  right: 0;
+  transition: right 1.5s ease-in-out 0.5s;
+}
+
+.binary-digit-word.animate #binary-digit-word-animation-start {
+  left: 1.95em;
+}
+
+.binary-digit-word.animate #binary-digit-word-animation-middle {
+  opacity: 0;
+}
+
+.binary-digit-word.animate #binary-digit-word-animation-end {
+  right: 1.95em;
+}
+
+.binary-cards-5 {
+  transform-origin: 86% 0%;
+}
+
+.r-timer {
+  font-family: monospace;
+}
+
+.r-timer .r-timer-value {
+  font-size: 2em;
+  font-weight: bold;
+}
+
+.r-timer .r-timer-unit {
+  color: #575757;
+}
+
+#data-structures-image {
+  display: grid;
+  grid-template-rows: 0.5fr 1.5fr 1fr;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-flow: row;
+  gap: 0;
+}
+
+#data-structures-image .left-bubble {
+  grid-area: 1 / 1 / 2 / 2;
+}
+
+#data-structures-image .right-bubbles {
+  display: flex;
+  flex-direction: column;
+  grid-area: 2 / 2 / 3 / 3;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+#data-structures-image .right-bubbles .speech {
+  font-size: 5rem;
+  font-weight: bold;
+}
+
+#data-structures-image .image {
+  grid-area: 2 / 1 / 4 / 3;
+}
+
+/* thought bubbles, adapted upstream from https://codepen.io/quadbaup/pen/rKOKQv */
+#data-structures-image .left-thought {
+  --thought: #c4bdb1;
+}
+
+#data-structures-image .right-thought {
+  --thought: #fecc66;
+}
+
+#data-structures-image :is(.left-thought, .right-thought) {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  min-height: 1rem;
+  margin: 0 3rem 1rem;
+  padding: 20px;
+  border-radius: 30px;
+  background-color: var(--thought);
+  text-align: center;
+}
+
+#data-structures-image :is(.left-thought, .right-thought)::before,
+#data-structures-image :is(.left-thought, .right-thought)::after {
+  display: block;
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background-color: var(--thought);
+  content: "";
+}
+
+#data-structures-image :is(.left-thought, .right-thought)::before {
+  top: -12px;
+  left: 28px;
+  width: 44px;
+  height: 44px;
+  box-shadow: -50px 30px 0 -12px var(--thought);
+}
+
+#data-structures-image :is(.left-thought, .right-thought)::after {
+  right: 26px;
+  bottom: -10px;
+  width: 30px;
+  height: 30px;
+  box-shadow:
+    40px -34px 0 0 var(--thought),
+    -28px -6px 0 -2px var(--thought),
+    -24px 17px 0 -6px var(--thought),
+    -5px 25px 0 -10px var(--thought);
+}
+
+#information-theory-pixel-grid {
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  grid-template-columns: repeat(11, 1fr);
+  gap: 0;
+  padding-right: 1rem;
+  padding-bottom: 1rem;
+  border-top: 5px solid black;
+  border-left: 5px solid black;
+}
+
+#information-theory-pixel-grid div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border: 1px solid black;
+  background-color: #ccc;
+  color: #666;
+  font-size: 5rem;
+  font-weight: bold;
+}
+
+#information-theory-pixel-grid .green-pixel {
+  background-color: #63c536;
+}
+
+#information-theory-pixel-grid .white-pixel {
+  background-color: #fff;
+}
+
+/* --- the controls shown over a deck when it opens ------------------------ */
+
+#controls-modal-background {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  background-color: rgb(0 0 0 / 60%);
+  font-family: var(--r-main-font);
+}
+
+#controls-modal-background[hidden] {
+  display: none;
+}
+
+#controls-modal {
+  width: fit-content;
+  max-width: 90%;
+  max-height: 90%;
+  padding: 2rem;
+  border: 1px solid var(--atd-help);
+  border-radius: 0.3rem;
+  background-color: var(--atd-help-light);
+  font-size: 1.4rem;
+  line-height: 2em;
+}
+
+#controls-modal h3 {
+  margin: 0 0 0.5rem;
+  color: #c9760c;
+  font-family: var(--r-heading-font);
+  font-size: 1.75rem;
+  font-weight: normal;
+}
+
+#controls-modal .centered {
+  text-align: center;
+}
+
+#controls-modal button {
+  padding: 0 1rem;
+  border: 2px solid var(--atd-help);
+  border-radius: 0.3rem;
+  background-color: var(--atd-help-light);
+  color: #444;
+  font: inherit;
+  font-weight: bold;
+}
+
+#controls-modal button:hover {
+  background-color: #ffde7a;
+  color: black;
+  cursor: pointer;
+}
+
+/* --- the lesson page's preview: slides beside their notes ---------------- */
+
+.slides-preview .reveal.show-notes {
+  max-width: 60%;
+}
+
+.slides-preview .reveal.show-notes .speaker-notes {
+  top: 0;
+  left: 100%;
+  width: 66.666%;
+  height: 100%;
+  padding: 0.8rem;
+  border: 1px solid rgb(0 0 0 / 5%);
+}

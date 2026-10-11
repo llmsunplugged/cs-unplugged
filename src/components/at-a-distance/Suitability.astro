@@ -1,0 +1,82 @@
+---
+// Who a lesson suits: the pair of boxes on the index and on each lesson.
+import {
+  type DistanceLesson,
+  type Suitability,
+  suitabilityLabel,
+} from "../../lib/at-a-distance";
+
+interface Props {
+  lesson: DistanceLesson;
+}
+
+const { lesson } = Astro.props;
+const ICONS: Record<Suitability, string> = {
+  suitable: "✓",
+  "not-suitable": "✕",
+  "not-recommended": "~",
+};
+const boxes = [
+  { key: "Teaching students", value: lesson.students },
+  { key: "Teaching educators", value: lesson.educators },
+];
+---
+
+<dl class="suitability">
+  {boxes.map(({ key, value }) => (
+    <div class:list={["suitability__box", `suitability__box--${value}`]}>
+      <dt>{key}</dt>
+      <dd>
+        <span class="suitability__icon" aria-hidden="true">
+          {ICONS[value]}
+        </span>
+        {suitabilityLabel(value)}
+      </dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .suitability {
+    display: flex;
+    margin: 0;
+  }
+
+  .suitability__box {
+    --suitability: var(--at-success);
+
+    flex: 1;
+    padding: 0.5rem 0;
+    background-color: var(--at-success-soft);
+    font-weight: bold;
+    text-align: center;
+  }
+
+  .suitability__box--not-suitable {
+    --suitability: var(--at-error);
+
+    background-color: var(--at-error-soft);
+  }
+
+  .suitability__box--not-recommended {
+    --suitability: var(--at-warning);
+
+    background-color: var(--at-warning-soft);
+  }
+
+  .suitability dt {
+    font-size: var(--at-font-size-sm);
+    font-weight: normal;
+  }
+
+  .suitability dd {
+    margin: 0;
+  }
+
+  .suitability__icon {
+    display: block;
+    color: var(--suitability);
+    font-size: 4rem;
+    line-height: 3rem;
+  }
+</style>

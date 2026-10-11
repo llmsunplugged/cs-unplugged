@@ -1,0 +1,145 @@
+---
+import { Image } from "astro:assets";
+import Callout from "astro-theme-university/components/Callout.astro";
+import Suitability from "../../../components/at-a-distance/Suitability.astro";
+import Page from "../../../layouts/Page.astro";
+import {
+  distanceLessonUrl,
+  distanceUrl,
+  getDistanceLessons,
+} from "../../../lib/at-a-distance";
+import type { Locale } from "../../../lib/content";
+import { image } from "../../../lib/images";
+import { localePaths } from "../../../lib/paths";
+
+export const getStaticPaths = localePaths;
+
+const locale = Astro.params.locale as Locale;
+// The principles page is one of the general pages, which are not ported yet;
+// the build fails on a link to a page it did not build, so until then this
+// goes to the Django site's page. Afterwards: url(locale, "principles").
+const principles = `https://www.csunplugged.org/${locale}/principles/`;
+---
+
+<Page
+  {locale}
+  title="CS Unplugged at a distance"
+  description="Teach CS Unplugged online"
+>
+  <div class="distance-lead">
+    <Image src={image("img/at_a_distance/teaching-online.png")} alt="" />
+    <div>
+      <p>
+        CS Unplugged at a distance is a series of short lessons adapted from CS
+        Unplugged activities that are suitable for teaching online to students,
+        or for training educators.
+      </p>
+      <Callout type="warning">
+        CS Unplugged is <a href={principles}>always better in person</a>! But if
+        you find yourself having to facilitate online, this content is adapted
+        to support this.
+      </Callout>
+    </div>
+  </div>
+
+  <h2>Start here</h2>
+  <a class="distance-item" href={distanceUrl(locale, "delivery-guide")}>
+    <span class="distance-item__title">
+      <small>Introduction</small>
+      How to deliver CS Unplugged at a distance
+    </span>
+    <Image
+      src={image("img/at_a_distance/computer-thumbs-up.png")}
+      alt=""
+      width={96}
+    />
+  </a>
+
+  <h2>Lessons</h2>
+  <ul class="distance-lessons">
+    {getDistanceLessons(locale).map((lesson) => (
+      <li class="distance-item">
+        {lesson.icon && (
+          <Image src={image(lesson.icon)} alt="" class="distance-item__icon" />
+        )}
+        <h3 class="distance-item__title">
+          <a href={distanceLessonUrl(locale, lesson)}>{lesson.title}</a>
+        </h3>
+        <Suitability {lesson} />
+      </li>
+    ))}
+  </ul>
+</Page>
+
+<style>
+  .distance-lead {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--at-spacing-lg);
+    align-items: start;
+  }
+
+  .distance-lead img {
+    width: 100%;
+    height: auto;
+  }
+
+  .distance-lessons {
+    padding: 0;
+    list-style: none;
+  }
+
+  .distance-item {
+    --atd-colour: #800256;
+
+    display: flex;
+    position: relative;
+    flex-wrap: wrap;
+    gap: var(--at-spacing-sm) var(--at-spacing-lg);
+    align-items: center;
+    justify-content: space-between;
+    margin-block-end: var(--at-spacing-md);
+    padding: var(--at-spacing-sm) var(--at-spacing-md);
+    border: 1px solid var(--at-border);
+    border-inline-start: 0.375rem solid var(--atd-colour);
+    border-radius: var(--at-border-radius);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .distance-item:hover,
+  .distance-item:focus-within {
+    background-color: var(--at-bg-alt);
+  }
+
+  .distance-item__title {
+    flex: 1 1 14rem;
+    margin: 0;
+    font-size: var(--at-font-size-h4);
+  }
+
+  .distance-item__title small {
+    display: block;
+    font-size: var(--at-font-size-sm);
+  }
+
+  /* the whole row follows the lesson's link */
+  .distance-item__title a::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+
+  .distance-item__icon {
+    width: auto;
+    max-height: 5rem;
+  }
+
+  .distance-item img {
+    height: auto;
+  }
+
+  .distance-item :global(.suitability) {
+    flex: 0 1 22rem;
+  }
+</style>

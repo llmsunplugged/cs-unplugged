@@ -1,0 +1,17 @@
+/* The keyboard help shown on the lesson page, over a deck when it opens, and
+   in the speaker window. */
+
+.reveal-controls-help {
+  margin: 0.5em 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+.reveal-controls-help kbd {
+  padding: 0.2em 0.4em;
+  border-radius: 0.3em;
+  background-color: #222;
+  color: #fff;
+  font-family: monospace;
+  font-size: 80%;
+}

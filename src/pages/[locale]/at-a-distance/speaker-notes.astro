@@ -1,0 +1,62 @@
+---
+// The speaker window a deck opens with S: the current and the upcoming
+// slide, a clock, and the current slide's notes. The deck's notes plugin
+// (src/vendor/reveal-speaker-notes-plugin) drives it over postMessage.
+import "../../../styles/at-a-distance/speaker-notes.css";
+import "../../../styles/at-a-distance/speaker-window.css";
+import ControlsHelp from "../../../components/at-a-distance/ControlsHelp.astro";
+import Deck from "../../../layouts/Deck.astro";
+import type { Locale } from "../../../lib/content";
+import { localePaths } from "../../../lib/paths";
+
+export const getStaticPaths = localePaths;
+
+const locale = Astro.params.locale as Locale;
+---
+
+<Deck {locale} title="Speaker Notes">
+  <main>
+    <div id="connection-status">Loading speaker view...</div>
+
+    <div id="current-slide">
+      <span class="overlay-element label">Current</span>
+    </div>
+    <div id="upcoming-slide">
+      <span class="overlay-element label">Upcoming</span>
+    </div>
+    <div id="speaker-controls" class="flex-column">
+      <div id="speaker-controls-top-row">
+        <div id="time-elapsed">
+          <h4>Elapsed Time</h4>
+          <div class="value">
+            <span class="hours-value">00</span>
+            <span class="minutes-value">:00</span>
+            <span class="seconds-value">:00</span>
+          </div>
+          <h4 class="reset-button">Click to Reset</h4>
+        </div>
+        <div id="time-clock">
+          <h4>Current Time</h4>
+          <div class="value">0:00 AM</div>
+        </div>
+        <div id="speaker-layout">
+          <h4>
+            <label for="speaker-layout-select">Layout</label>
+          </h4>
+          <select id="speaker-layout-select" class="value"></select>
+        </div>
+      </div>
+
+      <ControlsHelp blank />
+
+      <div id="speaker-controls-notes" class="flex-column hidden">
+        <h4>Notes</h4>
+        <div class="value speaker-notes"></div>
+      </div>
+    </div>
+  </main>
+</Deck>
+
+<script>
+  import "../../../vendor/reveal-speaker-notes-plugin/speaker-notes-window.js";
+</script>
