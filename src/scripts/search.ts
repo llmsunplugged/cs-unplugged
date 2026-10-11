@@ -1,6 +1,7 @@
 // The search page: Pagefind's index, queried through its JS API so results
-// can be narrowed by content type (the "type" filter each page declares in
-// src/layouts/Page.astro).
+// can be narrowed by the filters pages declare: "type" on every indexed page
+// (src/layouts/Page.astro) and the lesson facts on lesson pages
+// (src/components/LessonMeta.astro).
 
 interface PagefindResult {
   data(): Promise<{
@@ -19,6 +20,17 @@ interface Pagefind {
   ): Promise<{ results: PagefindResult[] }>;
 }
 
+// the filters offered, in order, with the legend each group carries
+const FILTERS: Record<string, string> = {
+  type: "Type of content",
+  format: "Lesson format",
+  topic: "Topic",
+  ages: "Ages",
+  duration: "Duration",
+  "suitable for": "Suitable for",
+  "curriculum area": "Curriculum area",
+};
+
 const form = document.querySelector<HTMLFormElement>("form.search")!;
 const input = form.querySelector<HTMLInputElement>("#q")!;
 const filterBox = form.querySelector<HTMLElement>(".search__filters")!;
@@ -35,45 +47,53 @@ async function start() {
     return;
   }
 
-  const types = (await pagefind.filters()).type ?? {};
-  for (const [type, count] of Object.entries(types)) {
-    const label = document.createElement("label");
-    const box = Object.assign(document.createElement("input"), {
-      type: "checkbox",
-      name: "type",
-      value: type,
-    });
-    label.append(box, ` ${type} (${count})`);
-    filterBox.append(label);
-  }
-
+  const available = await pagefind.filters();
   const params = new URLSearchParams(location.search);
   input.value = params.get("q") ?? "";
-  for (const box of filterBox.querySelectorAll<HTMLInputElement>("input")) {
-    box.checked = params.getAll("type").includes(box.value);
+  for (const [name, legend] of Object.entries(FILTERS)) {
+    const values = Object.entries(available[name] ?? {});
+    if (values.length === 0) continue;
+    const group = document.createElement("fieldset");
+    group.append(Object.assign(document.createElement("legend"), { textContent: legend }));
+    for (const [value, count] of values.toSorted(([a], [b]) =>
+      a.localeCompare(b, undefined, { numeric: true }),
+    )) {
+      const label = document.createElement("label");
+      const box = Object.assign(document.createElement("input"), {
+        type: "checkbox",
+        name,
+        value,
+        checked: params.getAll(name).includes(value),
+      });
+      label.append(box, ` ${value} (${count})`);
+      group.append(label);
+    }
+    filterBox.append(group);
   }
 
   const search = async () => {
     const query = input.value.trim();
     const chosen = Array.from(
       filterBox.querySelectorAll<HTMLInputElement>("input:checked"),
-      (box) => box.value,
+      (box) => [box.name, box.value] as [string, string],
     );
     const url = new URL(location.href);
-    url.search = new URLSearchParams([
-      ["q", query],
-      ...chosen.map((type) => ["type", type]),
-    ]).toString();
+    url.search = new URLSearchParams([["q", query], ...chosen]).toString();
     history.replaceState(null, "", url);
     if (!query && chosen.length === 0) {
       summary.textContent = "";
       list.replaceChildren();
       return;
     }
-    // a null query with filters lists everything of those types
-    const { results } = await pagefind.search(query || null, {
-      filters: chosen.length > 0 ? { type: { any: chosen } } : {},
-    });
+    // values of one filter widen the search, separate filters narrow it;
+    // a null query with filters lists everything that matches them
+    const filters = Object.fromEntries(
+      Object.entries(Object.groupBy(chosen, ([name]) => name)).map(([name, pairs]) => [
+        name,
+        { any: pairs!.map(([, value]) => value) },
+      ]),
+    );
+    const { results } = await pagefind.search(query || null, { filters });
     const pages = await Promise.all(results.slice(0, 50).map((result) => result.data()));
     summary.textContent = `${results.length} ${results.length === 1 ? "result" : "results"}`;
     list.replaceChildren(

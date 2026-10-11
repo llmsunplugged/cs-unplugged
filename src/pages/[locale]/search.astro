@@ -16,10 +16,7 @@ const locale = Astro.params.locale as Locale;
   >
     <label for="q">Search lessons, challenges and printables</label>
     <input id="q" name="q" type="search" autocomplete="off" />
-    <fieldset>
-      <legend>Type of content</legend>
-      <div class="search__filters"></div>
-    </fieldset>
+    <div class="search__filters"></div>
   </form>
   <p class="search__summary" role="status"></p>
   <ol class="search__results"></ol>
@@ -49,9 +46,17 @@ const locale = Astro.params.locale as Locale;
   }
 
   .search__filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0 1.5rem;
+  }
+
+  .search fieldset label {
+    display: block;
+  }
+
+  .search legend {
+    font-weight: 600;
   }
 
   .search__results {
