@@ -35,3 +35,9 @@ fs.rmSync(printablesTo, { recursive: true, force: true });
 if (process.env.LOCAL_PRINTABLES && fs.existsSync("out/resources")) {
   fs.cpSync("out/resources", path.join(printablesTo, "resources/en"), { recursive: true });
 }
+
+// The slides and speaker-notes PDFs of the "at a distance" lessons, which
+// scripts/at-a-distance-pdfs.ts wrote to out/: the same bucket, under slides/.
+if (process.env.LOCAL_PRINTABLES && fs.existsSync("out/slides")) {
+  fs.cpSync("out/slides", path.join(printablesTo, "resources/slides"), { recursive: true });
+}

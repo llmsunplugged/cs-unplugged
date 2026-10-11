@@ -16,6 +16,7 @@
     "lint:css": "stylelint 'src/**/*.{css,astro}' --allow-empty-input",
     "port": "tsx scripts/port-topic.ts",
     "port:at-home": "tsx scripts/port-at-home.ts",
+    "pdfs:at-a-distance": "tsx scripts/at-a-distance-pdfs.ts",
     "port:at-a-distance": "tsx scripts/port-at-a-distance.ts",
     "prepare": "tsx scripts/prepare-public.ts",
     "preview": "wrangler dev --port 8787",
