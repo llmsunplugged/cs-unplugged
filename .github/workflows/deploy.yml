@@ -1,7 +1,9 @@
 name: deploy
 
 # Checks and builds on every push and pull request; pushes to main also
-# deploy to Cloudflare.
+# deploy to Cloudflare, once the repository is set up for it. Until
+# RESOURCE_BASE_URL is set the build points printable links at the local
+# preview address and nothing is deployed.
 #
 # One-time setup, in the repository settings:
 #   variable  RESOURCE_BASE_URL      public URL of the printables bucket
@@ -26,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      PUBLIC_RESOURCE_BASE_URL: ${{ vars.RESOURCE_BASE_URL }}
+      PUBLIC_RESOURCE_BASE_URL: ${{ vars.RESOURCE_BASE_URL || 'http://localhost:8787/static/resources' }}
     steps:
       - uses: actions/checkout@v7
       # node and pnpm come from mise.toml, so CI and local machines agree
@@ -56,9 +58,10 @@ jobs:
           fi
       # the Django site served the PDFs from /static/resources/
       - name: Redirect old printable URLs to the bucket
+        if: vars.RESOURCE_BASE_URL != ''
         run: echo "/static/resources/* ${PUBLIC_RESOURCE_BASE_URL%/}/:splat 301" >> dist/_redirects
       - name: Deploy
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: vars.RESOURCE_BASE_URL != '' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: pnpm exec wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
