@@ -22,15 +22,12 @@ const content = path.resolve("src/content");
 const assets = path.resolve("src/assets");
 const locale = "en";
 
-// images the index page's templates use, which no content file names
-const IMAGES = ["img/cs-unplugged-logo-at-home-white.svg"];
-
 // upstream's step photos are straight off a phone (4032 x 3024, up to 12 MB),
 // far larger than any page shows: raster images are scaled down to this width
 // and keep their format
 const MAX_WIDTH = 1600;
 
-const images = new Set<string>(IMAGES);
+const images = new Set<string>();
 const notes = new Map<string, number>();
 let converted = 0;
 let copied = 0;
@@ -87,20 +84,19 @@ for (const slug of Object.keys(activities)) {
   }
 }
 
-for (const image of images) {
-  const from = path.join(upstream, "static", image);
-  const to = path.join(assets, image);
-  fs.mkdirSync(path.dirname(to), { recursive: true });
-  if (/\.(jpe?g|png)$/i.test(image)) {
-    // rotate() bakes in the EXIF orientation that resizing would drop
-    await sharp(from)
-      .rotate()
-      .resize({ width: MAX_WIDTH, withoutEnlargement: true })
-      .toFile(to);
-  } else {
-    fs.copyFileSync(from, to);
-  }
-}
+await Promise.all(
+  Array.from(images, async (image) => {
+    const from = path.join(upstream, "static", image);
+    const to = path.join(assets, image);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    if (/\.(jpe?g|png)$/i.test(image)) {
+      // rotate() bakes in the EXIF orientation that resizing would drop
+      await sharp(from).rotate().resize({ width: MAX_WIDTH, withoutEnlargement: true }).toFile(to);
+    } else {
+      fs.copyFileSync(from, to);
+    }
+  }),
+);
 
 console.log(
   `converted ${converted} Markdown files to MDX, copied ${copied} other files and ${images.size} images`,
