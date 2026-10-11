@@ -100,8 +100,8 @@ function nameMedia(html: string, lesson: string, notes: string[]): string {
 function levelHeadings(html: string, notes: string[]): string {
   let previous = { written: 1, read: 1 };
   return html.replaceAll(
-    /<h([1-6])([^>]*)>([\s\S]*?)<\/h[1-6]>/g,
-    (whole, digit: string, attrs: string, body: string) => {
+    /<h([1-6])[^>]*>([\s\S]*?)<\/h[1-6]>/g,
+    (whole, digit: string, body: string) => {
       if (body.replaceAll("&nbsp;", "").trim() === "") {
         notes.push("empty spacer heading hidden from assistive technology");
         return whole.replace(/^<h\d/, '$& aria-hidden="true"');
