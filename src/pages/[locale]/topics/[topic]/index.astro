@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 import Doc from "../../../../components/Doc.astro";
 import Page from "../../../../layouts/Page.astro";
 import type { Locale, Topic } from "../../../../lib/content";
@@ -42,9 +41,9 @@ const ageGroups = [
   {locale}
   title={topic.title}
   kind="Topic"
+  hero={image(topic.hero)}
   breadcrumbs={[{ text: "Topics", href: url(locale, "topics") }]}
 >
-  <Image src={image(topic.icon)} alt="" class="topic-icon" />
   <Doc {locale} file={`${topic.slug}/${topic.slug}`} />
   <p>
     <a href={`${topicUrl(locale, topic.slug)}whats-it-all-about/`}>

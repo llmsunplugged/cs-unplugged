@@ -19,7 +19,7 @@ const locale = Astro.params.locale as Locale;
         headingLevel="h2"
         title={topic.title}
         href={topicUrl(locale, topic.slug)}
-        image={image(topic.icon)}
+        image={image(topic.hero)}
       >
         {topic.lessons.length} lessons
       </Card>
@@ -33,3 +33,10 @@ const locale = Astro.params.locale as Locale;
     for every topic, and the <a href={glossaryUrl(locale)}>glossary</a>.
   </p>
 </Page>
+
+<style>
+  /* the heroes are 21:9; showing them whole keeps the cards short */
+  :global(.at-card-image) {
+    aspect-ratio: 21 / 9;
+  }
+</style>

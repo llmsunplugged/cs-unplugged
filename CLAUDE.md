@@ -15,3 +15,18 @@ content, runner, printables and deploy fit together; read it first.
 - `getStaticPaths` is hoisted out of the page's frontmatter, so it cannot see
   constants declared there; put path helpers in `src/lib/paths.ts`
 - Verify UI changes with `agent-browser` against `pnpm run preview`
+
+## Image generation style
+
+Prompt suffix: flat cartoon illustration in the CS Unplugged house style: bold
+uniform black outlines, flat saturated fills with no gradients or shading,
+simple friendly diverse children, plain flat background, no text, no lettering,
+no logos. Wide composition: the subject sits in the right two-thirds of the
+frame, with open calm space on the left and along the bottom edge
+
+Reference images: `src/assets/img/topics/` (the upstream topic illustrations)
+
+Topic heroes (`src/assets/img/topics/heroes/<topic>.jpg`) are `banana` at 21:9.
+What the picture shows must be correct (dot counts, parity, a valid tree or
+network); when wording alone doesn't hold the structure, draw an exact diagram
+and pass it as the first reference image.
