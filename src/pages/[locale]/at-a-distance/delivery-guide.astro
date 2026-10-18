@@ -7,6 +7,7 @@ import Page from "../../../layouts/Page.astro";
 import { distanceCrumbs } from "../../../lib/at-a-distance";
 import { docId, type Locale, titleOf } from "../../../lib/content";
 import { localePaths } from "../../../lib/paths";
+import { heroes } from "../../../lib/heroes";
 
 export const getStaticPaths = localePaths;
 
@@ -21,6 +22,7 @@ const { Content } = await render(
 <Page
   {locale}
   title={titleOf(locale, file)}
+  hero={heroes.section("at-a-distance")}
   kind="At a distance"
   breadcrumbs={distanceCrumbs(locale)}
 >

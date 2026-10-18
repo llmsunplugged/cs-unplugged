@@ -10,6 +10,7 @@ import {
 } from "../../../../lib/at-home";
 import type { Locale } from "../../../../lib/content";
 import { image } from "../../../../lib/images";
+import { heroes } from "../../../../lib/heroes";
 
 export const getStaticPaths = challengePaths;
 
@@ -20,6 +21,7 @@ const { activity } = Astro.props as { activity: Activity };
 <Page
   {locale}
   title={activity.title}
+  hero={heroes.atHome(activity.slug)}
   description="Arnold's Challenges"
   breadcrumbs={[
     { text: "At home", href: atHomeUrl(locale) },

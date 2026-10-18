@@ -4,6 +4,7 @@ import Page from "../../../../layouts/Page.astro";
 import { LOCALES, type Locale } from "../../../../lib/content";
 import { fileUrl, type Resource, resources } from "../../../../lib/resources";
 import { url } from "../../../../lib/urls";
+import { heroes } from "../../../../lib/heroes";
 
 export const getStaticPaths = () =>
   LOCALES.flatMap((locale) =>
@@ -33,6 +34,7 @@ const label = (option: Resource["options"][number], value: string) =>
 <Page
   {locale}
   title={resource.name}
+  hero={heroes.resource(resource.slug)}
   kind="Printable"
   breadcrumbs={[{ text: "Printables", href: url(locale, "resources") }]}
 >

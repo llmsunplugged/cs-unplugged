@@ -6,6 +6,7 @@ import type { Locale } from "../../../lib/content";
 import { localePaths } from "../../../lib/paths";
 import { resources } from "../../../lib/resources";
 import { resourceUrl } from "../../../lib/urls";
+import { heroes } from "../../../lib/heroes";
 
 export const getStaticPaths = localePaths;
 
@@ -21,6 +22,7 @@ const thumbnails = import.meta.glob<{ default: ImageMetadata }>(
 <Page
   {locale}
   title="Printables"
+  hero={heroes.section("resources")}
   description="Cards and worksheets to print for the unplugged lessons."
 >
   <CardGrid columns={3}>

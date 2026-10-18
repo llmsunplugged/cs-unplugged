@@ -3,6 +3,7 @@
 // "About pages" group carry that navigation and an About breadcrumb.
 import Page from "../layouts/Page.astro";
 import type { Locale } from "../lib/content";
+import { heroes } from "../lib/heroes";
 import { aboutLinks, generalTitle, isAboutPage } from "../lib/general";
 import { url } from "../lib/urls";
 import Doc from "./Doc.astro";
@@ -22,7 +23,13 @@ const breadcrumbs =
     : [];
 ---
 
-<Page {locale} title={generalTitle(locale, page)} {kind} {breadcrumbs}>
+<Page
+  {locale}
+  title={generalTitle(locale, page)}
+  {kind}
+  {breadcrumbs}
+  hero={heroes.general(page)}
+>
   {about && (
     <nav class="about-nav" aria-label="About pages" data-pagefind-ignore>
       <ul>

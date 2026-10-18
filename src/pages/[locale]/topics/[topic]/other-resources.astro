@@ -3,6 +3,7 @@ import Doc from "../../../../components/Doc.astro";
 import Page from "../../../../layouts/Page.astro";
 import type { Locale, Topic } from "../../../../lib/content";
 import { topicCrumbs, topicPaths } from "../../../../lib/paths";
+import { heroes } from "../../../../lib/heroes";
 
 export const getStaticPaths = topicPaths;
 
@@ -13,6 +14,7 @@ const { topic } = Astro.props as { topic: Topic };
 <Page
   {locale}
   title="Other resources"
+  hero={heroes.topic(topic.slug)}
   kind="Topic"
   breadcrumbs={topicCrumbs(locale, topic)}
 >

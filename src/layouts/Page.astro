@@ -1,7 +1,7 @@
 ---
-import type { ImageMetadata } from "astro";
 import BaseLayout from "astro-theme-university/layouts/BaseLayout.astro";
 import type { Locale } from "../lib/content";
+import { image } from "../lib/images";
 import { siteConfig } from "../site-config";
 import "../styles/site.css";
 
@@ -13,8 +13,9 @@ interface Props {
   /** Content type, which becomes this page's search filter. Pages without
    *  one (indexes, the code editor) stay out of the search index. */
   kind?: string;
-  /** Decorative hero image; the hero then carries the title. */
-  hero?: ImageMetadata;
+  /** `img/...` path of the decorative hero image (see lib/heroes.ts); the
+   *  hero then carries the title. */
+  hero?: string;
 }
 
 const {
@@ -25,8 +26,9 @@ const {
   kind,
   hero,
 } = Astro.props;
-const heroProps = hero
-  ? { heroTitle: title, heroImage: hero, socialImage: hero }
+const heroImage = hero ? image(hero) : undefined;
+const heroProps = heroImage
+  ? { heroTitle: title, heroImage, socialImage: heroImage }
   : {};
 const mainAttrs = kind
   ? { "data-pagefind-body": "", "data-pagefind-filter": `type:${kind}` }

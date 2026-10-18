@@ -13,6 +13,7 @@ import {
 import type { Locale } from "../../../../lib/content";
 import { image } from "../../../../lib/images";
 import { findLesson } from "../../../../lib/lessons";
+import { heroes } from "../../../../lib/heroes";
 
 export const getStaticPaths = activityPaths;
 
@@ -42,6 +43,7 @@ const contents = [
 <Page
   {locale}
   title={activity.title}
+  hero={heroes.atHome(activity.slug)}
   kind="At home activity"
   breadcrumbs={[{ text: "At home", href: atHomeUrl(locale) }]}
 >

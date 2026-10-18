@@ -2,7 +2,7 @@
 import Doc from "../../../../components/Doc.astro";
 import Page from "../../../../layouts/Page.astro";
 import type { Locale, Topic } from "../../../../lib/content";
-import { image } from "../../../../lib/images";
+import { heroes } from "../../../../lib/heroes";
 import { topicPaths } from "../../../../lib/paths";
 import {
   integrationUrl,
@@ -41,7 +41,7 @@ const ageGroups = [
   {locale}
   title={topic.title}
   kind="Topic"
-  hero={image(topic.hero)}
+  hero={heroes.topic(topic.slug)}
   breadcrumbs={[{ text: "Topics", href: url(locale, "topics") }]}
 >
   <Doc {locale} file={`${topic.slug}/${topic.slug}`} />

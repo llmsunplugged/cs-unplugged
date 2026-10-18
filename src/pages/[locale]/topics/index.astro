@@ -6,20 +6,21 @@ import { getTopics, type Locale } from "../../../lib/content";
 import { image } from "../../../lib/images";
 import { localePaths } from "../../../lib/paths";
 import { glossaryUrl, topicUrl, url } from "../../../lib/urls";
+import { heroes } from "../../../lib/heroes";
 
 export const getStaticPaths = localePaths;
 
 const locale = Astro.params.locale as Locale;
 ---
 
-<Page {locale} title="Topics">
+<Page {locale} title="Topics" hero={heroes.section("topics")}>
   <CardGrid columns={3}>
     {getTopics(locale).map((topic) => (
       <Card
         headingLevel="h2"
         title={topic.title}
         href={topicUrl(locale, topic.slug)}
-        image={image(topic.hero)}
+        image={image(heroes.topic(topic.slug))}
       >
         {topic.lessons.length} lessons
       </Card>

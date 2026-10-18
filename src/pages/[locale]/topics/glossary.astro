@@ -4,6 +4,7 @@ import Page from "../../../layouts/Page.astro";
 import { getGlossary, type Locale } from "../../../lib/content";
 import { localePaths } from "../../../lib/paths";
 import { url } from "../../../lib/urls";
+import { heroes } from "../../../lib/heroes";
 
 export const getStaticPaths = localePaths;
 
@@ -13,6 +14,7 @@ const locale = Astro.params.locale as Locale;
 <Page
   {locale}
   title="Glossary"
+  hero={heroes.section("glossary")}
   kind="Glossary"
   breadcrumbs={[{ text: "Topics", href: url(locale, "topics") }]}
 >

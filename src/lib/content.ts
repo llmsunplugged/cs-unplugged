@@ -153,8 +153,6 @@ export interface Integration {
 export interface Topic {
   slug: string;
   title: string;
-  /** wide illustration, the topic page's hero and its card image */
-  hero: string;
   lessons: Lesson[];
   challenges: Challenge[];
   integrations: Integration[];
@@ -324,7 +322,6 @@ function loadTopic(locale: Locale, slug: string): Topic {
   return {
     slug,
     title: titleOf(locale, `${slug}/${slug}`),
-    hero: `img/topics/heroes/${slug}.jpg`,
     lessons,
     challenges,
     integrations,

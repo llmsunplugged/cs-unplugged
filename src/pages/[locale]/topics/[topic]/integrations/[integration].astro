@@ -4,6 +4,7 @@ import Page from "../../../../../layouts/Page.astro";
 import type { Integration, Locale, Topic } from "../../../../../lib/content";
 import { topicCrumbs, topicPaths } from "../../../../../lib/paths";
 import { lessonUrl } from "../../../../../lib/urls";
+import { heroes } from "../../../../../lib/heroes";
 
 export const getStaticPaths = () =>
   topicPaths().flatMap(({ params, props: { topic } }) =>
@@ -26,6 +27,7 @@ const prerequisites = topic.lessons.filter((lesson) =>
 <Page
   {locale}
   title={integration.title}
+  hero={heroes.integration(topic.slug, integration.slug)}
   kind="Curriculum integration"
   breadcrumbs={topicCrumbs(locale, topic)}
 >

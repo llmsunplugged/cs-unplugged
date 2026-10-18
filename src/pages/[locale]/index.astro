@@ -9,6 +9,7 @@ import { generalTitle } from "../../lib/general";
 import { image } from "../../lib/images";
 import { localePaths } from "../../lib/paths";
 import { url } from "../../lib/urls";
+import { heroes } from "../../lib/heroes";
 
 export const getStaticPaths = localePaths;
 
@@ -20,6 +21,7 @@ const home = await getEntry("docs", docId(locale, "general/home")!);
 <Page
   {locale}
   title={generalTitle(locale, "home")}
+  hero={heroes.general("home")}
   description={home?.body?.trim()}
 >
   <p>
@@ -34,14 +36,14 @@ const home = await getEntry("docs", docId(locale, "general/home")!);
       headingLevel="h2"
       title="What is Computer Science?"
       href={url(locale, "what-is-computer-science")}
-      image={image("img/general/what-is-cs.png")}
+      image={image(heroes.general("what-is-computer-science"))}
       imageAlt=""
     />
     <Card
       headingLevel="h2"
       title="How do I teach CS Unplugged?"
       href={url(locale, "how-do-i-teach-cs-unplugged")}
-      image={image("img/general/how-do-i-teach-this.png")}
+      image={image(heroes.general("how-do-i-teach-cs-unplugged"))}
       imageAlt=""
     />
   </CardGrid>
@@ -100,3 +102,10 @@ const home = await getEntry("docs", docId(locale, "general/home")!);
     </a>
   </p>
 </Page>
+
+<style>
+  /* the heroes are 21:9; showing them whole keeps the cards short */
+  :global(.at-card-image) {
+    aspect-ratio: 21 / 9;
+  }
+</style>

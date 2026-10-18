@@ -15,6 +15,7 @@ import {
   topicPaths,
 } from "../../../../../../lib/paths";
 import { editorUrl, lessonUrl, solutionUrl } from "../../../../../../lib/urls";
+import { heroes } from "../../../../../../lib/heroes";
 
 export const getStaticPaths = () =>
   topicPaths().flatMap(({ params, props: { topic } }) =>
@@ -36,6 +37,7 @@ const lessons = lessonsOf(topic, challenge);
 <Page
   {locale}
   title={challenge.title}
+  hero={heroes.topic(topic.slug)}
   kind="Programming challenge"
   breadcrumbs={topicCrumbs(locale, topic)}
 >

@@ -2,13 +2,14 @@
 import Page from "../../layouts/Page.astro";
 import type { Locale } from "../../lib/content";
 import { localePaths } from "../../lib/paths";
+import { heroes } from "../../lib/heroes";
 
 export const getStaticPaths = localePaths;
 
 const locale = Astro.params.locale as Locale;
 ---
 
-<Page {locale} title="Search">
+<Page {locale} title="Search" hero={heroes.section("search")}>
   <form
     class="search"
     role="search"

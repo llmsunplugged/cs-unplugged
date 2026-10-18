@@ -12,6 +12,7 @@ import {
 import type { Locale } from "../../../lib/content";
 import { image } from "../../../lib/images";
 import { localePaths } from "../../../lib/paths";
+import { heroes } from "../../../lib/heroes";
 
 export const getStaticPaths = localePaths;
 
@@ -21,6 +22,7 @@ const locale = Astro.params.locale as Locale;
 <Page
   {locale}
   title="CS Unplugged at home"
+  hero={heroes.section("at-home")}
   description="Try something different away from the screen"
 >
   <div class="at-home-intro">
@@ -36,7 +38,7 @@ const locale = Astro.params.locale as Locale;
         headingLevel="h2"
         title={activity.title}
         href={activityUrl(locale, activity.slug)}
-        image={image(activity.icon)}
+        image={image(heroes.atHome(activity.slug))}
         imageAlt=""
       >
         {activity.challenges.length > 0 && (
@@ -50,3 +52,10 @@ const locale = Astro.params.locale as Locale;
     ))}
   </CardGrid>
 </Page>
+
+<style>
+  /* the heroes are 21:9; showing them whole keeps the cards short */
+  :global(.at-card-image) {
+    aspect-ratio: 21 / 9;
+  }
+</style>

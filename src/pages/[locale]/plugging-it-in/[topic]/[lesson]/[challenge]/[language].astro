@@ -16,6 +16,7 @@ import {
 } from "../../../../../../lib/paths";
 import { TIME_LIMIT_SECONDS } from "../../../../../../lib/runner/check";
 import { editorLessonUrl, editorUrl, url } from "../../../../../../lib/urls";
+import { heroes } from "../../../../../../lib/heroes";
 
 export const getStaticPaths = editorPaths;
 
@@ -46,6 +47,7 @@ const data = {
 <Page
   {locale}
   title={challenge.title}
+  hero={heroes.lesson(topic.slug, lesson.slug)}
   breadcrumbs={[
     { text: "Plugging it in", href: url(locale, "plugging-it-in") },
     { text: lesson.title, href: editorLessonUrl(locale, lesson) },

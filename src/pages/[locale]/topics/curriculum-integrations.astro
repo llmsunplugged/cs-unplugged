@@ -3,6 +3,7 @@ import Page from "../../../layouts/Page.astro";
 import { getTopics, type Locale } from "../../../lib/content";
 import { localePaths } from "../../../lib/paths";
 import { integrationUrl, topicUrl, url } from "../../../lib/urls";
+import { heroes } from "../../../lib/heroes";
 
 export const getStaticPaths = localePaths;
 
@@ -13,6 +14,7 @@ const topics = getTopics(locale);
 <Page
   {locale}
   title="Curriculum integrations"
+  hero={heroes.section("curriculum-integrations")}
   breadcrumbs={[{ text: "Topics", href: url(locale, "topics") }]}
 >
   <table>

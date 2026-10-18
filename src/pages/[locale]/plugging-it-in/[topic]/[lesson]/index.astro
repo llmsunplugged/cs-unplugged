@@ -7,6 +7,7 @@ import {
   lessonPaths,
 } from "../../../../../lib/paths";
 import { editorUrl, lessonUrl, url } from "../../../../../lib/urls";
+import { heroes } from "../../../../../lib/heroes";
 
 export const getStaticPaths = () =>
   lessonPaths().filter(
@@ -14,12 +15,13 @@ export const getStaticPaths = () =>
   );
 
 const locale = Astro.params.locale as Locale;
-const { lesson } = Astro.props as { topic: Topic; lesson: Lesson };
+const { topic, lesson } = Astro.props as { topic: Topic; lesson: Lesson };
 ---
 
 <Page
   {locale}
   title={lesson.title}
+  hero={heroes.lesson(topic.slug, lesson.slug)}
   breadcrumbs={[
     { text: "Plugging it in", href: url(locale, "plugging-it-in") },
   ]}

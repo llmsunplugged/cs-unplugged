@@ -26,7 +26,7 @@ frame, with open calm space on the left and along the bottom edge
 
 Reference images: `src/assets/img/topics/` (the upstream topic illustrations)
 
-Topic heroes (`src/assets/img/topics/heroes/<topic>.jpg`) are `banana` at 21:9.
+Heroes (`src/assets/img/heroes/<section>/<slug>.jpg`) are `banana` at 21:9.
 What the picture shows must be correct (dot counts, parity, a valid tree or
 network); when wording alone doesn't hold the structure, draw an exact diagram
 and pass it as the first reference image.

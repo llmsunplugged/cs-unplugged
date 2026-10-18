@@ -3,6 +3,7 @@ import Page from "../../../layouts/Page.astro";
 import { getTopics, type Locale } from "../../../lib/content";
 import { editorChallenges, localePaths } from "../../../lib/paths";
 import { editorLessonUrl } from "../../../lib/urls";
+import { heroes } from "../../../lib/heroes";
 
 export const getStaticPaths = localePaths;
 
@@ -15,6 +16,7 @@ const topics = getTopics(locale).filter((topic) =>
 <Page
   {locale}
   title="Plugging it in"
+  hero={heroes.section("plugging-it-in")}
   description="Programming challenges that follow on from the unplugged lessons. Your code runs in your own browser; nothing is sent anywhere."
 >
   {topics.map((topic) => (

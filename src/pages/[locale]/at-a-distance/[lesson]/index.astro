@@ -15,6 +15,7 @@ import {
 import type { Locale } from "../../../../lib/content";
 import { image } from "../../../../lib/images";
 import { findLesson } from "../../../../lib/lessons";
+import { heroes } from "../../../../lib/heroes";
 
 export const getStaticPaths = distanceLessonPaths;
 
@@ -26,10 +27,10 @@ const slides = distanceSlidesUrl(locale, lesson);
 <Page
   {locale}
   title={lesson.title}
+  hero={heroes.atADistance(lesson.slug)}
   kind="At a distance"
   breadcrumbs={distanceCrumbs(locale)}
 >
-  {lesson.icon && <Image src={image(lesson.icon)} alt="" />}
   <LessonMeta lesson={findLesson(locale, "at-a-distance", lesson.slug)} />
 
   <Doc {locale} file={lesson.introduction} />

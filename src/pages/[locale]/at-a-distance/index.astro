@@ -12,6 +12,7 @@ import type { Locale } from "../../../lib/content";
 import { image } from "../../../lib/images";
 import { localePaths } from "../../../lib/paths";
 import { url } from "../../../lib/urls";
+import { heroes } from "../../../lib/heroes";
 
 export const getStaticPaths = localePaths;
 
@@ -22,6 +23,7 @@ const principles = url(locale, "principles");
 <Page
   {locale}
   title="CS Unplugged at a distance"
+  hero={heroes.section("at-a-distance")}
   description="Teach CS Unplugged online"
 >
   <div class="distance-lead">

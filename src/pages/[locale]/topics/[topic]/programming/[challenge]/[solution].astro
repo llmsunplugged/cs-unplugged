@@ -10,6 +10,7 @@ import {
 } from "../../../../../../lib/content";
 import { topicCrumbs, topicPaths } from "../../../../../../lib/paths";
 import { challengeUrl } from "../../../../../../lib/urls";
+import { heroes } from "../../../../../../lib/heroes";
 
 export const getStaticPaths = () =>
   topicPaths().flatMap(({ params, props: { topic } }) =>
@@ -43,6 +44,7 @@ const { topic, challenge, language } = Astro.props as {
 <Page
   {locale}
   title={`${language.name} solution`}
+  hero={heroes.topic(topic.slug)}
   breadcrumbs={[
     ...topicCrumbs(locale, topic),
     { text: challenge.title, href: challengeUrl(locale, challenge) },

@@ -9,6 +9,7 @@ import { findLesson } from "../../../../../lib/lessons";
 import { lessonPaths, topicCrumbs } from "../../../../../lib/paths";
 import { findResource } from "../../../../../lib/resources";
 import { lessonChallengesUrl, resourceUrl } from "../../../../../lib/urls";
+import { heroes } from "../../../../../lib/heroes";
 
 export const getStaticPaths = lessonPaths;
 
@@ -29,6 +30,7 @@ const thumbnail = (slug: string) =>
 <Page
   {locale}
   title={lesson.title}
+  hero={heroes.lesson(topic.slug, lesson.slug)}
   kind="Lesson"
   breadcrumbs={topicCrumbs(locale, topic)}
 >
