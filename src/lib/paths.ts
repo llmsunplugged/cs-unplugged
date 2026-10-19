@@ -8,6 +8,7 @@ import {
   LOCALES,
   type Topic,
 } from "./content";
+import { t } from "./i18n";
 
 export const localePaths = () => LOCALES.map((locale) => ({ params: { locale } }));
 
@@ -25,7 +26,7 @@ export const lessonPaths = () =>
   );
 
 export const topicCrumbs = (locale: Locale, topic: Topic) => [
-  { text: "Topics", href: `/${locale}/topics/` },
+  { text: t(locale, "Topics"), href: `/${locale}/topics/` },
   { text: topic.title, href: `/${locale}/topics/${topic.slug}/` },
 ];
 

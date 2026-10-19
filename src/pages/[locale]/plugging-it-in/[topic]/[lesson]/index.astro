@@ -8,6 +8,7 @@ import {
 } from "../../../../../lib/paths";
 import { editorUrl, lessonUrl, url } from "../../../../../lib/urls";
 import { heroes } from "../../../../../lib/heroes";
+import { translator } from "../../../../../lib/i18n";
 
 export const getStaticPaths = () =>
   lessonPaths().filter(
@@ -15,6 +16,7 @@ export const getStaticPaths = () =>
   );
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 const { topic, lesson } = Astro.props as { topic: Topic; lesson: Lesson };
 ---
 
@@ -22,21 +24,22 @@ const { topic, lesson } = Astro.props as { topic: Topic; lesson: Lesson };
   {locale}
   title={lesson.title}
   hero={heroes.lesson(topic.slug, lesson.slug)}
+  text={`${topic.slug}/lessons/${lesson.slug}`}
   breadcrumbs={[
-    { text: "Plugging it in", href: url(locale, "plugging-it-in") },
+    { text: _("Plugging it in"), href: url(locale, "plugging-it-in") },
   ]}
 >
   <p>
-    Programming challenges for the unplugged lesson{" "}
+    {_("Programming challenges for the unplugged lesson")}{" "}
     <a href={lessonUrl(locale, lesson)}>{lesson.title}</a>.
   </p>
   <table>
     <thead>
       <tr>
-        <th>Number</th>
-        <th>Challenge</th>
-        <th>Try it in</th>
-        <th>Level</th>
+        <th>{_("Number")}</th>
+        <th>{_("Challenge").trim()}</th>
+        <th>{_("Try it in")}</th>
+        <th>{_("Level")}</th>
       </tr>
     </thead>
     <tbody>

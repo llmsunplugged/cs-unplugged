@@ -7,11 +7,12 @@ import {
   saveChallengeAttempt,
   type Verdict,
 } from "../lib/at-home-answers";
+import { ui } from "./ui";
 
 const FEEDBACK: Record<Verdict, string> = {
-  correct: "Correct! Great work!",
-  incorrect: "Sorry, that is incorrect.",
-  empty: "Please enter an answer.",
+  correct: ui("Correct! Great work!"),
+  incorrect: ui("Sorry, that is incorrect."),
+  empty: ui("Please enter an answer."),
 };
 
 const activity = document.querySelector<HTMLElement>(".challenges")?.dataset.activity ?? "";

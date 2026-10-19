@@ -3,11 +3,12 @@
 
 / /en/ 302
 
-# the "unit plan" level was removed from topic URLs before this port
-/en/topics/:topic/unit-plan/ /en/topics/:topic/ 301
-/en/topics/:topic/unit-plan/description/ /en/topics/:topic/whats-it-all-about/ 301
-/en/topics/:topic/unit-plan/:lesson/programming/ /en/topics/:topic/:lesson/programming/ 301
-/en/topics/:topic/unit-plan/:lesson/ /en/topics/:topic/:lesson/ 301
+# the "unit plan" level was removed from topic URLs before this port, in every
+# language
+/:lang/topics/:topic/unit-plan/ /:lang/topics/:topic/ 301
+/:lang/topics/:topic/unit-plan/description/ /:lang/topics/:topic/whats-it-all-about/ 301
+/:lang/topics/:topic/unit-plan/:lesson/programming/ /:lang/topics/:topic/:lesson/programming/ 301
+/:lang/topics/:topic/unit-plan/:lesson/ /:lang/topics/:topic/:lesson/ 301
 
 # classic CS Unplugged paths (no locale prefix), as classic/urls.py redirected them
 /activities https://classic.csunplugged.org/activities 301

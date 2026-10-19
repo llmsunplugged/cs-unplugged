@@ -1,5 +1,7 @@
 ---
 // Who a lesson suits: the pair of boxes on the index and on each lesson.
+import type { Locale } from "../../lib/content";
+import { translator } from "../../lib/i18n";
 import {
   type DistanceLesson,
   type Suitability,
@@ -7,18 +9,20 @@ import {
 } from "../../lib/at-a-distance";
 
 interface Props {
+  locale: Locale;
   lesson: DistanceLesson;
 }
 
-const { lesson } = Astro.props;
+const { locale, lesson } = Astro.props;
+const _ = translator(locale);
 const ICONS: Record<Suitability, string> = {
   suitable: "✓",
   "not-suitable": "✕",
   "not-recommended": "~",
 };
 const boxes = [
-  { key: "Teaching students", value: lesson.students },
-  { key: "Teaching educators", value: lesson.educators },
+  { key: _("Teaching students"), value: lesson.students },
+  { key: _("Teaching educators"), value: lesson.educators },
 ];
 ---
 
@@ -30,7 +34,7 @@ const boxes = [
         <span class="suitability__icon" aria-hidden="true">
           {ICONS[value]}
         </span>
-        {suitabilityLabel(value)}
+        {suitabilityLabel(locale, value)}
       </dd>
     </div>
   ))}

@@ -1,0 +1,13 @@
+---
+// Gives each top-level element of its content a `lang` (see lib/lang.ts).
+import { withLang } from "../lib/lang";
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const html = (await Astro.slots.render("default")) ?? "";
+---
+
+<Fragment set:html={withLang(html, lang)} />

@@ -4,18 +4,21 @@ import Page from "../../../../layouts/Page.astro";
 import type { Locale, Topic } from "../../../../lib/content";
 import { topicCrumbs, topicPaths } from "../../../../lib/paths";
 import { heroes } from "../../../../lib/heroes";
+import { translator } from "../../../../lib/i18n";
 
 export const getStaticPaths = topicPaths;
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 const { topic } = Astro.props as { topic: Topic };
 ---
 
 <Page
   {locale}
-  title="What’s it all about?"
+  title={_("What’s it all about?")}
   hero={heroes.topic(topic.slug)}
-  kind="Topic"
+  text={`${topic.slug}/whats-it-all-about`}
+  kind={_("Topic")}
   breadcrumbs={topicCrumbs(locale, topic)}
 >
   <Doc {locale} file={`${topic.slug}/whats-it-all-about`} />

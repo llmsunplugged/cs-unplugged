@@ -17,11 +17,13 @@ import {
 import { TIME_LIMIT_SECONDS } from "../../../../../../lib/runner/check";
 import { editorLessonUrl, editorUrl, url } from "../../../../../../lib/urls";
 import { heroes } from "../../../../../../lib/heroes";
+import { translator } from "../../../../../../lib/i18n";
 
 export const getStaticPaths = editorPaths;
 
 const LANGUAGE = Astro.params.language as EditorLanguage;
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 const { topic, lesson, challenge } = Astro.props as {
   topic: Topic;
   lesson: Lesson;
@@ -48,20 +50,25 @@ const data = {
   {locale}
   title={challenge.title}
   hero={heroes.lesson(topic.slug, lesson.slug)}
+  text={`${topic.slug}/programming-challenges/${challenge.slug}/${challenge.slug}`}
   breadcrumbs={[
-    { text: "Plugging it in", href: url(locale, "plugging-it-in") },
+    { text: _("Plugging it in"), href: url(locale, "plugging-it-in") },
     { text: lesson.title, href: editorLessonUrl(locale, lesson) },
   ]}
 >
   <p>
     <span class="difficulty">
-      Challenge {challenge.set}.{challenge.number}: {challenge.difficulty.name}
+      {_("Challenge %(set_num)s.%(chal_num)s: %(level)s", {
+        set_num: challenge.set,
+        chal_num: challenge.number,
+        level: challenge.difficulty.name,
+      })}
     </span>
     {otherLanguages.map((language) => (
       <>
         {" · "}
         <a href={editorUrl(locale, lesson, challenge, language.slug)}>
-          Try it in {language.name}
+          {_("Try it in %(name)s", { name: language.name })}
         </a>
       </>
     ))}
@@ -73,7 +80,7 @@ const data = {
       {docId(locale, `${dir}/${LANGUAGE}-hints`) && (
         <details class="panel panel--help">
           <summary>
-            <strong>Hints</strong>
+            <strong>{_("Hints")}</strong>
           </summary>
           <div class="panel__body">
             <Doc {locale} file={`${dir}/${LANGUAGE}-hints`} />
@@ -82,7 +89,7 @@ const data = {
       )}
       <details class="panel panel--help">
         <summary>
-          <strong>Programming reminders</strong>
+          <strong>{_("Programming reminders")}</strong>
         </summary>
         <div class="panel__body">
           <Doc {locale} file={`programming-reminders-${LANGUAGE}`} />
@@ -98,7 +105,7 @@ const data = {
     >
       {LANGUAGE === "python" ? (
         <>
-          <label for="code">Enter your code in the editor below</label>
+          <label for="code">{_("Enter your code in the editor below")}</label>
           <textarea
             id="code"
             rows="16"
@@ -109,42 +116,44 @@ const data = {
       ) : (
         <>
           <p class="editor__label" id="blocks-label">
-            Build your program from the blocks below
+            {_("Build your program from the blocks below")}
           </p>
           <div id="blocks" role="application" aria-labelledby="blocks-label" />
         </>
       )}
       <div class="editor__actions">
         <button type="button" id="check" class="at-button">
-          Test code
+          {_("Test code")}
         </button>
         <button
           type="button"
           id="download"
           class="at-button at-button--outline"
         >
-          Download
+          {_("Download")}
         </button>
         <span id="runner-status" role="status"></span>
       </div>
       <noscript>
-        Testing your code needs JavaScript, because Python runs in your browser.
+        {_(
+          "Testing your code needs JavaScript, because Python runs in your browser.",
+        )}
       </noscript>
     </div>
 
     <div class="editor__results">
-      <h2>Results</h2>
+      <h2>{_("Results")}</h2>
       {challenge.testCases.length === 0 ? (
-        <p>This challenge has no automatic tests.</p>
+        <p>{_("This challenge has no automatic tests.")}</p>
       ) : (
         <>
           <table class="results">
             <thead>
               <tr>
-                <th>Input</th>
-                <th>Expected output</th>
-                <th>Received output</th>
-                <th>Status</th>
+                <th>{_("Input")}</th>
+                <th>{_("Expected output")}</th>
+                <th>{_("Received output")}</th>
+                <th>{_("Status")}</th>
               </tr>
             </thead>
             {challenge.testCases.map((testCase) => (
@@ -159,7 +168,7 @@ const data = {
                   <td>
                     <pre data-cell="output" />
                   </td>
-                  <td data-cell="status">Not yet run</td>
+                  <td data-cell="status">{_("Not yet run")}</td>
                 </tr>
                 <tr class="results__help">
                   <td colspan="4" data-cell="help" />
@@ -168,35 +177,42 @@ const data = {
             ))}
           </table>
           <p class="editor__note">
-            Each test may run for {TIME_LIMIT_SECONDS} seconds. Your code runs
-            in your browser and stays on this device.
+            {_(
+              "Each test may run for %(seconds)s seconds. Your code runs in your browser and stays on this device.",
+              { seconds: TIME_LIMIT_SECONDS },
+            )}
           </p>
         </>
       )}
     </div>
   </section>
 
-  <nav class="editor__nav" aria-label="Challenges in this lesson">
+  <nav class="editor__nav" aria-label={_("Challenges in this lesson")}>
     <span>
       {previous && (
         <a href={editorUrl(locale, lesson, previous, LANGUAGE)}>
-          Previous challenge
+          {_("Previous challenge")}
         </a>
       )}
     </span>
     <span>
-      Challenge {index + 1} of {challenges.length}
+      {_("Challenge %(number)s of %(total)s", {
+        number: index + 1,
+        total: challenges.length,
+      })}
     </span>
     <span>
       {next && (
-        <a href={editorUrl(locale, lesson, next, LANGUAGE)}>Next challenge</a>
+        <a href={editorUrl(locale, lesson, next, LANGUAGE)}>
+          {_("Next challenge")}
+        </a>
       )}
     </span>
   </nav>
 
   <details class="panel">
     <summary>
-      <strong>Challenges in this lesson</strong>
+      <strong>{_("Challenges in this lesson")}</strong>
     </summary>
     <ol class="panel__body editor__list">
       {challenges.map((item) => (

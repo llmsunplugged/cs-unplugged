@@ -4,6 +4,7 @@
 
 import { z } from "astro/zod";
 import data from "../data/resources.json";
+import { type Locale, titleOf } from "./content";
 
 const resourceSchema = z.object({
   slug: z.string(),
@@ -32,6 +33,12 @@ export const resources: Resource[] = z.array(resourceSchema).parse(data);
 
 export const findResource = (slug: string) => resources.find((resource) => resource.slug === slug);
 
+/** The text of a printable (its name is the title), beside the other content. */
+export const resourceText = (slug: string) => `resources/${slug}`;
+
+/** A printable's name in a locale; resources.json holds only the English. */
+export const resourceName = (locale: Locale, slug: string) => titleOf(locale, resourceText(slug));
+
 // Where the PDFs are served from. A build must be told (the bucket's public
 // URL, or the local preview server via `pnpm run build:local`); the dev
 // server falls back to the path scripts/prepare-public.ts copies them to.
@@ -45,5 +52,6 @@ if (!base) {
 }
 export const RESOURCE_BASE = base.replace(/\/$/, "");
 
-export const fileUrl = (locale: string, resource: Resource, filename: string) =>
-  `${RESOURCE_BASE}/${locale}/${resource.slug}/${encodeURIComponent(filename)}`;
+// The PDFs are English only, whatever the page's locale.
+export const fileUrl = (resource: Resource, filename: string) =>
+  `${RESOURCE_BASE}/en/${resource.slug}/${encodeURIComponent(filename)}`;

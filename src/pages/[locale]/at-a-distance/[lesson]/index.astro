@@ -16,10 +16,12 @@ import type { Locale } from "../../../../lib/content";
 import { image } from "../../../../lib/images";
 import { findLesson } from "../../../../lib/lessons";
 import { heroes } from "../../../../lib/heroes";
+import { translator } from "../../../../lib/i18n";
 
 export const getStaticPaths = distanceLessonPaths;
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 const { lesson } = Astro.props as { lesson: DistanceLesson };
 const slides = distanceSlidesUrl(locale, lesson);
 ---
@@ -28,16 +30,20 @@ const slides = distanceSlidesUrl(locale, lesson);
   {locale}
   title={lesson.title}
   hero={heroes.atADistance(lesson.slug)}
-  kind="At a distance"
+  text={lesson.introduction}
+  kind={_("At a distance")}
   breadcrumbs={distanceCrumbs(locale)}
 >
-  <LessonMeta lesson={findLesson(locale, "at-a-distance", lesson.slug)} />
+  <LessonMeta
+    {locale}
+    lesson={findLesson(locale, "at-a-distance", lesson.slug)}
+  />
 
   <Doc {locale} file={lesson.introduction} />
 
   {lesson.supportingResources.length > 0 && (
     <>
-      <h3>Supporting Resources</h3>
+      <h3>{_("Supporting Resources")}</h3>
       <ul id="supporting_resources">
         {lesson.supportingResources.map((resource) => (
           <li>
@@ -54,12 +60,12 @@ const slides = distanceSlidesUrl(locale, lesson);
     <li>
       <a href={slides} target="_blank">
         <Image src={image("img/at_a_distance/button-open-slides.svg")} alt="" />
-        Open slides in presentation mode
+        {_("Open slides in presentation mode")}
       </a>
     </li>
     <li>
       <a
-        href={slidesFileUrl(locale, lesson, "speaker-notes")}
+        href={slidesFileUrl(lesson, "speaker-notes")}
         target="_blank"
         download={`${lesson.title} - Speaker Notes.pdf`}
         data-external
@@ -68,12 +74,12 @@ const slides = distanceSlidesUrl(locale, lesson);
           src={image("img/at_a_distance/button-download-speaker-notes.svg")}
           alt=""
         />
-        Download speaker notes as PDF
+        {_("Download speaker notes as PDF")}
       </a>
     </li>
     <li>
       <a
-        href={slidesFileUrl(locale, lesson, "slides")}
+        href={slidesFileUrl(lesson, "slides")}
         target="_blank"
         download={`${lesson.title} - Slides.pdf`}
         data-external
@@ -82,29 +88,30 @@ const slides = distanceSlidesUrl(locale, lesson);
           src={image("img/at_a_distance/button-download-slides.svg")}
           alt=""
         />
-        Download slides as PDF
+        {_("Download slides as PDF")}
       </a>
-      <small>(not recommended - no interactive elements)</small>
+      <small>{_("(not recommended - no interactive elements)")}</small>
     </li>
   </ul>
 
-  <h2>Preview slides with notes</h2>
+  <h2>{_("Preview slides with notes")}</h2>
 
   <div class="preview-narrow" data-pagefind-ignore>
     <Callout type="error">
-      We recommend previewing these slides on a larger screen to view the slides
-      and speaker notes easily.
+      {_(
+        "We recommend previewing these slides on a larger screen to view the slides and speaker notes easily.",
+      )}
     </Callout>
   </div>
 
   <aside class="controls-help" data-pagefind-ignore>
-    <ControlsHelp />
+    <ControlsHelp {locale} />
   </aside>
 
   <iframe
     class="slides-embedded"
     src={`${slides}?preview`}
-    title={`${lesson.title}: slides with notes`}
+    title={_("%(title)s: slides with notes", { title: lesson.title })}
     loading="lazy"
     allowfullscreen
   ></iframe>

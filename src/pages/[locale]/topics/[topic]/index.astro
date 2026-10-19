@@ -3,6 +3,7 @@ import Doc from "../../../../components/Doc.astro";
 import Page from "../../../../layouts/Page.astro";
 import type { Locale, Topic } from "../../../../lib/content";
 import { heroes } from "../../../../lib/heroes";
+import { durationLabel } from "../../../../lib/lessons";
 import { topicPaths } from "../../../../lib/paths";
 import {
   integrationUrl,
@@ -11,10 +12,12 @@ import {
   topicUrl,
   url,
 } from "../../../../lib/urls";
+import { translator } from "../../../../lib/i18n";
 
 export const getStaticPaths = topicPaths;
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 const { topic } = Astro.props as { topic: Topic };
 
 // the lessons of each age group, in teaching order
@@ -40,29 +43,33 @@ const ageGroups = [
 <Page
   {locale}
   title={topic.title}
-  kind="Topic"
+  kind={_("Topic")}
   hero={heroes.topic(topic.slug)}
-  breadcrumbs={[{ text: "Topics", href: url(locale, "topics") }]}
+  text={`${topic.slug}/${topic.slug}`}
+  breadcrumbs={[{ text: _("Topics"), href: url(locale, "topics") }]}
 >
   <Doc {locale} file={`${topic.slug}/${topic.slug}`} />
   <p>
     <a href={`${topicUrl(locale, topic.slug)}whats-it-all-about/`}>
-      What’s it all about?
+      {_("What’s it all about?")}
     </a>
   </p>
 
-  <h2>Lessons</h2>
+  <h2>{_("Lessons")}</h2>
   {ageGroups.map((group) => (
     <>
       <h3>
-        Ages {group.min} to {group.max}
+        {_("Ages %(min_age)s to %(max_age)s", {
+          min_age: group.min,
+          max_age: group.max,
+        })}
       </h3>
       <table>
         <thead>
           <tr>
-            <th>Lesson</th>
-            <th>Duration</th>
-            <th>Programming</th>
+            <th>{_("Lesson")}</th>
+            <th>{_("Duration")}</th>
+            <th>{_("Programming")}</th>
           </tr>
         </thead>
         <tbody>
@@ -71,11 +78,15 @@ const ageGroups = [
               <td>
                 {number}. <a href={lessonUrl(locale, lesson)}>{lesson.title}</a>
               </td>
-              <td>{lesson.duration && `${lesson.duration} minutes`}</td>
+              <td>
+                {lesson.duration && durationLabel(locale, lesson.duration)}
+              </td>
               <td>
                 {lesson.challenges.length > 0 && (
                   <a href={lessonChallengesUrl(locale, lesson)}>
-                    {lesson.challenges.length} challenges
+                    {_("%(number)s challenges", {
+                      number: lesson.challenges.length,
+                    })}
                   </a>
                 )}
               </td>
@@ -88,7 +99,7 @@ const ageGroups = [
 
   {topic.integrations.length > 0 && (
     <>
-      <h2>Curriculum integrations</h2>
+      <h2>{_("Curriculum integrations")}</h2>
       <ul>
         {topic.integrations.map((integration) => (
           <li>
@@ -106,12 +117,12 @@ const ageGroups = [
     </>
   )}
 
-  <h2>Computational thinking</h2>
+  <h2>{_("Computational thinking")}</h2>
   <Doc {locale} file={`${topic.slug}/ct-links`} />
 
   <p>
     <a href={`${topicUrl(locale, topic.slug)}other-resources/`}>
-      Other resources for this topic
+      {_("Other resources for this topic")}
     </a>
   </p>
 </Page>

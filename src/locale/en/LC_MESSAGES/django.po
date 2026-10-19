@@ -1,2416 +1,1222 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-10-04 01:45+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Project-Id-Version: cs-unplugged\n"
+"Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: at_home/models.py:12
-#: templates/topics/all-curriculum-integration-list.html:28
-#: templates/topics/curriculum-integrations-table.html:6
-msgid "Activity"
-msgstr ""
-
-#: classic/models.py:10
-msgid "Classic CS Unplugged page"
-msgstr ""
-
-#: config/settings/base.py:161
-msgid "Translation mode"
-msgstr ""
-
-#: config/settings/base.py:167
-msgid "Translation mode (Bi-directional)"
-msgstr ""
-
-#: general/models.py:11
-msgid "General page"
-msgstr ""
-
-#: resources/generators/BarcodeChecksumPosterResourceGenerator.py:10
-msgid "12 digits"
-msgstr ""
-
-#: resources/generators/BarcodeChecksumPosterResourceGenerator.py:11
-msgid "13 digits"
-msgstr ""
-
-#: resources/generators/BarcodeChecksumPosterResourceGenerator.py:24
-msgid "Barcode length"
-msgstr ""
-
-#: resources/generators/BarcodeChecksumPosterResourceGenerator.py:48
-msgid "{} Digit Barcode"
-msgstr ""
-
-#: resources/generators/BarcodeChecksumPosterResourceGenerator.py:53
-msgid "Separate!"
-msgstr ""
-
-#: resources/generators/BarcodeChecksumPosterResourceGenerator.py:54
-msgid "Operate!"
-msgstr ""
-
-#: resources/generators/BarcodeChecksumPosterResourceGenerator.py:55
-msgid "Calculate!"
-msgstr ""
-
-#: resources/generators/BarcodeChecksumPosterResourceGenerator.py:66
-msgid ""
-"Remember that this algorithm uses modulo 10, so we are only interested in "
-"the number in the one's column."
-msgstr ""
-
-#: resources/generators/BinaryCardsResourceGenerator.py:33
-msgid "Display Numbers"
-msgstr ""
-
-#: resources/generators/BinaryCardsResourceGenerator.py:38
-#: resources/generators/BinaryCardsSmallResourceGenerator.py:46
-msgid "Black on Card Back"
-msgstr ""
-
-#: resources/generators/BinaryCardsResourceGenerator.py:40
-#: resources/generators/BinaryCardsSmallResourceGenerator.py:48
-msgid ""
-"Yes - Uses a lot of black ink, but conveys clearer card state. Print double "
-"sided."
-msgstr ""
-
-#: resources/generators/BinaryCardsResourceGenerator.py:41
-#: resources/generators/BinaryCardsSmallResourceGenerator.py:49
-msgid "No - Print single sided."
-msgstr ""
-
-#: resources/generators/BinaryCardsResourceGenerator.py:104
-msgid "with numbers"
-msgstr ""
-
-#: resources/generators/BinaryCardsResourceGenerator.py:106
-msgid "without numbers"
-msgstr ""
-
-#: resources/generators/BinaryCardsResourceGenerator.py:109
-#: resources/generators/BinaryCardsSmallResourceGenerator.py:110
-msgid "with black back"
-msgstr ""
-
-#: resources/generators/BinaryCardsResourceGenerator.py:111
-#: resources/generators/BinaryCardsSmallResourceGenerator.py:112
-msgid "without black back"
-msgstr ""
-
-#: resources/generators/BinaryCardsSmallResourceGenerator.py:20
-#: resources/generators/BinaryWindowsResourceGenerator.py:15
-msgid "Four (1 to 8)"
-msgstr ""
-
-#: resources/generators/BinaryCardsSmallResourceGenerator.py:21
-#: resources/generators/BinaryWindowsResourceGenerator.py:16
-msgid "Eight (1 to 128)"
-msgstr ""
-
-#: resources/generators/BinaryCardsSmallResourceGenerator.py:22
-msgid "Twelve (1 to 2048)"
-msgstr ""
-
-#: resources/generators/BinaryCardsSmallResourceGenerator.py:35
-#: resources/generators/BinaryWindowsResourceGenerator.py:34
-msgid "Number of Bits"
-msgstr ""
-
-#: resources/generators/BinaryCardsSmallResourceGenerator.py:41
-#: resources/generators/BinaryWindowsResourceGenerator.py:40
-msgid "Display Dot Counts"
-msgstr ""
-
-#: resources/generators/BinaryCardsSmallResourceGenerator.py:106
-#: resources/generators/BinaryWindowsResourceGenerator.py:192
-msgid "with dot counts"
-msgstr ""
-
-#: resources/generators/BinaryCardsSmallResourceGenerator.py:108
-#: resources/generators/BinaryWindowsResourceGenerator.py:194
-msgid "without dot counts"
-msgstr ""
-
-#: resources/generators/BinaryToAlphabetResourceGenerator.py:12
-msgid "Student"
-msgstr ""
-
-#: resources/generators/BinaryToAlphabetResourceGenerator.py:13
-msgid "Teacher (solutions)"
-msgstr ""
-
-#: resources/generators/BinaryToAlphabetResourceGenerator.py:27
-msgid "Worksheet Version"
-msgstr ""
-
-#: resources/generators/BinaryToAlphabetResourceGenerator.py:59
-msgid "Base 10"
-msgstr ""
-
-#: resources/generators/BinaryToAlphabetResourceGenerator.py:60
-msgid "Binary"
-msgstr ""
-
-#: resources/generators/BinaryToAlphabetResourceGenerator.py:61
-msgid "Letter"
-msgstr ""
-
-#: resources/generators/BinaryWindowsResourceGenerator.py:20
-msgid "Binary (0 or 1)"
-msgstr ""
-
-#: resources/generators/BinaryWindowsResourceGenerator.py:21
-msgid "Lightbulb (off or on)"
-msgstr ""
-
-#: resources/generators/BinaryWindowsResourceGenerator.py:45
-msgid "Value Representation"
-msgstr ""
-
-#: resources/generators/JobBadgesResourceGenerator.py:14
-msgid "Hello, I'm a Programmer"
-msgstr ""
-
-#: resources/generators/JobBadgesResourceGenerator.py:15
-msgid "Hello, I'm a Tester"
-msgstr ""
-
-#: resources/generators/JobBadgesResourceGenerator.py:16
-msgid "Hello, I'm a Bot"
-msgstr ""
-
-#: resources/generators/LeftRightCardsResourceGenerator.py:14
-msgid "Left"
-msgstr ""
-
-#: resources/generators/LeftRightCardsResourceGenerator.py:24
-msgid "Right"
-msgstr ""
-
-#: resources/generators/ModuloClockResourceGenerator.py:10
-#: resources/generators/ModuloClockResourceGenerator.py:83
-#: resources/generators/NumberHuntResourceGenerator.py:221
-#: resources/generators/PianoKeysResourceGenerator.py:12
-#: resources/generators/SearchingCardsResourceGenerator.py:26
-#: resources/generators/SearchingCardsResourceGenerator.py:171
-msgid "Blank"
-msgstr ""
-
-#: resources/generators/ModuloClockResourceGenerator.py:25
-msgid "Modulo"
-msgstr ""
-
-#: resources/generators/NumberHuntResourceGenerator.py:14
-msgid "Easy Numbers (2 digits)"
-msgstr ""
-
-#: resources/generators/NumberHuntResourceGenerator.py:15
-msgid "Medium Numbers (3 digits)"
-msgstr ""
-
-#: resources/generators/NumberHuntResourceGenerator.py:16
-msgid "Hard Numbers (4 digits)"
-msgstr ""
-
-#: resources/generators/NumberHuntResourceGenerator.py:17
-msgid "None (Blank)"
-msgstr ""
-
-#: resources/generators/NumberHuntResourceGenerator.py:20
-msgid "Sorted Numbers"
-msgstr ""
-
-#: resources/generators/NumberHuntResourceGenerator.py:21
-msgid "Unsorted Numbers"
-msgstr ""
-
-#: resources/generators/NumberHuntResourceGenerator.py:25
-msgid "Number Hunt"
-msgstr ""
-
-#: resources/generators/NumberHuntResourceGenerator.py:44
-msgid "My Boxes"
-msgstr ""
-
-#: resources/generators/NumberHuntResourceGenerator.py:54
-msgid "Opponent's Boxes"
-msgstr ""
-
-#: resources/generators/NumberHuntResourceGenerator.py:65
-msgid ""
-"\n"
-"<h5>Instructions</h5>\n"
-"\n"
-"<p>\n"
-"    <strong>Step 1:</strong>\n"
-"    Choose a number in your boxes for your opponent to find.\n"
-"</p>\n"
-"\n"
-"<p>\n"
-"    The number my opponent is looking for: _____\n"
-"</p>\n"
-"\n"
-"<p>\n"
-"    <strong>Step 2:</strong>\n"
-"    Write down the number your opponent has chosen for you to find.\n"
-"</p>\n"
-"\n"
-"<p>\n"
-"    The number of the box I'm looking for: _____\n"
-"</p>\n"
-"\n"
-"<p>\n"
-"    <strong>Step 3:</strong>\n"
-"    Ask your opponent for the number stored in a random box.\n"
-"    For example: <em>\"What is the number in the dotted circle?\"</em>.\n"
-"    Write the number your opponent says in the box you asked about on the "
-"right.\n"
-"    Remember to listen for the number you are looking for.\n"
-"</p>\n"
-"\n"
-"<p>\n"
-"    <strong>Step 4:</strong>\n"
-"    Each time your opponent guesses a box, cross out that box.\n"
-"    Keep taking turns until each person's number is found.\n"
-"</p>\n"
-"\n"
-"<p>\n"
-"    <strong>Step 5:</strong>\n"
-"    Write down the total number of guesses for each person below.\n"
-"</p>\n"
-"\n"
-"<p>\n"
-"    <strong>My total guesses:</strong> _____<br>\n"
-"    <strong>Opponent's total guesses:</strong> _____\n"
-"</p>\n"
-msgstr ""
-
-#: resources/generators/NumberHuntResourceGenerator.py:123
-#: resources/generators/SortingNetworkResourceGenerator.py:28
-msgid "Prefill with Numbers"
-msgstr ""
-
-#: resources/generators/NumberHuntResourceGenerator.py:129
-msgid "Numbers Unsorted/Sorted"
-msgstr ""
-
-#: resources/generators/NumberHuntResourceGenerator.py:224
-#: resources/generators/SearchingCardsResourceGenerator.py:70
-#: resources/generators/SearchingCardsResourceGenerator.py:73
-#: resources/generators/SearchingCardsResourceGenerator.py:173
-#: resources/generators/SearchingCardsResourceGenerator.py:175
-msgid "{} to {}"
-msgstr ""
-
-#: resources/generators/ParityCardsResourceGenerator.py:17
-msgid "Black"
-msgstr ""
-
-#: resources/generators/ParityCardsResourceGenerator.py:18
-msgid "Blue"
-msgstr ""
-
-#: resources/generators/ParityCardsResourceGenerator.py:19
-msgid "Green"
-msgstr ""
-
-#: resources/generators/ParityCardsResourceGenerator.py:20
-msgid "Purple"
-msgstr ""
-
-#: resources/generators/ParityCardsResourceGenerator.py:21
-msgid "Red"
-msgstr ""
-
-#: resources/generators/ParityCardsResourceGenerator.py:34
-msgid "Card back colour"
-msgstr ""
-
-#: resources/generators/PianoKeysResourceGenerator.py:54
-msgid "Piano key labels"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:12
-msgid "Black and White (2 possible binary values)"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:13
-msgid "Black and White (2 possible binary values) in Run Length Encoding"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:14
-msgid "Greyscale (4 possible binary values)"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:15
-msgid "Colour (8 possible binary values)"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:19
-msgid "Star - 1 page"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:20
-msgid "Teacup - 1 page"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:21
-msgid "Cat - 1 page"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:22
-msgid "Fish - 6 pages"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:23
-msgid "Kauri tree - 6 pages"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:24
-msgid "Butterfly - 6 pages"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:25
-msgid "Hot air balloon - 8 pages"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:26
-msgid "Boat - 9 pages"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:27
-msgid "Parrots - 32 pages"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:36
-msgid "Black and White"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:43
-msgid "Run length encoding"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:50
-msgid "Greyscale"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:59
-msgid "Colour"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:74
-msgid "Star"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:75
-msgid "Teacup"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:76
-msgid "Cat"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:77
-msgid "Boat"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:78
-msgid "Fish"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:79
-msgid "Hot air balloon"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:80
-#: templates/general/people.html:155
-msgid "Parrots"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:81
-#: resources/generators/SortingNetworkCardsResourceGenerator.py:69
-msgid "Kauri tree"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:82
-msgid "Butterfly"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:104
-msgid "Colouring type"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:110
-msgid "Image"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:410
-msgid "Pixel Painter"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:412
-msgid "This page should be kept secret from students."
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:414
-msgid "Page grid reference for {} image"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:417
-msgid ""
-"Once pixels on each page are filled in correctly, cut each grid out and "
-"arrange in the following layout (page names are in the top right corner)."
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:432
-msgid "The pixel values are using 2 bit colour values."
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:434
-msgid ""
-"The pixel values are using 5 bit RGB colour values (2 red, 2 green, 1 blue)."
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:436
-msgid "Extra pixel legends are at the end of this document for students."
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:455
-msgid "Pixel legend"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:477
-msgid "Run Length Encodings"
-msgstr ""
-
-#: resources/generators/PixelPainterResourceGenerator.py:482
-msgid "Encoding for page {}"
-msgstr ""
-
-#: resources/generators/SearchingCardsResourceGenerator.py:23
-msgid "Number of cards (15 or 31)"
-msgstr ""
-
-#: resources/generators/SearchingCardsResourceGenerator.py:24
-msgid "1 to 99"
-msgstr ""
-
-#: resources/generators/SearchingCardsResourceGenerator.py:25
-msgid "1 to 999"
-msgstr ""
-
-#: resources/generators/SearchingCardsResourceGenerator.py:39
-msgid "Number of cards"
-msgstr ""
-
-#: resources/generators/SearchingCardsResourceGenerator.py:45
-msgid "Range of numbers"
-msgstr ""
-
-#: resources/generators/SearchingCardsResourceGenerator.py:51
-msgid "Include teacher guide sheet"
-msgstr ""
-
-#: resources/generators/SearchingCardsResourceGenerator.py:76
-msgid "Add list of numbers below:"
-msgstr ""
-
-#: resources/generators/SearchingCardsResourceGenerator.py:126
-msgid "Teacher guide sheet for binary search activity"
-msgstr ""
-
-#: resources/generators/SearchingCardsResourceGenerator.py:129
-msgid ""
-"Use this sheet to circle the number you are asking your class to look for "
-"when you are demonstrating how the binary search works. This allows you to "
-"demonstrate the maximum number of searches it would take. When students are "
-"playing the number hunt game, they can choose any number. Avoid those "
-"numbers that are underlined as they are key binary search positions "
-"(avoiding them is a good thing to do for demonstrations, but in practice "
-"students, or computers, won’t intentionally avoid these)."
-msgstr ""
-
-#: resources/generators/SearchingCardsResourceGenerator.py:139
-msgid "Sorted numbers"
-msgstr ""
-
-#: resources/generators/SearchingCardsResourceGenerator.py:178
-msgid "with helper sheet"
-msgstr ""
-
-#: resources/generators/SearchingCardsResourceGenerator.py:180
-msgid "without helper sheet"
-msgstr ""
-
-#: resources/generators/SearchingCardsResourceGenerator.py:182
-msgid "{} cards"
-msgstr ""
-
-#: resources/generators/SortingNetworkCardsResourceGenerator.py:19
-msgid "Small numbers (1 to 10)"
-msgstr ""
-
-#: resources/generators/SortingNetworkCardsResourceGenerator.py:23
-msgid "Large numbers (7 digit numbers)"
-msgstr ""
-
-#: resources/generators/SortingNetworkCardsResourceGenerator.py:27
-msgid "Letters"
-msgstr ""
-
-#. Translators: A set of letters from your language's alphabet, seperated by commas
-#: resources/generators/SortingNetworkCardsResourceGenerator.py:29
-msgid "L,O,N,K,E,D,S,P,G,B,I,Y"
-msgstr ""
-
-#: resources/generators/SortingNetworkCardsResourceGenerator.py:34
-msgid "Words"
-msgstr ""
-
-#. Translators: A set of words from your language with similar spelling, seperated by commas
-#: resources/generators/SortingNetworkCardsResourceGenerator.py:36
-msgid "crocodile,crochet,kiwi,weka,kiwi,kiwano"
-msgstr ""
-
-#: resources/generators/SortingNetworkCardsResourceGenerator.py:41
-msgid "Fractions"
-msgstr ""
-
-#: resources/generators/SortingNetworkCardsResourceGenerator.py:47
-msgid "Butterfly life cycle"
-msgstr ""
-
-#: resources/generators/SortingNetworkCardsResourceGenerator.py:58
-msgid "Little Red Riding Hood"
-msgstr ""
-
-#: resources/generators/SortingNetworkCardsResourceGenerator.py:91
-msgid "Card Type"
-msgstr ""
-
-#: resources/generators/SortingNetworkResourceGenerator.py:10
-msgid "Easy Numbers (1 digits)"
-msgstr ""
-
-#: resources/generators/SortingNetworkResourceGenerator.py:11
-msgid "Medium Numbers (2 digits)"
-msgstr ""
-
-#: resources/generators/SortingNetworkResourceGenerator.py:12
-msgid "Hard Numbers (3 digits)"
-msgstr ""
-
-#: resources/generators/SortingNetworkResourceGenerator.py:13
-msgid "None (Blank - Useful as template)"
-msgstr ""
-
-#: resources/generators/TrainStationsResourceGenerator.py:9
-msgid "Circular"
-msgstr ""
-
-#: resources/generators/TrainStationsResourceGenerator.py:10
-msgid "Twisted"
-msgstr ""
-
-#: resources/generators/TrainStationsResourceGenerator.py:23
-msgid "Train track shape"
-msgstr ""
-
-#: resources/generators/TreasureIslandResourceGenerator.py:14
-msgid "Student map"
-msgstr ""
-
-#: resources/generators/TreasureIslandResourceGenerator.py:15
-msgid "Island posters"
-msgstr ""
-
-#: resources/generators/TreasureIslandResourceGenerator.py:25
-msgid "Dead Man's Island"
-msgstr ""
-
-#: resources/generators/TreasureIslandResourceGenerator.py:35
-msgid "Musket Hill"
-msgstr ""
-
-#: resources/generators/TreasureIslandResourceGenerator.py:45
-msgid "Mutineers' Island"
-msgstr ""
-
-#: resources/generators/TreasureIslandResourceGenerator.py:55
-msgid "Pirates' Island"
-msgstr ""
-
-#: resources/generators/TreasureIslandResourceGenerator.py:65
-msgid "Shipwreck Bay"
-msgstr ""
-
-#: resources/generators/TreasureIslandResourceGenerator.py:75
-msgid "Smugglers' Cove"
-msgstr ""
-
-#: resources/generators/TreasureIslandResourceGenerator.py:85
-msgid "Treasure Island"
-msgstr ""
-
-#: resources/generators/TreasureIslandResourceGenerator.py:105
-msgid "Printable type"
-msgstr ""
-
-#: resources/generators/TreasureIslandResourceGenerator.py:323
-msgid "Boat A"
-msgstr ""
-
-#: resources/generators/TreasureIslandResourceGenerator.py:326
-msgid "Boat B"
-msgstr ""
-
-#: resources/models.py:12
-msgid "Printable"
-msgstr ""
-
-#: resources/utils/BaseResourceGenerator.py:18
-msgid "A4"
-msgstr ""
-
-#: resources/utils/BaseResourceGenerator.py:19
-msgid "US Letter"
-msgstr ""
-
-#: resources/utils/BaseResourceGenerator.py:50
-msgid "Paper Size"
-msgstr ""
-
-#: resources/utils/BaseResourceGenerator.py:82
-msgid "Header Text"
-msgstr ""
-
-#: resources/utils/BaseResourceGenerator.py:83
-msgid "Example School: Room Four"
-msgstr ""
-
-#: resources/utils/BaseResourceGenerator.py:91
-msgid "Number of Copies"
-msgstr ""
-
-#: resources/utils/resource_parameters.py:211
-#: templates/topics/all-curriculum-integration-list.html:57
-#: templates/topics/curriculum-integrations-table.html:32
-#: templates/topics/lessons-table.html:42
-msgid "Yes"
-msgstr ""
-
-#: resources/utils/resource_parameters.py:211
-#: templates/topics/all-curriculum-integration-list.html:60
-#: templates/topics/curriculum-integrations-table.html:35
-#: templates/topics/lessons-table.html:46
-msgid "No"
-msgstr ""
-
-#: templates/404.html:6 templates/404.html:13
-msgid "Page not found"
-msgstr ""
-
-#: templates/404.html:14
-msgid "We are sorry but we could not find a page for the link you provided."
-msgstr ""
-
-#: templates/404.html:15
-msgid "You may find one of the links below useful:"
-msgstr ""
-
-#: templates/404.html:19
-msgid "Homepage"
-msgstr ""
-
-#: templates/404.html:26 templates/base-educators.html:78
-#: templates/core.html:181
-msgid "Search"
-msgstr ""
-
-#: templates/404.html:32 templates/general/index.html:107
-#: templates/general/people.html:75
-msgid "Classic CS Unplugged"
-msgstr ""
-
-#: templates/at_home/activity.html:29 templates/topics/lesson.html:111
-#: templates/topics/unit-plan-description.html:40
-msgid "Table of contents"
-msgstr ""
-
-#: templates/at_home/activity.html:38 templates/at_home/activity.html:77
-msgid "Activity steps"
-msgstr ""
-
-#: templates/at_home/activity.html:44 templates/at_home/activity.html:84
-msgid "Inside the computer"
-msgstr ""
-
-#: templates/at_home/activity.html:51 templates/at_home/activity.html:89
-msgid "Project"
-msgstr ""
-
-#: templates/at_home/activity.html:58 templates/at_home/activity.html:94
-msgid "Arnold's challenges"
-msgstr ""
-
-#: templates/at_home/activity.html:65 templates/at_home/activity.html:102
-msgid "More information"
-msgstr ""
-
-#: templates/at_home/activity.html:95
-msgid "Click here to view Arnold's challenges:"
-msgstr ""
-
-#: templates/at_home/activity.html:97 templates/at_home/index.html:90
-msgid "Arnold's Challenges"
-msgstr ""
-
-#: templates/at_home/activity_challenges.html:31
-msgid ""
-"<p> Here are five challenges that build on the ideas you’ve been working "
-"with. You might like to do one a day... The first one of each set should be "
-"fairly easy, but they get harder. What do you get out of this? Just the warm "
-"feeling you get when you know you've solved one of Arnold's challenges, and "
-"the satisfaction of knowing that you've mastered a deep idea from computer "
-"science. </p> <p> Enjoy the challenges! </p>"
-msgstr ""
-
-#: templates/at_home/activity_challenges.html:45
-#: templates/plugging_it_in/programming-challenge.html:42
-msgid "Challenges"
-msgstr ""
-
-#: templates/at_home/activity_challenges.html:74
-msgid "Enter your answer here"
-msgstr ""
-
-#: templates/at_home/index.html:8
-msgid "CS Unplugged at home"
-msgstr ""
-
-#: templates/at_home/index.html:21
-msgid "Try something different away from the screen"
-msgstr ""
-
-#: templates/at_home/index.html:27 templates/plugging_it_in/index.html:28
-#: templates/topics/not-available-warning.html:6
-#, python-format
-msgid ""
-"<h4>Sorry! This item is not yet available in %(language)s.</h4> <p>This item "
-"is available in the following languages:</p>"
-msgstr ""
-
-#: templates/at_home/index.html:38 templates/plugging_it_in/index.html:39
-#: templates/topics/not-available-warning.html:37
-#: templates/topics/not-available-warning.html:41
-msgid "Return to homepage "
-msgstr ""
-
-#: templates/at_home/index.html:55
-msgid ""
-"<strong>Welcome to Computer Science Unplugged!</strong> This is a collection "
-"of fun and engaging activities that enable children to explore fundamental "
-"ideas in Computer Science, <em>without</em> having to use a computer. "
-"Traditionally these activities have been designed to be used with school "
-"classes and larger groups, but we’ve got many ideas for you to try out if "
-"you’re at home."
-msgstr ""
-
-#: templates/at_home/index.html:86
-msgid "Activity Guide"
-msgstr ""
-
-#: templates/base-at-home.html:12 templates/base-educators.html:12
-#: templates/base-plugging-it-in.html:12
-msgid "Home"
-msgstr ""
-
-#: templates/base-at-home.html:39 templates/base-educators.html:35
-#: templates/base-plugging-it-in.html:39
-msgid "Language"
-msgstr ""
-
-#: templates/base-at-home.html:69 templates/base-plugging-it-in.html:69
-msgid "Back to CS Unplugged"
-msgstr ""
-
-#: templates/base-educators.html:63 templates/core.html:134
-#: templates/general/index.html:66 templates/topics/index.html:8
-#: templates/topics/index.html:16
-msgid "Topics"
-msgstr ""
-
-#: templates/base-educators.html:64 templates/core.html:139
-#: templates/general/index.html:71 templates/resources/index.html:8
-#: templates/resources/index.html:16 templates/topics/lesson.html:74
-msgid "Printables"
-msgstr ""
-
-#: templates/base-educators.html:65 templates/core.html:129
-#: templates/general/about.html:7 templates/general/about.html:15
-#: templates/general/base.html:10
+#: src/components/GeneralPage.astro
+#: src/site-config.ts
 msgid "About"
 msgstr ""
 
-#: templates/core.html:25 templates/general/index.html:7
-#: templates/general/people.html:21
-msgid "CS Unplugged"
-msgstr ""
-
-#: templates/core.html:100
-msgid ""
-"Looking for something for high schools? Check out the <a href=\"http://"
-"csfieldguide.org.nz/\">Computer Science Field Guide</a>."
-msgstr ""
-
-#: templates/core.html:112
-msgid ""
-"The primary goal of the Unplugged project is to promote Computer Science "
-"(and computing in general) to young people as an interesting, engaging, and "
-"intellectually stimulating discipline."
-msgstr ""
-
-#: templates/core.html:118
-#, python-format
-msgid "Read more about <a href=\"%(principles_url)s\">our principles here</a>."
-msgstr ""
-
-#: templates/core.html:125
-msgid "Useful Links"
-msgstr ""
-
-#: templates/core.html:144
-msgid "At home"
-msgstr ""
-
-#: templates/core.html:150
-msgid "Community"
-msgstr ""
-
-#: templates/core.html:154
-msgid "Twitter"
-msgstr ""
-
-#: templates/core.html:159
-msgid "Vimeo"
-msgstr ""
-
-#: templates/core.html:164
-msgid "YouTube"
-msgstr ""
-
-#: templates/core.html:169
-msgid "GitHub"
-msgstr ""
-
-#: templates/core.html:175
-msgid "Help"
-msgstr ""
-
-#: templates/core.html:187 templates/topics/glossary.html:8
-#: templates/topics/glossary.html:17
-msgid "Glossary"
-msgstr ""
-
-#: templates/core.html:192
-msgid "Feedback"
-msgstr ""
-
-#: templates/core.html:197 templates/general/contact.html:7
-msgid "Contact"
-msgstr ""
-
-#: templates/core.html:221
-msgid ""
-"The CS Unplugged material is open source on <a href=\"https://github.com/"
-"uccser/cs-unplugged\">GitHub</a>, and this website's content is shared under "
-"a <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">Creative "
-"Commons Attribution-ShareAlike 4.0 International license</a>. The CS "
-"Unplugged is a project by the <a href=\"https://www.canterbury.ac.nz/"
-"engineering/schools/csse/research/cse/\">Computer Science Education Research "
-"Group</a> at the <a href=\"https://www.canterbury.ac.nz/\">University of "
-"Canterbury</a>, New Zealand."
-msgstr ""
-
-#: templates/core.html:225
-msgid ""
-"Icons provided generously by <a target=\"_blank\" rel=\"noopener noreferrer"
-"\" href=\"https://icons8.com/\">icons8</a>."
-msgstr ""
-
-#: templates/core.html:247
-#, python-format
-msgid "This definition is not available in %(language)s, sorry!"
-msgstr ""
-
-#: templates/core.html:254
-msgid "Close"
-msgstr ""
-
-#: templates/dev/index.html:22
-msgid "Unit Plan:"
-msgstr ""
-
-#: templates/general/about.html:20
-msgid ""
-"CS Unplugged is a collection of free learning activities that teach Computer "
-"Science through engaging games and puzzles that use cards, string, crayons "
-"and lots of running around. We originally developed this so that young "
-"students could dive head-first into Computer Science, experiencing the kinds "
-"of questions and challenges that computer scientists experience, but without "
-"having to learn programming first."
-msgstr ""
-
-#: templates/general/about.html:27
-msgid ""
-"The collection was originally intended as a resource for outreach and "
-"extension, but with the adoption of computing and computational thinking "
-"into many classrooms around the world, it is now widely used for teaching. "
-"The material has been used in many contexts outside the classroom as well, "
-"including science shows, talks for senior citizens, and special events."
-msgstr ""
-
-#: templates/general/about.html:34
-msgid ""
-"Thanks to generous sponsorships we have been able to create associated "
-"resources such as the videos, which are intended to help teachers see how "
-"the activities work (please don’t show them to your classes – let them "
-"experience the activities themselves!). All of the activities that we "
-"provide are open source – they are released under a <a href=\"https://"
-"creativecommons.org/licenses/by-sa/4.0/\">Creative Commons Attribution-"
-"ShareAlike licence</a>, so you can copy, share and modify the material."
-msgstr ""
-
-#: templates/general/about.html:42
-#, python-format
-msgid ""
-"For an explanation on the connections between CS Unplugged and Computational "
-"Thinking skills, see our <a href=\"%(computational_thinking_url)s"
-"\">Computational Thinking and CS Unplugged page</a>."
-msgstr ""
-
-#: templates/general/about.html:49
-#, python-format
-msgid ""
-"To view the team of contributors who work on this project, see our <a href="
-"\"%(people_url)s\">people page</a>."
-msgstr ""
-
-#: templates/general/about.html:56
-#, python-format
-msgid ""
-"For details on how to contact us, see our <a href=\"%(contact_url)s"
-"\">contact us page</a>."
-msgstr ""
-
-#: templates/general/about.html:63
-#, python-format
-msgid ""
-"For more information about the principles behind CS Unplugged, see our <a "
-"href=\"%(principles_url)s\">principles page</a>."
-msgstr ""
-
-#: templates/general/base.html:7
+#: src/components/GeneralPage.astro
 msgid "About pages"
 msgstr ""
 
-#: templates/general/base.html:11
-#: templates/general/computational-thinking.html:8
-#: templates/general/computational-thinking.html:17
-msgid "Computational Thinking and CS Unplugged"
-msgstr ""
-
-#: templates/general/base.html:12 templates/general/principles.html:7
-#: templates/general/principles.html:17
-msgid "Principles"
-msgstr ""
-
-#: templates/general/base.html:13 templates/general/people.html:7
-#: templates/general/people.html:16
-msgid "People"
-msgstr ""
-
-#: templates/general/base.html:14 templates/general/contact.html:16
-msgid "Contact Us"
-msgstr ""
-
-#: templates/general/computational-thinking.html:21
-msgid "What is Computational Thinking?"
-msgstr ""
-
-#: templates/general/computational-thinking.html:24
-msgid ""
-"The world we live in has become a digital one, filled with technology and "
-"driven by Computer Science. Software and technology have transformed every "
-"subject and job area, from science and medicine, to art history and "
-"psychology. Digital technology is ubiquitous. To be informed and empowered "
-"citizens, the next generation of students need to understand this digital "
-"world that they live in."
-msgstr ""
-
-#: templates/general/computational-thinking.html:33
-msgid ""
-"This is why Computational Thinking has been called the ‘21st Century Skill "
-"Set’, and is important for everyone to learn. It is critical to "
-"understanding how the digital world works, for harnessing the power of "
-"computers to solve tough problems, and making great things happen! It also "
-"enables us to think critically about not just the benefits of certain "
-"technologies, but also the potential harm, ethical implications, or "
-"unintended consequences of these."
-msgstr ""
-
-#: templates/general/computational-thinking.html:41
-msgid ""
-"But what exactly is Computational Thinking? Let’s have a look at a technical "
-"definition..."
-msgstr ""
-
-#: templates/general/computational-thinking.html:48
-msgid ""
-"\"Computational Thinking is the thought processes involved in formulating "
-"problems and their solutions so that the solutions are represented in a form "
-"that can be effectively carried out by an information-processing agent.\""
-msgstr ""
-
-#: templates/general/computational-thinking.html:58
-msgid ""
-"Phew, it’s quite a mouthful isn’t it? But, as we like to say at CS "
-"Unplugged, it’s just big words for simple ideas! 'Information-processing "
-"agent' means anything that follows a set of instructions to complete a task "
-"(we call this 'computing'). Most of the time this 'agent' means a computer "
-"or other type of digital device - but it could also be a human! We’ll refer "
-"to it as a computer to make things a bit simpler. To represent solutions in "
-"a way that a computer can carry them out, we have to represent them as a "
-"step by step process - an <strong>algorithm</strong>. To create these "
-"algorithmic solutions we apply some special problem solving skills to. These "
-"skill are what make up Computational Thinking! And they are skills that are "
-"transferrable to any field."
-msgstr ""
-
-#: templates/general/computational-thinking.html:72
-msgid ""
-"Computational Thinking could be described as 'thinking like a Computer "
-"Scientist', but it is now an important skill for everyone to learn, whether "
-"they want to be a Computer Scientist or not! It’s interesting, and "
-"important, to note that Computational Thinking, and Computer Science, aren’t "
-"entirely about computers, they are more about <strong>people</strong>. You "
-"might think that we write programs for computers, but really we write "
-"programs for people - to help them communicate, find information, and solve "
-"problems."
-msgstr ""
-
-#: templates/general/computational-thinking.html:80
-msgid ""
-"For example, you might use an app on a smartphone to get directions to a "
-"friend's house; the app is an example of a computer program, and the "
-"smartphone is the \"information processing agent\" that runs the program for "
-"us. Whoever designed the algorithm for working out the best route, and all "
-"the details like the interface and how to store the map, applied "
-"computational thinking to design the system. But they didn't design it for "
-"the sake of the smartphone; they designed it to help the person using the "
-"smartphone."
-msgstr ""
-
-#: templates/general/computational-thinking.html:87
-msgid "Computational Thinking in CS Unplugged"
-msgstr ""
-
-#: templates/general/computational-thinking.html:89
-msgid ""
-"<p> Throughout the lessons and units in CS Unplugged there are many links to "
-"Computational Thinking. Teaching Computational Thinking through CS Unplugged "
-"activities teaches students how to: </p> <ul> <li>describe a problem,</li> "
-"<li>identify the important details needed to solve this problem,</li> "
-"<li>break the problem down into small, logical steps,</li> <li>use these "
-"steps to create a process (algorithm) that solves the problem,</li> <li>and "
-"then evaluate this process.</li> </ul>"
-msgstr ""
-
-#: templates/general/computational-thinking.html:106
-msgid ""
-"These skills are transferable to any other curriculum area, but are "
-"particularly relevant to developing digital systems and solving problems "
-"using the capabilities of computers.</p>"
-msgstr ""
-
-#: templates/general/computational-thinking.html:111
-msgid ""
-"These Computational Thinking concepts are all connected to each other and "
-"support each other, but it's important to note that not all aspects of "
-"Computational Thinking will necessarily happen in every unit or lesson. In "
-"each unit and lesson we've highlighted the important connections for you to "
-"observe your students in action."
-msgstr ""
-
-#: templates/general/computational-thinking.html:118
-msgid ""
-"There are a number of definitions of Computational Thinking, but most have a "
-"set of 5 or 6 problem solving skills that Computational Thinking embodies. "
-"For the Unplugged project we've identified the following six CT skills that "
-"are often mentioned in the literature; they are described below, and at the "
-"end of each Unplugged lesson we've identified ways that these skills "
-"appeared in the lesson, to help you see the CT connection with the lessons."
-msgstr ""
-
-#: templates/general/computational-thinking.html:124
-msgid "Computational Thinking skills"
-msgstr ""
-
-#: templates/general/computational-thinking.html:128
-msgid "Algorithmic thinking"
-msgstr ""
-
-#: templates/general/computational-thinking.html:133
-msgid ""
-"Algorithms are at the heart of Computational Thinking and Computer Science, "
-"because in Computer Science the solutions to problems are not simply an "
-"answer (e.g. ‘42’, or a fact), they are algorithms. An algorithm is a step-"
-"by-step process that solves a problem or completes a task. If you follow the "
-"algorithm's steps correctly, you will arrive at a correct solution, even for "
-"different inputs. For example, we can use an algorithm to find the shortest "
-"route between two locations on a map; the same algorithm can be used for any "
-"pair of starting and finishing points, so the solution depends on the input "
-"to the algorithm. If we know the algorithm for solving a problem then we can "
-"solve that problem easily, whenever we want, without having to think! We can "
-"just follow the steps. Computers can’t think for themselves, so they need to "
-"be given algorithms to do things."
-msgstr ""
-
-#: templates/general/computational-thinking.html:144
-msgid ""
-"Algorithmic thinking is the process of creating algorithms. When we create "
-"an algorithm to solve a problem, we call this an algorithmic solution."
-msgstr ""
-
-#: templates/general/computational-thinking.html:151
-msgid ""
-"Computational algorithms (the kind that can run on digital devices) have "
-"relatively few ingredients because digital devices only have a few types of "
-"instruction that they can follow; the main things they can do are receive "
-"input, provide output, store values, follow instructions in a sequence, "
-"choose between options, and repeat instructions in a loop. Despite how "
-"limited this range of instructions is, we've described everything that "
-"digital devices can compute, and this is why algorithms are described "
-"restricted to these elements."
-msgstr ""
-
-#: templates/general/computational-thinking.html:161
-msgid "Abstraction"
-msgstr ""
-
-#: templates/general/computational-thinking.html:166
-msgid ""
-"Abstraction is all about simplifying things to help us manage complexity. It "
-"requires identifying what the most important aspects of a problem are and "
-"hiding the other specific details that we don’t need to focus on. The "
-"important aspects can be used to create a model, or simplified "
-"representation, of the original thing we were dealing with. We can then work "
-"with this model to solve the problem, rather than having to deal with all "
-"the nitty gritty details at once. Computer Scientists often work with "
-"multiple levels of abstraction."
-msgstr ""
-
-#: templates/general/computational-thinking.html:176
-msgid ""
-"We use abstraction often in our everyday lives, for example when we use "
-"maps. Maps show us a simplified version of the world by leaving out "
-"unnecessary details, like where every individual tree in a park is, and only "
-"keeping the most relevant information the map reader will need, such as "
-"roads and street names."
-msgstr ""
-
-#: templates/general/computational-thinking.html:183
-msgid ""
-"Digital devices use abstraction all the time; they try to hide as much "
-"unnecessary information from the user as possible. For example, let's say "
-"you took a nice scenic photo on your last camping trip, and now you want to "
-"edit it on your laptop and adjust the colours in it. Normally we could do "
-"this by opening a picture editing program, adjusting some colour sliders or "
-"maybe choosing a filter. When you do this there are a lot of complicated "
-"operations happening which the computer is hiding from you."
-msgstr ""
-
-#: templates/general/computational-thinking.html:196
-msgid ""
-"The picture you took is stored on the computer as a big list of pixels, "
-"which are each a different colour, and each colour is represented by a set "
-"of numbers, and each of these numbers are stored as binary digits! That’s a "
-"lot of information. Imagine if when you adjusted the colours you had to go "
-"through and look at all the colour values of every pixel and change each and "
-"every one of those! That’s what the computer is doing for you, but since you "
-"don’t need to know this to accomplish your goal the computer hides this "
-"information away."
-msgstr ""
-
-#: templates/general/computational-thinking.html:207
-msgid "Decomposition"
-msgstr ""
-
-#: templates/general/computational-thinking.html:212
-msgid ""
-"Decomposition is about breaking down problems into smaller, more manageable, "
-"parts, and then focusing on solving each of these smaller problems. We can "
-"break a complex problem down until the smaller parts are so simple they "
-"become easy to solve. The solutions to each of these smaller, and simpler, "
-"problems build up to a solution to the big problem we started with. "
-"Decomposition helps make large problems much less intimidating!"
-msgstr ""
-
-#: templates/general/computational-thinking.html:221
-msgid ""
-"Decomposition is an important skill for creating algorithms and processes "
-"that can be implemented on a computing device, because computers need very "
-"specific instructions. They need to be told each of the tiny steps they need "
-"to follow in order to do things."
-msgstr ""
-
-#: templates/general/computational-thinking.html:228
-msgid ""
-"For example the overall task of making a cake can be decomposed into several "
-"smaller tasks, each of which can be performed easily."
-msgstr ""
-
-#: templates/general/computational-thinking.html:233
-msgid ""
-"<p><strong>Make cake</strong></p> <ol> <li>Bake cake <ol> <li>Put "
-"ingredients in bowl (butter, sugar, egg, flour)</li> <li>Mix</li> <li>Pour "
-"into tin</li> <li>Put in oven for 30mins</li> <li>Take out of tin</li> </ol> "
-"</li> <li>Make icing</li> <li>Put on cake</li> </ol>"
-msgstr ""
-
-#: templates/general/computational-thinking.html:255
-msgid "Generalising and patterns"
-msgstr ""
-
-#: templates/general/computational-thinking.html:260
-msgid ""
-"Generalising is also referred to as 'pattern recognition and "
-"generalisation'. Generalisation is taking a solution (or part of a solution) "
-"to a problem and generalising it so it can be applied to other similar "
-"problems and tasks. Since solutions in Computer Science are algorithms, this "
-"means we take an algorithm and make it general enough that it can be used "
-"for a range of problems. This process involves abstraction, because to make "
-"something more general we have to remove unnecessary details that are "
-"related to a specific problem or situation, but are not important to how the "
-"algorithm functions."
-msgstr ""
-
-#: templates/general/computational-thinking.html:269
-msgid ""
-"Spotting patterns is an important part of this process, when we think about "
-"problems we might recognise similarities between them and that they can be "
-"solved in similar ways. This is called pattern matching, and it’s something "
-"we do naturally all the time in our daily life."
-msgstr ""
-
-#: templates/general/computational-thinking.html:276
-msgid ""
-"Generalised algorithms can be reused for a whole group of similar problems, "
-"which means we can come up with solutions quickly and effectively."
-msgstr ""
-
-#: templates/general/computational-thinking.html:285
-msgid "Evaluation"
-msgstr ""
-
-#: templates/general/computational-thinking.html:290
-msgid ""
-"Evaluation is about identifying the possible solutions to a problem and "
-"judging which is the best to use, if they will work in some situations but "
-"not others, and how they can be improved. When judging our solutions we need "
-"to think about a range of factors. For example how much time it will take "
-"these processes (algorithms) to solve the problem and will it reliably solve "
-"the problem, or if there are certain situations where it will perform in a "
-"very different way. Evaluation is something we do a lot in our everyday "
-"lives."
-msgstr ""
-
-#: templates/general/computational-thinking.html:299
-msgid ""
-"There are different ways we can evaluate our algorithmic solutions. We can "
-"test their speed by implementing them on a computer; or we can analyse them "
-"by counting or calculating how many steps they are likely to take. We can "
-"test that our algorithmic solutions work correctly by giving them lots of "
-"different inputs, and checking they work as expected. When we do this we "
-"need to think about the different inputs we test, because we don’t want to "
-"check every possible input (often there's an infinite number of possible "
-"inputs!), but we still need to know if our algorithmic solutions will work "
-"for all inputs. Testing is something Computer Scientists and programmers do "
-"all the time. But because we can't usually test every possible input, we "
-"also try to evaluate a system using logical reasoning."
-msgstr ""
-
-#: templates/general/computational-thinking.html:313
-msgid "Logic"
-msgstr ""
-
-#: templates/general/computational-thinking.html:318
-msgid ""
-"When trying to solve problems we need to think logically. Logical reasoning "
-"is about trying to make sense of things by observing, collecting data, "
-"thinking about the facts you know, and then figuring things out based on "
-"what you already know. It helps us use our existing knowledge to establish "
-"rules and check facts."
-msgstr ""
-
-#: templates/general/computational-thinking.html:326
-msgid ""
-"For example, suppose you are writing software that works out the shortest "
-"route to a location from your house. In the following map it's 2 minutes to "
-"the library if you head north from your house, but if you head south it's 3 "
-"minutes to the next intersection. You might wonder if there's a better route "
-"to the library if you start by heading south, but logically there can't be "
-"because you'll already have walked for 3 minutes to get to the intersection."
-msgstr ""
-
-#: templates/general/computational-thinking.html:334
-msgid ""
-"At a deeper level, computers are built entirely on logic. They use 'True' "
-"and 'False' values, and use something called 'Boolean expressions', like “is "
-"age > 5”, to make decisions in computer programs."
-msgstr ""
-
-#: templates/general/computational-thinking.html:341
-msgid ""
-"Tracking down a bug in a program also requires logical thinking, to work out "
-"where, and why, something in the program is going wrong."
-msgstr ""
-
-#: templates/general/contact.html:21
-msgid ""
-"<strong>Email:</strong> You can <a href=\"mailto:csse.education."
-"research@gmail.com\">email the CS Unplugged team here</a>."
-msgstr ""
-
-#: templates/general/contact.html:27
-msgid ""
-"<strong>Twitter:</strong> <a href=\"https://twitter.com/UCCSEd\">@UCCSEd</a>"
-msgstr ""
-
-#: templates/general/contact.html:33
-msgid ""
-"<strong>Community Google Group:</strong> We have a <a href=\"https://groups."
-"google.com/forum/#!forum/cs-unplugged-sharing\">Google Group</a> you can "
-"join and talk about CS Unplugged."
-msgstr ""
-
-#: templates/general/how-do-i-teach-cs-unplugged.html:8
-#: templates/general/how-do-i-teach-cs-unplugged.html:20
-#: templates/general/index.html:56
-msgid "How do I teach CS Unplugged?"
-msgstr ""
-
-#: templates/general/how-do-i-teach-cs-unplugged.html:23
-msgid ""
-"CS Unplugged is very much based on a constructivist approach: students are "
-"given challenges based on a few simple rules, and in the process of solving "
-"those challenges they uncover powerful ideas on their own. Not only is this "
-"a more memorable way to learn, but it empowers them to realise that these "
-"are ideas within their grasp. The activities are also very kinesthetic - the "
-"bigger the materials, the better."
-msgstr ""
-
-#: templates/general/how-do-i-teach-cs-unplugged.html:35
-msgid ""
-"Because of this approach, you can also learn alongside the students. You'll "
-"need to read through the whole activity so that you're prepared for it, and "
-"we have provided videos for many of them so you can visualise them, but as "
-"the students discover how these ideas work out, you'll start to see patterns "
-"and ideas that the students are discovering as they understand the "
-"principles behind these topics from Computer Science."
-msgstr ""
-
-#: templates/general/how-do-i-teach-cs-unplugged.html:42
-msgid ""
-"If you're working within a school curriculum, you can find appropriate "
-"activities based on the learning objectives and age group. In several "
-"countries there are guides linking CS Unplugged to the local curriculum (e."
-"g. <a href=\"https://www.digitaltechnologieshub.edu.au/\">Digital "
-"Technologies Hub for Australia</a>). But the unit plans listed follow the "
-"common topics that are appearing in school curricula, so you are likely to "
-"find something relevant from the titles."
-msgstr ""
-
-#: templates/general/how-do-i-teach-cs-unplugged.html:51
-#, python-format
-msgid ""
-"Note that CS Unplugged does not teach programming, but it does provide ways "
-"to support students with programming. There are activities such as Kidbots "
-"that provide an excellent lead into the ideas they will encounter when "
-"programming (such as sequence and debugging). There are also \"Plugging it in"
-"\" challenges that give some programming exercises to follow up from an "
-"Unplugged activity. These don’t teach students how to program, but will give "
-"students a chance to exercise their programming skills in a context relevant "
-"to an Unplugged activity that they have just experienced. There’s more "
-"information about using these <a href=%(plugging_it_in_url)s>here</a>."
-msgstr ""
-
-#: templates/general/how-do-i-teach-cs-unplugged.html:57
-msgid ""
-"But reading about Unplugged isn't the fun way to engage with it - pick a "
-"lesson for your students, and dive into it!"
-msgstr ""
-
-#: templates/general/how-do-i-teach-cs-unplugged.html:64
-#: templates/general/what-is-computer-science.html:94
-msgid "View available topics"
-msgstr ""
-
-#: templates/general/index.html:17
-msgid "Computer Science<br>without a computer"
-msgstr ""
-
-#: templates/general/index.html:29
-msgid ""
-"CS Unplugged is a collection of free teaching material that teaches Computer "
-"Science through engaging games and puzzles that use cards, string, crayons "
-"and lots of running around."
-msgstr ""
-
-#: templates/general/index.html:46
-#: templates/general/what-is-computer-science.html:9
-#: templates/general/what-is-computer-science.html:21
-msgid "What is Computer Science?"
-msgstr ""
-
-#: templates/general/index.html:76
-#: templates/topics/all-curriculum-integration-list.html:8
-#: templates/topics/all-curriculum-integration-list.html:17
-#: templates/topics/topic.html:64
-msgid "Curriculum Integrations"
-msgstr ""
-
-#: templates/general/index.html:84
-msgid "Activities"
-msgstr ""
-
-#: templates/general/index.html:95
-msgid "Plugging it in"
-msgstr ""
-
-#: templates/general/people.html:21
-msgid "version 4.0.0 onwards"
-msgstr ""
-
-#: templates/general/people.html:23
-msgid "Founders"
-msgstr ""
-
-#: templates/general/people.html:31 templates/general/people.html:114
-msgid "Advisers"
-msgstr ""
-
-#: templates/general/people.html:35
-msgid "Computer Scientist"
-msgstr ""
-
-#: templates/general/people.html:38
-msgid "Current Team"
-msgstr ""
-
-#: templates/general/people.html:41
-msgid "Founder &amp; Content Writer"
-msgstr ""
-
-#: templates/general/people.html:42 templates/general/people.html:43
-#: templates/general/people.html:51 templates/general/people.html:56
-msgid "Content Writer"
-msgstr ""
-
-#: templates/general/people.html:44
-msgid "Project Manager &amp; Technical Team"
-msgstr ""
-
-#: templates/general/people.html:45 templates/general/people.html:52
-#: templates/general/people.html:53 templates/general/people.html:55
-#: templates/general/people.html:57
-msgid "Technical Team"
-msgstr ""
-
-#: templates/general/people.html:48
-msgid "Previous Team Members"
-msgstr ""
-
-#: templates/general/people.html:54
-msgid "Creative Content Developer &amp; Illustrator"
-msgstr ""
-
-#: templates/general/people.html:60
-msgid "Community Contributors"
-msgstr ""
-
-#: templates/general/people.html:69
-msgid "Translations"
-msgstr ""
-
-#: templates/general/people.html:75
-msgid "up to version 3.2.2"
-msgstr ""
-
-#: templates/general/people.html:77
-msgid "Contributors"
-msgstr ""
-
-#: templates/general/people.html:144
-msgid "Website"
-msgstr ""
-
-#: templates/general/principles.html:22
-msgid ""
-"The primary goal of the Unplugged project is to promote Computer Science "
-"(and computing in general) to young people as an interesting, engaging, and "
-"intellectually stimulating discipline. We want to capture people’s "
-"imagination and address common misconceptions about what it means to be a "
-"computer scientist. We want to convey fundamentals that do not depend on "
-"particular software or systems, ideas that will still be fresh in 10 years. "
-"We want to reach kids in elementary schools and provide supplementary "
-"material for university courses. We want to tread where high-tech "
-"educational solutions are infeasible; to cross the divide between the "
-"information-rich and information-poor, between industrialized countries and "
-"the developing world."
-msgstr ""
-
-#: templates/general/principles.html:32
-msgid ""
-"There are many worthy projects for promoting Computer Science. The main "
-"principles that distinguish the Unplugged activities are:"
-msgstr ""
-
-#: templates/general/principles.html:38
-msgid "No Computers Required"
-msgstr ""
-
-#: templates/general/principles.html:41
-msgid ""
-"The activities do not depend on computers. This avoids confusing Computer "
-"Science with programming or learning application software, makes the "
-"activities available to those who aren’t able to or don’t want to work with "
-"computers, and skips the barrier of learning to program before being able to "
-"explore ideas. It also provides physical, kinaesthetic experiences as part "
-"of learning computing, which can be a welcome break from sitting in front of "
-"a screen. For example, the parity magic trick is a card game that happens to "
-"use the same principle as error correction in computer memory. Unplugged "
-"isn’t a completely Luddite approach – we do exploit the internet and other "
-"computing facilities to share and develop the activities, and we hope that "
-"students will have to opportunity to learn to program so that they can put "
-"wheels on the ideas they have been exploring."
-msgstr ""
-
-#: templates/general/principles.html:50
-msgid "Real Computer Science"
-msgstr ""
-
-#: templates/general/principles.html:53
-msgid ""
-"Unplugged presents fundamental concepts in Computer Science such as "
-"algorithms, artificial intelligence, graphics, information theory, human "
-"computer interfaces, programming languages, and so on. We want to emphasize "
-"that programming is a means, not an end. Wikipedia provides a definition of "
-"Computer Science, and Peter Denning’s Great Principles project provides a "
-"more detailed analysis of the topics it covers."
-msgstr ""
-
-#: templates/general/principles.html:60
-msgid "Learning by doing"
-msgstr ""
-
-#: templates/general/principles.html:63
-msgid ""
-"The activities tend to be kinaesthetic, often on a large scale and involving "
-"team work. For example, the Sorting Network activity has teams of six "
-"running through a network drawn on the ground. The activities tend to allow "
-"students to discover answers for themselves, rather than just being given "
-"solutions or algorithms to follow; that is, a constructivist approach is "
-"encouraged (where the teacher uses the scaffolding provided by Unplugged to "
-"ask questions that lead them to discover the knowledge themselves), as we "
-"want students to realize that they are capable of finding solutions to "
-"problems on their own, rather than being given a solution to apply to the "
-"problem. For example, students don’t really need to be able to convert "
-"numbers to binary, but it is valuable for them to discover the patterns such "
-"as the doubling value of bits, patterns when you count in binary, and how "
-"the range increases exponentially as you add bits."
-msgstr ""
-
-#: templates/general/principles.html:71
-msgid "Fun"
-msgstr ""
-
-#: templates/general/principles.html:74
-msgid ""
-"The activities are fun and engaging, not just busy-work for the sake of it. "
-"Usually the explanations are quite brief – the teacher lays out the "
-"materials and a few rules, and the students follow the challenge from there. "
-"There are puzzles, challenges, competitions, problem solving and humour. "
-"Unplugged activities should leave students with a sense of genuine "
-"achievement. There is often a strong sense of story in the activities; "
-"problems are presented as part of a story rather than as an abstract "
-"mathematical challenge. Children are more interested in pirates than "
-"privacy, and absurd fictitious stories can be more memorable than compelling "
-"business applications."
-msgstr ""
-
-#: templates/general/principles.html:84
-msgid "No specialised equipment"
-msgstr ""
-
-#: templates/general/principles.html:87
-msgid ""
-"The activities are low cost, using equipment commonly found in classrooms or "
-"stationery stores. Most require only paper and pencil, and perhaps cards, "
-"string, chalk, whiteboard markers, balls or similar items."
-msgstr ""
-
-#: templates/general/principles.html:93
-msgid "Variations encouraged"
-msgstr ""
-
-#: templates/general/principles.html:96
-msgid ""
-"Unplugged is published under a Creative Commons licence, which permits free "
-"sharing (with acknowledgement). Variations, adaptations and extensions are "
-"encouraged. This also allows local publishing arrangements to take account "
-"of the kind of packaging that would make the material more accessible to "
-"local educational practitioners."
-msgstr ""
-
-#: templates/general/principles.html:103
-msgid ""
-"<p> Two specific situations that we get asked about are: </p> <ul> <li> "
-"<strong>For-profit classes (e.g. clubs with a subscription fee):</strong> It "
-"is fine to charge a fee for people to attend classes that you're running "
-"that uses this material. </li> <li> <strong>Selling packs of support "
-"material (such as pre-printed cards):</strong> It is fine to do this. We "
-"hope that you'll do it for a reasonable price, and it's even better if you "
-"can get someone to sponsor you so that you can give it away to educators, "
-"but the license allows you to set your own price. </li> </ul>"
-msgstr ""
-
-#: templates/general/principles.html:119
-msgid "For everyone"
-msgstr ""
-
-#: templates/general/principles.html:122
-msgid ""
-"The programme is strongly international – we encourage variations that are "
-"relevant to local cultures (for example, some activities that require a "
-"large playground can be changed to a board game for schools that have very "
-"little open space; others use contexts that might not be familiar to "
-"students in a different culture). Translators should try the activities "
-"locally and involve teachers. It is better to adapt activities rather than "
-"translate them faithfully to something that would be less meaningful in the "
-"local culture. The activities are intended to be inclusive."
-msgstr ""
-
-#: templates/general/principles.html:130
-msgid "Co-operative"
-msgstr ""
-
-#: templates/general/principles.html:133
-msgid ""
-"We encourage co-operation, communication and problem solving. Competition "
-"can also be effective if it is used appropriately, especially between teams "
-"rather than individuals, but having students working cooperatively is a "
-"great way to learn about problem solving."
-msgstr ""
-
-#: templates/general/principles.html:139
-msgid "Stand-alone Activities"
-msgstr ""
-
-#: templates/general/principles.html:142
-msgid ""
-"As much as possible, the activities are stand-alone modules that can be used "
-"independently of each other, so that they can be used for enrichment in "
-"curricula or for outreach on their own rather than having to be used as a "
-"series. The ones that have been presented as lesson plans will sometimes "
-"require a series of lessons to be followed, but we will indicate if "
-"particular preparation is required."
-msgstr ""
-
-#: templates/general/principles.html:148
-msgid "Resilient"
-msgstr ""
-
-#: templates/general/principles.html:151
-msgid ""
-"The activities are resilient to errors made by students; they should not "
-"depend on getting many difficult steps exactly right, and minor mistakes "
-"should not prevent participants from understanding the principles. The "
-"instructions are usually just one or two rules and a goal that can be "
-"expressed in a single sentence (e.g. “Each card is either fully visible or "
-"not; how can you display exactly 11 dots?”, or “We need to get from any "
-"house to any other house; what is the smallest number of paving stones that "
-"make this possible”)."
-msgstr ""
-
-#: templates/general/what-is-computer-science.html:25
-#, python-format
-msgid ""
-"In today's digital world, Computer Science has become an important subject "
-"for everyone to learn about. The knowledge and <a href="
-"\"%(computational_thinking_url)s\">Computational Thinking skills</a> "
-"associated with it are now crucial to developing innovative digital "
-"technology, understanding modern society, and qualifications in this area "
-"are highly sought after."
-msgstr ""
-
-#: templates/general/what-is-computer-science.html:32
-msgid ""
-"The CS Unplugged activities are intended to give you a feel for what the "
-"subject is - you can learn what it is by doing. At this early stage, rather "
-"than define it formally, let's think about how it might influence our daily "
-"lives. For example, think of your favourite search engine. On the surface it "
-"seems like a fairly simple interface: a text box where you type what you "
-"want to search for, and a button to start the search. The level of "
-"programming knowledge needed to implement a text box and a button is fairly "
-"rudimentary, and you could implement a search by writing a short program "
-"(probably less than 20 lines) to go through all the text on the web and "
-"displaying any that match. But obviously there's more to it than this! There "
-"are billions of searches are made every day, on billions on web pages, and "
-"the approach above will give answers (eventually), but will be so slow and "
-"ineffective that no-one would use it."
-msgstr ""
-
-#: templates/general/what-is-computer-science.html:48
-msgid ""
-"This is where Computer Science comes in; many areas of Computer Science are "
-"employed to make the system work well, and most of them are illustrated "
-"through Unplugged. How could you search billions of items in a fraction of a "
-"second (Searching Algorithms)? How do you make sure that it's easy to use "
-"(Human-Computer Interaction)? We need to keep it secure - users don't want "
-"other people to know what they are searching for, and the search engine "
-"doesn't want commercial interests to manipulate search ranking (Computer "
-"Security and Encryption)? Search engines generally predict what you are "
-"about to search for (Artificial Intelligence). It needs to be reliable - a "
-"small mistake from one of the thousands of programmers at a search engine "
-"company shouldn't prevent the site working (Software Engineering). It needs "
-"to scale well - if it becomes 10 times as popular, you don't want it to need "
-"100 times the computing resources (Algorithms). The relevance of a search "
-"generally depends on the relationships between web sites - you need a map "
-"showing which sites are linked to which other ones (Graphs)."
-msgstr ""
-
-#: templates/general/what-is-computer-science.html:61
-msgid ""
-"The areas above cover much of what the subject of Computer Science is about. "
-"Programming is just a tool for implementing ideas (well, it's a very "
-"powerful tool, and requires considerable skill to use well). But programming "
-"on its own isn't enough to create software that people love to use, and "
-"Computer Science is the area that gives programmers the inside knowledge to "
-"make their software fast, efficient, reliable, secure, usable, intelligent, "
-"scalable, and even delightful!"
-msgstr ""
-
-#: templates/general/what-is-computer-science.html:73
-msgid ""
-"That's why we developed CS Unplugged - we want young students to be "
-"empowered to understand the great ideas that computer science covers, "
-"without having to become expert programmers first. They won't be learning "
-"exactly how to build the next search engine, social network or game app, but "
-"they will have an idea of what sort of techniques are needed to make it "
-"successful. We don't want them to see digital systems as some kind of magic "
-"that they can't participate in, but as something that they could understand "
-"and, for some, create themselves. Actually, it is kind of magic when you "
-"start understanding what can and can't be done."
-msgstr ""
-
-#: templates/general/what-is-computer-science.html:82
-msgid "Mike Fellows, co-author of CS Unplugged, talks about how it came about"
-msgstr ""
-
-#: templates/general/what-is-computer-science.html:90
-msgid "Read 'How do I teach CS Unplugged?'"
-msgstr ""
-
-#: templates/generic/classic-unplugged-button.html:13
-msgid "More activities at the Classic CS Unplugged website"
-msgstr ""
-
-#: templates/generic/classic-unplugged-button.html:15
-msgid ""
-"Translations for some activities available at the Classic CS Unplugged "
-"website"
-msgstr ""
-
-#: templates/generic/not-available-badge.html:4
-#, python-format
-msgid "Not available in %(language)s"
-msgstr ""
-
-#: templates/plugging_it_in/about.html:7 templates/plugging_it_in/about.html:15
-msgid "Educators' Guide to Plugging It In"
-msgstr ""
-
-#: templates/plugging_it_in/about.html:54
-msgid "Go back to home"
-msgstr ""
-
-#: templates/plugging_it_in/index.html:8
-msgid "CS Unplugged - Plugging It In"
-msgstr ""
-
-#: templates/plugging_it_in/index.html:22
-msgid "Connecting Unplugged activities to coding"
-msgstr ""
-
-#: templates/plugging_it_in/index.html:53
-msgid ""
-"It’s good to link the ideas covered in the Unplugged activities with the "
-"skill of programming. This section allows you to program some of the "
-"Unplugged activities you have already covered. There are programming "
-"challenges at a variety of levels, so choose a difficulty level that’s "
-"appropriate for you."
-msgstr ""
-
-#: templates/plugging_it_in/index.html:60
-msgid "More information for educators"
-msgstr ""
-
-#: templates/plugging_it_in/lesson.html:9
-#, python-format
-msgid "%(name)s Programming Exercises"
-msgstr ""
-
-#: templates/plugging_it_in/lesson.html:18
-#, python-format
-msgid "%(name)s programming exercises"
-msgstr ""
-
-#: templates/plugging_it_in/lesson.html:39
-msgid ""
-"Scratch challenges have not been updated to our new plugging it in system. "
-"However, you can still access the old content using the links below."
-msgstr ""
-
-#: templates/plugging_it_in/lesson.html:47
-#: templates/topics/programming-challenge-lesson-list.html:34
-#, python-format
-msgid "No programming challenges for %(topic)s."
-msgstr ""
-
-#: templates/plugging_it_in/lessons-table.html:11
-#: templates/topics/lessons-table.html:10
-#, python-format
-msgid "Ages %(lower)s to %(upper)s"
-msgstr ""
-
-#: templates/plugging_it_in/lessons-table.html:18
-msgid "Programming languages"
-msgstr ""
-
-#: templates/plugging_it_in/programming-challenge.html:34
-msgid "Jump to the CS Unplugged lesson"
-msgstr ""
-
-#: templates/plugging_it_in/programming-challenge.html:60
-msgid "Incorrect"
-msgstr ""
-
-#: templates/plugging_it_in/programming-challenge.html:62
-msgid "Correct"
-msgstr ""
-
-#: templates/plugging_it_in/programming-challenge.html:64
-msgid "Started"
-msgstr ""
-
-#: templates/plugging_it_in/programming-challenge.html:67
-msgid "Not started"
-msgstr ""
-
-#: templates/plugging_it_in/programming-challenge.html:85
-msgid "Challenge "
-msgstr ""
-
-#: templates/plugging_it_in/programming-challenge.html:94
-#: templates/search/result/programmingchallenge.html:10
-#: templates/topics/programming-challenge.html:28
-msgid "Challenge Level:"
-msgstr ""
-
-#: templates/plugging_it_in/programming-challenge.html:107
-#: templates/topics/programming-challenge.html:125
-msgid "Hints"
-msgstr ""
-
-#: templates/plugging_it_in/programming-challenge.html:122
-msgid "Programming Reminders"
-msgstr ""
-
-#: templates/plugging_it_in/programming-challenge.html:133
-msgid "Enter your code in the editor below"
-msgstr ""
-
-#: templates/plugging_it_in/programming-challenge.html:137
-msgid "Check"
-msgstr ""
-
-#: templates/plugging_it_in/programming-challenge.html:138
-msgid "Download"
-msgstr ""
-
-#: templates/plugging_it_in/programming-challenge.html:147
-msgid "Your results will be displayed here"
-msgstr ""
-
-#: templates/plugging_it_in/programming-challenge.html:150
-msgid "How does this page work?"
-msgstr ""
-
-#: templates/plugging_it_in/programming-challenge.html:167
-msgid "Previous Challenge"
-msgstr ""
-
-#: templates/plugging_it_in/programming-challenge.html:175
-msgid "Next Challenge"
-msgstr ""
-
-#: templates/plugging_it_in/programming-challenges-table.html:13
-#: templates/resources/resource.html:80
-#: templates/topics/programming-challenges-table.html:13
-msgid "Number"
-msgstr ""
-
-#: templates/plugging_it_in/programming-challenges-table.html:14
-#: templates/topics/programming-challenges-table.html:14
-msgid "Name"
-msgstr ""
-
-#: templates/plugging_it_in/programming-challenges-table.html:15
-#: templates/topics/programming-challenges-table.html:15
-msgid "Challenge Level"
-msgstr ""
-
-#: templates/plugging_it_in/topic.html:20 templates/topics/topic.html:21
-msgid "Return to list of topics"
-msgstr ""
-
-#: templates/plugging_it_in/topic.html:35
-#, python-format
-msgid "No lessons for %(topic)s."
-msgstr ""
-
-#: templates/resources/index.html:19
-msgid ""
-"This page diplays a complete list of all available printables. If a lesson "
-"uses a printable, the lesson will contain a direct link to the printable "
-"with a description on how to use it."
-msgstr ""
-
-#: templates/resources/index.html:43
-msgid "No printables are available."
-msgstr ""
-
-#: templates/resources/resource.html:20
-msgid "Return to list of printables"
-msgstr ""
-
-#: templates/resources/resource.html:31
-msgid "Create Printable"
-msgstr ""
-
-#: templates/resources/resource.html:42
-msgid "Generate Printable"
-msgstr ""
-
-#: templates/resources/resource.html:46
-#, python-format
-msgid ""
-"The download of this Printable includes %(copies_amount)s unique copies."
-msgstr ""
-
-#: templates/resources/resource.html:51
-msgid "Download Printable"
-msgstr ""
-
-#: templates/resources/resource.html:59
-msgid "Preview"
-msgstr ""
-
-#: templates/resources/resource.html:74
-msgid "Related Lessons"
-msgstr ""
-
-#: templates/resources/resource.html:78
-#: templates/topics/all-curriculum-integration-list.html:27
-#: topics/models.py:109
+#: src/components/LessonMeta.astro
+msgid "Format"
+msgstr ""
+
+#: src/components/LessonMeta.astro
+#: src/pages/[locale]/topics/[topic]/index.astro
+#: src/pages/[locale]/topics/[topic]/other-resources.astro
+#: src/pages/[locale]/topics/[topic]/whats-it-all-about.astro
+#: src/pages/[locale]/topics/curriculum-integrations.astro
+#: src/lib/client-strings.ts
 msgid "Topic"
 msgstr ""
 
-#: templates/resources/resource.html:79
+#: src/components/LessonMeta.astro
+#: src/lib/paths.ts
+#: src/pages/[locale]/index.astro
+#: src/pages/[locale]/topics/[topic]/index.astro
+#: src/pages/[locale]/topics/curriculum-integrations.astro
+#: src/pages/[locale]/topics/glossary.astro
+#: src/pages/[locale]/topics/index.astro
+#: src/site-config.ts
+msgid "Topics"
+msgstr ""
+
+#: src/components/LessonMeta.astro
+#: src/pages/[locale]/topics/[topic]/index.astro
+#: src/lib/client-strings.ts
+msgid "Duration"
+msgstr ""
+
+#: src/components/LessonMeta.astro
+#: src/lib/client-strings.ts
 msgid "Ages"
 msgstr ""
 
-#: templates/resources/resource.html:81 topics/models.py:350
-msgid "Lesson"
+#: src/components/LessonMeta.astro
+msgid "Suitability"
 msgstr ""
 
-#: templates/search/result/curriculumintegration.html:15
-#: templates/search/result/lesson.html:19
-#: templates/search/result/programmingchallenge.html:15
-#: templates/search/result/unitplan.html:10
-msgid "Within topic"
-msgstr ""
-
-#: templates/search/result/lesson.html:11 templates/topics/lesson.html:30
-#, python-format
-msgid "<strong>Ages %(lower)s to %(upper)s:</strong> Lesson %(number)s"
-msgstr ""
-
-#: templates/search/result/lesson.html:23
-msgid "within unit plan"
-msgstr ""
-
-#: templates/topics/all-curriculum-integration-list.html:19
-msgid ""
-"The following table lists curriculum integrations for all topics in the CS "
-"Unplugged content."
-msgstr ""
-
-#: templates/topics/all-curriculum-integration-list.html:29
-#: templates/topics/curriculum-integrations-table.html:7
+#: src/components/LessonMeta.astro
+#: src/pages/[locale]/topics/curriculum-integrations.astro
 msgid "Curriculum Areas"
 msgstr ""
 
-#: templates/topics/all-curriculum-integration-list.html:30
-#: templates/topics/curriculum-integrations-table.html:8
-msgid "Prerequisite Lessons?"
-msgstr ""
-
-#: templates/topics/computational-thinking-links.html:5
-msgid "Seeing the Computational Thinking connections"
-msgstr ""
-
-#: templates/topics/computational-thinking-links.html:8
-msgid ""
-"Throughout the lessons there are links to computational thinking. Below "
-"we've noted some general links that apply to this content."
-msgstr ""
-
-#: templates/topics/computational-thinking-links.html:15
-msgid ""
-"Teaching computational thinking through CSUnplugged activities supports "
-"students to learn how to describe a problem, identify what are the important "
-"details they need to solve this problem, break it down into small logical "
-"steps so that they can then create a process which solves the problem, and "
-"then evaluate this process. These skills are transferable to any other "
-"curriculum area, but are particularly relevant to developing digital systems "
-"and solving problems using the capabilities of computers."
-msgstr ""
-
-#: templates/topics/computational-thinking-links.html:23
-#, python-format
-msgid ""
-"These Computational Thinking concepts are all connected to each other and "
-"support each other, but it’s important to note that not all aspects of "
-"Computational Thinking happen in every unit or lesson. We’ve highlighted the "
-"important connections for you to observe your students in action. For more "
-"background information on what our definition of Computational Thinking is "
-"<a href=\"%(ct_url)s\">see our notes about computational thinking</a>."
-msgstr ""
-
-#: templates/topics/curriculum-integration.html:45
-msgid "Heads up!"
-msgstr ""
-
-#: templates/topics/curriculum-integration.html:46
-msgid ""
-"To do this activity it's expected you understand the content covered in the "
-"following:"
-msgstr ""
-
-#: templates/topics/glossary.html:29
-#, python-format
-msgid ""
-"The following glossary terms are not yet available in %(language)s. Sorry "
-"about that!"
-msgstr ""
-
-#: templates/topics/index.html:21
-msgid ""
-"Open a topic to see all related unit plans, lessons, curriculum "
-"integrations, and programming challenges."
-msgstr ""
-
-#: templates/topics/index.html:38 templates/topics/topic.html:46
-#, python-format
-msgid "Ages %(min_age)s to %(max_age)s"
-msgstr ""
-
-#: templates/topics/index.html:44
-#, python-format
-msgid ""
-"\n"
-"                        %(num_lessons)s lesson\n"
-"                        "
-msgid_plural ""
-"\n"
-"                        %(num_lessons)s lessons\n"
-"                      "
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/topics/index.html:53
-#, python-format
-msgid ""
-"\n"
-"                        %(num_curriculum_integrations)s curriculum "
-"integration\n"
-"                        "
-msgid_plural ""
-"\n"
-"                        %(num_curriculum_integrations)s curriculum "
-"integrations\n"
-"                      "
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/topics/index.html:62
-#, python-format
-msgid ""
-"\n"
-"                        %(num_programming_challenges)s programming "
-"challenge\n"
-"                        "
-msgid_plural ""
-"\n"
-"                        %(num_programming_challenges)s programming "
-"challenges\n"
-"                      "
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/topics/index.html:83
-msgid "No topics are available."
-msgstr ""
-
-#: templates/topics/lesson.html:27
-#, python-format
-msgid "<strong>Duration:</strong> %(duration)s minutes"
-msgstr ""
-
-#: templates/topics/lesson.html:44
-#: templates/topics/programming-challenge.html:61
-#: templates/topics/programming-challenges-table.html:56
+#: src/components/Outcomes.astro
 msgid "Learning outcomes"
 msgstr ""
 
-#: templates/topics/lesson.html:48
-#: templates/topics/programming-challenge.html:65
-#: templates/topics/programming-challenges-table.html:58
+#: src/components/Outcomes.astro
 msgid "Students will be able to:"
 msgstr ""
 
-#: templates/topics/lesson.html:91
-msgid "Classroom resources"
+#: src/components/at-a-distance/ControlsHelp.astro
+msgid "Press the arrow keys <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> to control the slideshow."
 msgstr ""
 
-#: templates/topics/lesson.html:101 templates/topics/lessons-table.html:14
-msgid "Programming challenges"
+#: src/components/at-a-distance/ControlsHelp.astro
+msgid "Press <kbd>S</kbd> to open the speaker/presenter window."
 msgstr ""
 
-#: templates/topics/lesson.html:104
-msgid "View related programming challenges"
+#: src/components/at-a-distance/ControlsHelp.astro
+msgid "Press <kbd>F</kbd> to enter full screen, and <kbd>Esc</kbd> to exit full screen."
 msgstr ""
 
-#: templates/topics/lesson.html:124
-#: templates/topics/unit-plan-description.html:52
-msgid "Computational Thinking"
+#: src/components/at-a-distance/ControlsHelp.astro
+msgid "Press <kbd>B</kbd> to blank the screen."
 msgstr ""
 
-#: templates/topics/programming-challenge-language-solution.html:10
+#: src/components/at-a-distance/Suitability.astro
+#: src/lib/lessons.ts
+msgid "Teaching students"
+msgstr ""
+
+#: src/components/at-a-distance/Suitability.astro
+#: src/lib/lessons.ts
+msgid "Teaching educators"
+msgstr ""
+
+#: src/components/verto/Embed.astro
+msgid "Scratch project"
+msgstr ""
+
+#: src/components/verto/Embed.astro
+msgid "Embedded content"
+msgstr ""
+
+#: src/components/verto/Video.astro
+msgid "Video"
+msgstr ""
+
+#: src/layouts/Page.astro
 #, python-format
-msgid "%(name)s solution"
+msgid "<h4>Sorry! This item is not yet available in %(language)s.</h4> <p>This item is available in the following languages:</p>"
 msgstr ""
 
-#: templates/topics/programming-challenge-language-solution.html:27
-msgid "solution"
+#: src/lib/at-a-distance.ts
+msgid "Suitable"
 msgstr ""
 
-#: templates/topics/programming-challenge-language-solution.html:39
-msgid ""
-"<strong>Heads Up!</strong> If you are ready to compare your programming to "
-"ours or are wanting to have a look at how we solved it, click 'View "
-"solution' below to view at least one way to write this program."
+#: src/lib/at-a-distance.ts
+msgid "Not suitable"
 msgstr ""
 
-#: templates/topics/programming-challenge-language-solution.html:46
-msgid "View solution"
+#: src/lib/at-a-distance.ts
+msgid "Not recommended"
 msgstr ""
 
-#: templates/topics/programming-challenge-language-solution.html:50
-msgid "This is just one of many possible solutions:"
+#: src/lib/at-a-distance.ts
+#: src/pages/[locale]/at-a-distance/index.astro
+msgid "CS Unplugged at a distance"
 msgstr ""
 
-#: templates/topics/programming-challenge-language-solution.html:57
-msgid "Back to programming challenge"
+#: src/lib/at-home.ts
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/index.astro
+#: src/pages/[locale]/topics/[topic]/[lesson]/programming.astro
+msgid "Challenge "
 msgstr ""
 
-#: templates/topics/programming-challenge-language-solution.html:68
-#: templates/topics/programming-challenge.html:154
-msgid "Extra Challenge"
+#: src/lib/lessons.ts
+msgid "In the classroom"
 msgstr ""
 
-#: templates/topics/programming-challenge-lesson-list.html:9
-#: templates/topics/programming-challenge-lesson-list.html:19
-#, python-format
-msgid "%(name)s programming challenges"
+#: src/lib/lessons.ts
+#: src/pages/[locale]/at-home/[activity]/challenges.astro
+#: src/pages/[locale]/at-home/[activity]/index.astro
+#: src/pages/[locale]/index.astro
+#: src/site-config.ts
+msgid "At home"
 msgstr ""
 
-#: templates/topics/programming-challenge-lesson-list.html:30
-msgid "Check to show all detailed content"
+#: src/lib/lessons.ts
+#: src/pages/[locale]/at-a-distance/[lesson]/index.astro
+#: src/pages/[locale]/at-a-distance/delivery-guide.astro
+#: src/site-config.ts
+msgid "At a distance"
 msgstr ""
 
-#: templates/topics/programming-challenge.html:38
-msgid "This programming challenge is linked to the following lessons:"
-msgstr ""
-
-#: templates/topics/programming-challenge.html:44
-#, python-format
-msgid "Challenge %(set_num)s.%(chal_num)s for %(name)s"
-msgstr ""
-
-#: templates/topics/programming-challenge.html:47
+#: src/lib/lessons.ts
 #, python-format
 msgid "%(lower)s to %(upper)s"
 msgstr ""
 
-#: templates/topics/programming-challenge.html:84
-#: templates/topics/programming-challenges-table.html:16
+#: src/lib/lessons.ts
+#, python-format
+msgid "%(minutes)s minutes"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/[lesson]/index.astro
+#: src/pages/[locale]/at-a-distance/[lesson]/slides.astro
+msgid "Supporting Resources"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/[lesson]/index.astro
+msgid "Open slides in presentation mode"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/[lesson]/index.astro
+msgid "Download speaker notes as PDF"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/[lesson]/index.astro
+msgid "Download slides as PDF"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/[lesson]/index.astro
+msgid "(not recommended - no interactive elements)"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/[lesson]/index.astro
+msgid "Preview slides with notes"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/[lesson]/index.astro
+msgid "We recommend previewing these slides on a larger screen to view the slides and speaker notes easily."
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/[lesson]/index.astro
+#, python-format
+msgid "%(title)s: slides with notes"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/[lesson]/slides.astro
+msgid "Presentation controls"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/[lesson]/slides.astro
+msgid "Click here to close (or push any key)"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/[lesson]/slides.astro
+msgid "CS Unplugged at a distance logo"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/[lesson]/slides.astro
+msgid "Here are some supporting resources for you. I'll paste these links in the chat."
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/delivery-guide.astro
+#: src/pages/[locale]/at-home/[activity]/index.astro
+msgid "Table of contents"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/index.astro
+msgid "Teach CS Unplugged online"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/index.astro
+msgid "CS Unplugged at a distance is a series of short lessons adapted from CS Unplugged activities that are suitable for teaching online to students, or for training educators."
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/index.astro
+#, python-format
+msgid "CS Unplugged is <a href=\"%(url)s\">always better in person</a>! But if you find yourself having to facilitate online, this content is adapted to support this."
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/index.astro
+msgid "Start here"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/index.astro
+msgid "Introduction"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/index.astro
+msgid "How to deliver CS Unplugged at a distance"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/index.astro
+#: src/pages/[locale]/topics/[topic]/index.astro
+msgid "Lessons"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/speaker-notes.astro
+msgid "Speaker Notes"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/speaker-notes.astro
+msgid "Loading speaker view..."
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/speaker-notes.astro
+msgid "Current"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/speaker-notes.astro
+msgid "Upcoming"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/speaker-notes.astro
+msgid "Elapsed Time"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/speaker-notes.astro
+msgid "Click to Reset"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/speaker-notes.astro
+msgid "Current Time"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/speaker-notes.astro
+msgid "Layout"
+msgstr ""
+
+#: src/pages/[locale]/at-a-distance/speaker-notes.astro
+msgid "Notes"
+msgstr ""
+
+#: src/pages/[locale]/at-home/[activity]/challenges.astro
+#: src/pages/[locale]/at-home/[activity]/index.astro
+#: src/pages/[locale]/at-home/index.astro
+msgid "Arnold's Challenges"
+msgstr ""
+
+#: src/pages/[locale]/at-home/[activity]/challenges.astro
+msgid "Challenges"
+msgstr ""
+
+#: src/pages/[locale]/at-home/[activity]/challenges.astro
+msgid "Your answer"
+msgstr ""
+
+#: src/pages/[locale]/at-home/[activity]/challenges.astro
+msgid "Enter your answer here"
+msgstr ""
+
+#: src/pages/[locale]/at-home/[activity]/challenges.astro
+msgid "Submit answer"
+msgstr ""
+
+#: src/pages/[locale]/at-home/[activity]/challenges.astro
+msgid "Your browser needs JavaScript on to check your answers."
+msgstr ""
+
+#: src/pages/[locale]/at-home/[activity]/index.astro
+msgid "Activity steps"
+msgstr ""
+
+#: src/pages/[locale]/at-home/[activity]/index.astro
+msgid "Inside the computer"
+msgstr ""
+
+#: src/pages/[locale]/at-home/[activity]/index.astro
+msgid "Project"
+msgstr ""
+
+#: src/pages/[locale]/at-home/[activity]/index.astro
+msgid "Arnold's challenges"
+msgstr ""
+
+#: src/pages/[locale]/at-home/[activity]/index.astro
+msgid "More information"
+msgstr ""
+
+#: src/pages/[locale]/at-home/[activity]/index.astro
+msgid "At home activity"
+msgstr ""
+
+#: src/pages/[locale]/at-home/[activity]/index.astro
+#, python-format
+msgid "Step %(number)s"
+msgstr ""
+
+#: src/pages/[locale]/at-home/[activity]/index.astro
+msgid "Click here to view Arnold's challenges:"
+msgstr ""
+
+#: src/pages/[locale]/at-home/index.astro
+msgid "CS Unplugged at home"
+msgstr ""
+
+#: src/pages/[locale]/at-home/index.astro
+msgid "Try something different away from the screen"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "New!"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "Adapted CS Unplugged lessons for teaching students and educators online"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "What is Computer Science?"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "How do I teach CS Unplugged?"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "For educators"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+#: src/pages/[locale]/resources/[resource]/generate.astro
+#: src/pages/[locale]/resources/[resource]/index.astro
+#: src/pages/[locale]/resources/index.astro
+#: src/pages/[locale]/topics/[topic]/[lesson]/index.astro
+#: src/site-config.ts
+msgid "Printables"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+#: src/pages/[locale]/topics/[topic]/index.astro
+#: src/pages/[locale]/topics/curriculum-integrations.astro
+msgid "Curriculum Integrations"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "For remote educators"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "Distance lessons"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "MOOC (Online Course)"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "For students"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/index.astro
+#: src/pages/[locale]/plugging-it-in/index.astro
+#: src/pages/[locale]/topics/[topic]/[lesson]/programming.astro
+#: src/site-config.ts
+msgid "Plugging it in"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "Activities"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "The original activities are still available at"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
+msgid "Classic CS Unplugged"
+msgstr ""
+
+#: src/pages/[locale]/moocs/index.astro
+msgid "Online course"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+#, python-format
+msgid "Challenge %(set_num)s.%(chal_num)s: %(level)s"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+#, python-format
+msgid "Try it in %(name)s"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+#: src/pages/[locale]/topics/[topic]/programming/[challenge]/index.astro
+msgid "Hints"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+msgid "Programming Reminders"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+msgid "Enter your code in the editor below"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+msgid "Build your program from the blocks below"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+msgid "Test code"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+#: src/pages/[locale]/resources/[resource]/index.astro
+msgid "Download"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+msgid "Testing your code needs JavaScript, because Python runs in your browser."
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+msgid "Results"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+msgid "This challenge has no automatic tests."
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+msgid "Input"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+msgid "Expected output"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+msgid "Received output"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+msgid "Status"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+msgid "Not yet run"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+#, python-format
+msgid "Each test may run for %(seconds)s seconds. Your code runs in your browser and stays on this device."
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+msgid "Challenges in this lesson"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+msgid "Previous Challenge"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+#, python-format
+msgid "Challenge %(number)s of %(total)s"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/[challenge]/[language].astro
+msgid "Next Challenge"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/index.astro
+msgid "Programming challenges for the unplugged lesson"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/index.astro
+#: src/pages/[locale]/topics/[topic]/[lesson]/programming.astro
+msgid "Number"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/index.astro
+msgid "Try it in"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/[topic]/[lesson]/index.astro
+#: src/pages/[locale]/topics/[topic]/[lesson]/programming.astro
+msgid "Level"
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/index.astro
+msgid "Programming challenges that follow on from the unplugged lessons. Your code runs in your own browser; nothing is sent anywhere."
+msgstr ""
+
+#: src/pages/[locale]/plugging-it-in/index.astro
+#: src/pages/[locale]/topics/[topic]/index.astro
+#, python-format
+msgid "%(number)s challenges"
+msgstr ""
+
+#: src/pages/[locale]/resources/[resource]/generate.astro
+#, python-format
+msgid "Your download should start in a moment. If it does not, <a href=\"%(url)s\">choose a version of this printable</a>."
+msgstr ""
+
+#: src/pages/[locale]/resources/[resource]/index.astro
+msgid "Printable"
+msgstr ""
+
+#: src/pages/[locale]/resources/[resource]/index.astro
+#, python-format
+msgid "Preview of %(name)s"
+msgstr ""
+
+#: src/pages/[locale]/resources/[resource]/index.astro
+msgid "Options"
+msgstr ""
+
+#: src/pages/[locale]/resources/[resource]/index.astro
+msgid "PDF"
+msgstr ""
+
+#: src/pages/[locale]/resources/index.astro
+msgid "Cards and worksheets to print for the unplugged lessons."
+msgstr ""
+
+#: src/pages/[locale]/search.astro
+#: src/site-config.ts
+msgid "Search"
+msgstr ""
+
+#: src/pages/[locale]/search.astro
+msgid "Search lessons, challenges and printables"
+msgstr ""
+
+#: src/pages/[locale]/search.astro
+msgid "Search needs JavaScript."
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/[lesson]/index.astro
+#: src/pages/[locale]/topics/[topic]/index.astro
+msgid "Lesson"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/[lesson]/index.astro
+#, python-format
+msgid "Lesson %(number)s for ages %(lower)s to %(upper)s"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/[lesson]/index.astro
+msgid "Classroom resources"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/[lesson]/index.astro
+msgid "View related programming challenges"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/[lesson]/index.astro
+#: src/pages/[locale]/topics/[topic]/index.astro
+msgid "Computational Thinking"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/[lesson]/programming.astro
+msgid "Programming challenges"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/[lesson]/programming.astro
+msgid "Programming challenges for"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/[lesson]/programming.astro
+msgid "Students can write and test their programs in the browser in"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/[lesson]/programming.astro
+#: src/pages/[locale]/topics/[topic]/programming/[challenge]/index.astro
 msgid "Languages"
 msgstr ""
 
-#: templates/topics/programming-challenge.html:112
+#: src/pages/[locale]/topics/[topic]/index.astro
+#: src/pages/[locale]/topics/[topic]/whats-it-all-about.astro
+msgid "What's it all about?"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/index.astro
+#, python-format
+msgid "Ages %(min_age)s to %(max_age)s"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/index.astro
+msgid "Programming"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/index.astro
+msgid "Other resources for this topic"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/integrations/[integration].astro
+msgid "Curriculum Integration"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/integrations/[integration].astro
+msgid "Prerequisite lessons:"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/other-resources.astro
+msgid "Other resources"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/programming/[challenge]/[solution].astro
+#, python-format
+msgid "%(name)s solution"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/programming/[challenge]/[solution].astro
+msgid "A solution to"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/programming/[challenge]/index.astro
+msgid "Programming Challenge"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/programming/[challenge]/index.astro
+msgid "Challenge Level:"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/programming/[challenge]/index.astro
+msgid "This programming challenge is linked to:"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/programming/[challenge]/index.astro
+#, python-format
+msgid "Challenge %(set_num)s.%(chal_num)s for %(name)s"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/programming/[challenge]/index.astro
+msgid "Extra Challenge"
+msgstr ""
+
+#: src/pages/[locale]/topics/[topic]/programming/[challenge]/index.astro
 msgid "Try this challenge out in Plugging it in!"
 msgstr ""
 
-#: templates/topics/programming-challenge.html:118
+#: src/pages/[locale]/topics/[topic]/programming/[challenge]/index.astro
 msgid "What it should look like"
 msgstr ""
 
-#: templates/topics/programming-challenge.html:138
-#, python-format
-msgid ""
-"\n"
-"                Show %(name)s solution\n"
-"              "
-msgstr ""
-
-#: templates/topics/programming-challenges-table.html:39
-msgid "Show more details"
-msgstr ""
-
-#: templates/topics/programming-challenges-table.html:73
-msgid "Challenge Solutions"
-msgstr ""
-
-#: templates/topics/programming-challenges-table.html:78
+#: src/pages/[locale]/topics/[topic]/programming/[challenge]/index.astro
 #, python-format
 msgid "Show %(name)s solution"
 msgstr ""
 
-#: templates/topics/topic-other-resources.html:9
+#: src/pages/[locale]/topics/curriculum-integrations.astro
+msgid "Activity"
+msgstr ""
+
+#: src/pages/[locale]/topics/glossary.astro
+msgid "Glossary"
+msgstr ""
+
+#: src/pages/[locale]/topics/glossary.astro
 #, python-format
-msgid "%(topic.name)s other resources"
+msgid "The following glossary terms are not yet available in %(language)s. Sorry about that!"
 msgstr ""
 
-#: templates/topics/topic-other-resources.html:25
-msgid "Other resources"
-msgstr ""
-
-#: templates/topics/topic-other-resources.html:30
-msgid ""
-"Sorry! We couldn't find any information on other resources for this topic."
-msgstr ""
-
-#: templates/topics/topic-other-resources.html:33
-msgid "Return to the topic"
-msgstr ""
-
-#: templates/topics/topic.html:33
-msgid "Unit Plans"
-msgstr ""
-
-#: templates/topics/topic.html:56
+#: src/pages/[locale]/topics/index.astro
 msgid "lessons"
 msgstr ""
 
-#: templates/topics/topic.html:71
-msgid "Looking for more?"
+#: src/pages/[locale]/topics/index.astro
+#, python-format
+msgid "See also the <a href=\"%(integrations)s\">curriculum integrations</a> for every topic, and the <a href=\"%(glossary)s\">glossary</a>."
 msgstr ""
 
-#: templates/topics/topic.html:74
-msgid "Click here for other resources"
+#: src/site-config.ts
+msgid "Search results"
 msgstr ""
 
-#: templates/topics/unit-plan-description.html:8
-msgid "Description"
+#: src/site-config.ts
+msgid "Skip to main content"
 msgstr ""
 
-#: templates/topics/unit-plan-description.html:19
-#: templates/topics/unit-plan.html:18
-msgid "Unit plan:"
+#: src/site-config.ts
+msgid "Menu"
 msgstr ""
 
-#: templates/topics/unit-plan.html:29
-msgid "What's it all about?"
+#: src/site-config.ts
+msgid "Switch to dark theme"
 msgstr ""
 
-#: templates/topics/unit-plan.html:35
-msgid "Read the full unit plan description"
+#: src/site-config.ts
+msgid "Switch to light theme"
 msgstr ""
 
-#: templates/topics/unit-plan.html:43
-msgid "Lessons"
+#: src/site-config.ts
+msgid "Contact Us"
 msgstr ""
 
-#: topics/models.py:31
+#: src/site-config.ts
+msgid "People"
+msgstr ""
+
+#: src/site-config.ts
+msgid "Principles"
+msgstr ""
+
+#: src/site-config.ts
+msgid "Online courses"
+msgstr ""
+
+#: src/site-config.ts
+msgid "CS Unplugged is a project by the <a href=\"https://www.canterbury.ac.nz/\">University of Canterbury</a> Computer Science Education Research Group."
+msgstr ""
+
+#: src/lib/client-strings.ts
+msgid "Type of content"
+msgstr ""
+
+#: src/lib/client-strings.ts
+msgid "Lesson format"
+msgstr ""
+
+#: src/lib/client-strings.ts
+msgid "Suitable for"
+msgstr ""
+
+#: src/lib/client-strings.ts
 msgid "Curriculum Area"
 msgstr ""
 
-#: topics/models.py:65
-msgid "Learning Outcome"
+#: src/lib/client-strings.ts
+msgid "The search index is not available."
 msgstr ""
 
-#: topics/models.py:92
-msgid "Classroom Resource"
+#: src/lib/client-strings.ts
+#, python-format
+msgid "%(count)s result"
 msgstr ""
 
-#: topics/models.py:141
-msgid "Unit Plan"
+#: src/lib/client-strings.ts
+#, python-format
+msgid "%(count)s results"
 msgstr ""
 
-#: topics/models.py:142 topics/models.py:197 topics/models.py:489
-msgid "Return to topic"
+#: src/lib/client-strings.ts
+msgid "Started"
 msgstr ""
 
-#: topics/models.py:196
-msgid "Programming Challenge"
+#: src/lib/client-strings.ts
+msgid "Correct"
 msgstr ""
 
-#: topics/models.py:289
-msgid "Return to programming challenge"
+#: src/lib/client-strings.ts
+msgid "Incorrect"
 msgstr ""
 
-#: topics/models.py:351
-msgid "Return to unit plan"
+#: src/lib/client-strings.ts
+msgid "Not started"
 msgstr ""
 
-#: topics/models.py:488
-msgid "Curriculum Integration"
+#: src/lib/client-strings.ts
+msgid "Running your code…"
+msgstr ""
+
+#: src/lib/client-strings.ts
+msgid "All tests passed."
+msgstr ""
+
+#: src/lib/client-strings.ts
+msgid "Some tests did not pass."
+msgstr ""
+
+#: src/lib/client-strings.ts
+msgid "Loading Python…"
+msgstr ""
+
+#: src/lib/client-strings.ts
+msgid "Python is ready."
+msgstr ""
+
+#: src/lib/client-strings.ts
+msgid "Python could not be loaded. Check your connection and reload the page."
+msgstr ""
+
+#: src/lib/client-strings.ts
+msgid "Correct! Great work!"
+msgstr ""
+
+#: src/lib/client-strings.ts
+msgid "Sorry, that is incorrect."
+msgstr ""
+
+#: src/lib/client-strings.ts
+msgid "Please enter an answer."
+msgstr ""
+
+#: src/data/resources.json
+msgid "Paper Size"
+msgstr ""
+
+#: src/data/resources.json
+msgid "A4"
+msgstr ""
+
+#: src/data/resources.json
+msgid "US Letter"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Barcode length"
+msgstr ""
+
+#: src/data/resources.json
+msgid "12 digits"
+msgstr ""
+
+#: src/data/resources.json
+msgid "13 digits"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Black on Card Back"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Yes - Uses a lot of black ink, but conveys clearer card state. Print double sided."
+msgstr ""
+
+#: src/data/resources.json
+msgid "No - Print single sided."
+msgstr ""
+
+#: src/data/resources.json
+msgid "Display Numbers"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Yes"
+msgstr ""
+
+#: src/data/resources.json
+msgid "No"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Display Dot Counts"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Number of Bits"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Four (1 to 8)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Eight (1 to 128)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Twelve (1 to 2048)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Worksheet Version"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Student"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Teacher (solutions)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Five (1 to 16)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Six (1 to 32)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Value Representation"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Binary (0 or 1)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Lightbulb (off or on)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Modulo"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Blank"
+msgstr ""
+
+#: src/data/resources.json
+msgid "2"
+msgstr ""
+
+#: src/data/resources.json
+msgid "10"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Numbers Unsorted/Sorted"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Sorted Numbers"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Unsorted Numbers"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Prefill with Numbers"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Easy Numbers (2 digits)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Medium Numbers (3 digits)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Hard Numbers (4 digits)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "None (Blank)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Card back colour"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Black"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Blue"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Green"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Purple"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Red"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Piano key labels"
+msgstr ""
+
+#: src/data/resources.json
+msgid "C, D, E, F, G, A, B"
+msgstr ""
+
+#: src/data/resources.json
+msgid "C, D, E, F, G, A, H"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Do, Re, Mi, Fa, So, La, Ti"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Do, Re, Mi, Fa, Sol, La, Si"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Image"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Star - 1 page"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Teacup - 1 page"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Cat - 1 page"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Fish - 6 pages"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Kauri tree - 6 pages"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Butterfly - 6 pages"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Hot air balloon - 8 pages"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Boat - 9 pages"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Parrots - 32 pages"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Colouring type"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Black and White (2 possible binary values)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Black and White (2 possible binary values) in Run Length Encoding"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Greyscale (4 possible binary values)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Colour (8 possible binary values)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Worksheet Type"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Student Worksheet - Kid Fax"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Student Worksheet - Create your own"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Student Worksheet - Create your own in colour"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Teacher Worksheet"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Include teacher guide sheet"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Range of numbers"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Number of cards (15 or 31)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "1 to 99"
+msgstr ""
+
+#: src/data/resources.json
+msgid "1 to 999"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Number of cards"
+msgstr ""
+
+#: src/data/resources.json
+msgid "15"
+msgstr ""
+
+#: src/data/resources.json
+msgid "31"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Easy Numbers (1 digits)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Medium Numbers (2 digits)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Hard Numbers (3 digits)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "None (Blank - Useful as template)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Card Type"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Small numbers (1 to 10)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Large numbers (7 digit numbers)"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Letters"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Words"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Fractions"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Butterfly life cycle"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Little Red Riding Hood"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Kauri tree"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Train track shape"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Circular"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Twisted"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Printable type"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Student map"
+msgstr ""
+
+#: src/data/resources.json
+msgid "Island posters"
 msgstr ""

@@ -10,32 +10,35 @@ import {
   activityPaths,
   atHomeUrl,
 } from "../../../../lib/at-home";
-import type { Locale } from "../../../../lib/content";
+import { fallbackLang, type Locale } from "../../../../lib/content";
 import { image } from "../../../../lib/images";
 import { findLesson } from "../../../../lib/lessons";
 import { heroes } from "../../../../lib/heroes";
+import { translator } from "../../../../lib/i18n";
 
 export const getStaticPaths = activityPaths;
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 const { activity } = Astro.props as { activity: Activity };
 const { sections } = activity;
 const doc = (file: string) => activityDoc(activity.slug, file);
+const stepsLang = fallbackLang(locale, doc("activity-steps"));
 
 const contents = [
-  { id: "activity-steps", text: "Activity steps" },
+  { id: "activity-steps", text: _("Activity steps") },
   sections["inside-the-computer"] && {
     id: "inside-the-computer",
-    text: "Inside the computer",
+    text: _("Inside the computer"),
   },
-  sections.project && { id: "project", text: "Project" },
+  sections.project && { id: "project", text: _("Project") },
   activity.challenges.length > 0 && {
     id: "challenges",
-    text: "Arnold's challenges",
+    text: _("Arnold's challenges"),
   },
   sections["more-information"] && {
     id: "more-information",
-    text: "More information",
+    text: _("More information"),
   },
 ].filter((entry) => entry !== false);
 ---
@@ -44,13 +47,14 @@ const contents = [
   {locale}
   title={activity.title}
   hero={heroes.atHome(activity.slug)}
-  kind="At home activity"
-  breadcrumbs={[{ text: "At home", href: atHomeUrl(locale) }]}
+  text={`at-home/${activity.slug}/introduction`}
+  kind={_("At home activity")}
+  breadcrumbs={[{ text: _("At home"), href: atHomeUrl(locale) }]}
 >
-  <LessonMeta lesson={findLesson(locale, "at-home", activity.slug)} />
+  <LessonMeta {locale} lesson={findLesson(locale, "at-home", activity.slug)} />
 
   <nav class="contents" aria-labelledby="contents-heading" data-pagefind-ignore>
-    <h2 id="contents-heading">Table of contents</h2>
+    <h2 id="contents-heading">{_("Table of contents")}</h2>
     <ul>
       {contents.map((entry) => (
         <li>
@@ -62,18 +66,25 @@ const contents = [
 
   <Doc {locale} file={doc("introduction")} />
 
-  <h2 id="activity-steps">Activity steps</h2>
+  <h2 id="activity-steps">{_("Activity steps")}</h2>
   <ol class="steps">
     {activity.steps.map((step, index) => (
       <li class="step">
-        <h3>Step {index + 1}</h3>
+        <h3>{_("Step %(number)s", { number: index + 1 })}</h3>
         <Image
           src={image(step.image)}
           alt={step.imageDescription}
+          lang={stepsLang}
           class="step__image"
         />
-        {step.says && <blockquote class="speech-bubble" set:html={step.says} />}
-        {step.commentary && <p set:html={step.commentary} />}
+        {step.says && (
+          <blockquote
+            class="speech-bubble"
+            lang={stepsLang}
+            set:html={step.says}
+          />
+        )}
+        {step.commentary && <p lang={stepsLang} set:html={step.commentary} />}
       </li>
     ))}
   </ol>
@@ -83,25 +94,25 @@ const contents = [
 
   {sections["inside-the-computer"] && (
     <>
-      <h2 id="inside-the-computer">Inside the computer</h2>
+      <h2 id="inside-the-computer">{_("Inside the computer")}</h2>
       <Doc {locale} file={doc("inside-the-computer")} />
     </>
   )}
 
   {sections.project && (
     <>
-      <h2 id="project">Project</h2>
+      <h2 id="project">{_("Project")}</h2>
       <Doc {locale} file={doc("project")} />
     </>
   )}
 
   {activity.challenges.length > 0 && (
     <>
-      <h2 id="challenges">Arnold's challenges</h2>
-      <p>Click here to view Arnold's challenges:</p>
+      <h2 id="challenges">{_("Arnold's challenges")}</h2>
+      <p>{_("Click here to view Arnold's challenges:")}</p>
       <p>
         <a class="button" href={activityChallengesUrl(locale, activity.slug)}>
-          Arnold's Challenges
+          {_("Arnold's Challenges")}
         </a>
       </p>
     </>
@@ -109,7 +120,7 @@ const contents = [
 
   {sections["more-information"] && (
     <>
-      <h2 id="more-information">More information</h2>
+      <h2 id="more-information">{_("More information")}</h2>
       <Doc {locale} file={doc("more-information")} />
     </>
   )}

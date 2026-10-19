@@ -12,6 +12,12 @@ content, runner, printables and deploy fit together; read it first.
   not rename a route without adding a redirect to `public/_redirects`
 - `src/content/` is ported content, excluded from the formatter. Keep its
   layout (structure YAML beside per-locale text) so the Crowdin mapping holds
+- Interface text goes through `t()`/`translator()` from `src/lib/i18n.ts`,
+  keyed by upstream's msgid where upstream had the string (README,
+  "Translations"); never hardcode English in a template. After adding or
+  changing a string, run `pnpm run i18n:extract`
+- Don't run `port:translations` once Crowdin syncs with this repo: Crowdin owns
+  the locale directories
 - `getStaticPaths` is hoisted out of the page's frontmatter, so it cannot see
   constants declared there; put path helpers in `src/lib/paths.ts`
 - Verify UI changes with `agent-browser` against `pnpm run preview`

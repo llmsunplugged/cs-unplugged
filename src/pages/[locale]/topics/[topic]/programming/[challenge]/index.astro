@@ -16,6 +16,7 @@ import {
 } from "../../../../../../lib/paths";
 import { editorUrl, lessonUrl, solutionUrl } from "../../../../../../lib/urls";
 import { heroes } from "../../../../../../lib/heroes";
+import { translator } from "../../../../../../lib/i18n";
 
 export const getStaticPaths = () =>
   topicPaths().flatMap(({ params, props: { topic } }) =>
@@ -26,6 +27,7 @@ export const getStaticPaths = () =>
   );
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 const { topic, challenge } = Astro.props as {
   topic: Topic;
   challenge: Challenge;
@@ -38,33 +40,40 @@ const lessons = lessonsOf(topic, challenge);
   {locale}
   title={challenge.title}
   hero={heroes.topic(topic.slug)}
-  kind="Programming challenge"
+  text={`${topic.slug}/programming-challenges/${challenge.slug}/${challenge.slug}`}
+  kind={_("Programming challenge")}
   breadcrumbs={topicCrumbs(locale, topic)}
 >
   <p data-pagefind-ignore>
-    <span class="difficulty">Challenge level: {challenge.difficulty.name}</span>
+    <span class="difficulty">
+      {_("Challenge level:")} {challenge.difficulty.name}
+    </span>
   </p>
   {lessons.length > 0 && (
     <p data-pagefind-ignore>
-      This programming challenge is linked to:{" "}
+      {_("This programming challenge is linked to:")}{" "}
       {lessons.map((lesson) => (
         <a href={lessonUrl(locale, lesson)}>
-          Challenge {challenge.set}.{challenge.number} for {lesson.title}
+          {_("Challenge %(set_num)s.%(chal_num)s for %(name)s", {
+            set_num: challenge.set,
+            chal_num: challenge.number,
+            name: lesson.title,
+          })}
         </a>
       ))}
     </p>
   )}
-  <Outcomes outcomes={challenge.outcomes} />
+  <Outcomes {locale} outcomes={challenge.outcomes} />
   <Doc {locale} file={`${dir}/${challenge.slug}`} />
   <Doc {locale} file={`${dir}/testing-examples`} />
   {challenge.hasExtraChallenge && (
     <>
-      <h2>Extra challenge</h2>
+      <h2>{_("Extra challenge")}</h2>
       <Doc {locale} file={`${dir}/extra-challenge`} />
     </>
   )}
 
-  <h2>Languages</h2>
+  <h2>{_("Languages")}</h2>
   {challenge.languages.map((language) => (
     <details class="panel">
       <summary>
@@ -75,16 +84,16 @@ const lessons = lessonsOf(topic, challenge);
           lessons[0] && (
             <p>
               <a href={editorUrl(locale, lessons[0], challenge, language.slug)}>
-                Try this challenge out in Plugging it in
+                {_("Try this challenge out in Plugging it in")}
               </a>
             </p>
           )}
-        <h3>What it should look like</h3>
+        <h3>{_("What it should look like")}</h3>
         <Doc {locale} file={`${dir}/${language.slug}-expected`} />
         {docId(locale, `${dir}/${language.slug}-hints`) && (
           <details class="panel panel--help">
             <summary>
-              <strong>Hints</strong>
+              <strong>{_("Hints")}</strong>
             </summary>
             <div class="panel__body">
               <Doc {locale} file={`${dir}/${language.slug}-hints`} />
@@ -94,7 +103,7 @@ const lessons = lessonsOf(topic, challenge);
         {docId(locale, `${dir}/${language.slug}-solution`) && (
           <p>
             <a href={solutionUrl(locale, challenge, language.slug)}>
-              Show {language.name} solution
+              {_("Show %(name)s solution", { name: language.name })}
             </a>
           </p>
         )}

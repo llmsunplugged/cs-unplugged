@@ -14,17 +14,22 @@ import {
 } from "./at-a-distance";
 import { type Activity, activityUrl, getActivities } from "./at-home";
 import { type CurriculumArea, getTopics, type Lesson, type Locale } from "./content";
+import { t } from "./i18n";
+import { msg } from "./msgids";
 import { lessonUrl, topicUrl } from "./urls";
 
 export const FORMATS = {
-  classroom: "In the classroom",
-  "at-home": "At home",
-  "at-a-distance": "At a distance",
+  classroom: msg("In the classroom"),
+  "at-home": msg("At home"),
+  "at-a-distance": msg("At a distance"),
 } as const;
 export type Format = keyof typeof FORMATS;
 
+export const formatLabel = (locale: Locale, format: Format) => t(locale, FORMATS[format]);
+
 export interface Audience {
-  name: "Teaching students" | "Teaching educators";
+  /** "Teaching students" or "Teaching educators", in the page's language. */
+  name: string;
   verdict: Suitability;
   /** The verdict in words: "Suitable", "Not recommended". */
   label: string;
@@ -81,7 +86,7 @@ function summarise(locale: Locale): LessonSummary[] {
   );
 
   const topic = (slug: string, lesson: string) => {
-    const found = topics.find((t) => t.slug === slug);
+    const found = topics.find((candidate) => candidate.slug === slug);
     if (!found) throw new Error(`lesson-metadata.yaml: ${lesson} names unknown topic ${slug}`);
     return { slug, title: found.title, href: topicUrl(locale, slug) };
   };
@@ -102,7 +107,7 @@ function summarise(locale: Locale): LessonSummary[] {
     return (slug: string) => {
       const entry = extra[section][slug]!;
       return {
-        topics: entry.topics.map((t) => topic(t, slug)),
+        topics: entry.topics.map((name) => topic(name, slug)),
         ages: entry.ages.map((group) => ages(group, slug)),
         duration: entry.duration,
         inferred: entry.inferred,
@@ -159,23 +164,23 @@ function summarise(locale: Locale): LessonSummary[] {
     href: distanceLessonUrl(locale, lesson),
     curriculumAreas: [],
     audiences: [
-      audience("Teaching students", lesson.students),
-      audience("Teaching educators", lesson.educators),
+      audience(locale, msg("Teaching students"), lesson.students),
+      audience(locale, msg("Teaching educators"), lesson.educators),
     ],
     ...distanceExtra(lesson.slug),
   });
 
   return [
-    ...topics.flatMap((t) => t.lessons.map(classroom)),
+    ...topics.flatMap((entry) => entry.lessons.map(classroom)),
     ...activities.map(atHome),
     ...distanceLessons.map(atADistance),
   ];
 }
 
-const audience = (name: Audience["name"], verdict: Suitability): Audience => ({
-  name,
+const audience = (locale: Locale, name: string, verdict: Suitability): Audience => ({
+  name: t(locale, name),
   verdict,
-  label: suitabilityLabel(verdict),
+  label: suitabilityLabel(locale, verdict),
 });
 
 const cache = new Map<Locale, LessonSummary[]>();
@@ -194,5 +199,7 @@ export function findLesson(locale: Locale, format: Format, slug: string, topic?:
   return lesson;
 }
 
-export const agesLabel = ({ min, max }: { min: number; max: number }) => `${min} to ${max}`;
-export const durationLabel = (minutes: number) => `${minutes} minutes`;
+export const agesLabel = (locale: Locale, { min, max }: { min: number; max: number }) =>
+  t(locale, "%(lower)s to %(upper)s", { lower: min, upper: max });
+export const durationLabel = (locale: Locale, minutes: number) =>
+  t(locale, "%(minutes)s minutes", { minutes });

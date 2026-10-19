@@ -5,6 +5,7 @@
 import { type AttemptStatus, loadAttempts, saveAttempt } from "../lib/attempts";
 import type { TestCase, Verdict } from "../lib/runner/check";
 import { runTestCases, warmUp } from "../lib/runner/client";
+import { ui } from "./ui";
 
 /** What either kind of editor gives the page. */
 export interface ProgramEditor {
@@ -28,16 +29,16 @@ const downloadButton = document.querySelector<HTMLButtonElement>("#download")!;
 const status = document.querySelector<HTMLElement>("#runner-status")!;
 
 const STATUS_LABELS: Record<AttemptStatus, string> = {
-  started: "Started",
-  passed: "Correct",
-  failed: "Incorrect",
+  started: ui("Started"),
+  passed: ui("Correct"),
+  failed: ui("Incorrect"),
 };
 
 function showAttempts() {
   const attempts = loadAttempts();
   for (const badge of document.querySelectorAll<HTMLElement>("[data-attempt]")) {
     const attempt = attempts[badge.dataset.attempt!]?.[data.language];
-    badge.textContent = attempt ? STATUS_LABELS[attempt.status] : "Not started";
+    badge.textContent = attempt ? STATUS_LABELS[attempt.status] : ui("Not started");
     badge.dataset.status = attempt?.status ?? "none";
   }
 }
@@ -70,13 +71,13 @@ function showVerdict(verdict: Verdict) {
 
 checkButton.addEventListener("click", async () => {
   checkButton.disabled = true;
-  status.textContent = "Running your code…";
+  status.textContent = ui("Running your code…");
   const verdicts = await runTestCases(editor.program(), data.testCases);
   verdicts.forEach(showVerdict);
   const passed = verdicts.every((verdict) => verdict.status === "Passed");
   clearTimeout(saveTimer);
   save(passed ? "passed" : "failed");
-  status.textContent = passed ? "All tests passed." : "Some tests did not pass.";
+  status.textContent = passed ? ui("All tests passed.") : ui("Some tests did not pass.");
   checkButton.disabled = false;
 });
 
@@ -89,12 +90,12 @@ downloadButton.addEventListener("click", () => {
 });
 
 // fetch Python while the learner reads the challenge
-status.textContent = "Loading Python…";
+status.textContent = ui("Loading Python…");
 checkButton.disabled = true;
 try {
   await warmUp();
-  status.textContent = "Python is ready.";
+  status.textContent = ui("Python is ready.");
   checkButton.disabled = false;
 } catch {
-  status.textContent = "Python could not be loaded. Check your connection and reload the page.";
+  status.textContent = ui("Python could not be loaded. Check your connection and reload the page.");
 }

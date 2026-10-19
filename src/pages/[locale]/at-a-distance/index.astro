@@ -13,40 +13,46 @@ import { image } from "../../../lib/images";
 import { localePaths } from "../../../lib/paths";
 import { url } from "../../../lib/urls";
 import { heroes } from "../../../lib/heroes";
+import { translator } from "../../../lib/i18n";
 
 export const getStaticPaths = localePaths;
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 const principles = url(locale, "principles");
 ---
 
 <Page
   {locale}
-  title="CS Unplugged at a distance"
+  title={_("CS Unplugged at a distance")}
   hero={heroes.section("at-a-distance")}
-  description="Teach CS Unplugged online"
+  text="at-a-distance/delivery-guide"
+  description={_("Teach CS Unplugged online")}
 >
   <div class="distance-lead">
     <Image src={image("img/at_a_distance/teaching-online.png")} alt="" />
     <div>
       <p>
-        CS Unplugged at a distance is a series of short lessons adapted from CS
-        Unplugged activities that are suitable for teaching online to students,
-        or for training educators.
+        {_(
+          "CS Unplugged at a distance is a series of short lessons adapted from CS Unplugged activities that are suitable for teaching online to students, or for training educators.",
+        )}
       </p>
       <Callout type="warning">
-        CS Unplugged is <a href={principles}>always better in person</a>! But if
-        you find yourself having to facilitate online, this content is adapted
-        to support this.
+        <Fragment
+          set:html={_(
+            'CS Unplugged is <a href="%(url)s">always better in person</a>! But if you find yourself having to facilitate online, this content is adapted to support this.',
+            { url: principles },
+          )}
+        />
       </Callout>
     </div>
   </div>
 
-  <h2>Start here</h2>
+  <h2>{_("Start here")}</h2>
   <a class="distance-item" href={distanceUrl(locale, "delivery-guide")}>
     <span class="distance-item__title">
-      <small>Introduction</small>
-      How to deliver CS Unplugged at a distance
+      <small>{_("Introduction")}</small>
+      {_("How to deliver CS Unplugged at a distance")}
     </span>
     <Image
       src={image("img/at_a_distance/computer-thumbs-up.png")}
@@ -55,7 +61,7 @@ const principles = url(locale, "principles");
     />
   </a>
 
-  <h2>Lessons</h2>
+  <h2>{_("Lessons")}</h2>
   <ul class="distance-lessons">
     {getDistanceLessons(locale).map((lesson) => (
       <li class="distance-item">
@@ -65,7 +71,7 @@ const principles = url(locale, "principles");
         <h3 class="distance-item__title">
           <a href={distanceLessonUrl(locale, lesson)}>{lesson.title}</a>
         </h3>
-        <Suitability {lesson} />
+        <Suitability {locale} {lesson} />
       </li>
     ))}
   </ul>

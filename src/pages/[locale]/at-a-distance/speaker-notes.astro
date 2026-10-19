@@ -8,49 +8,51 @@ import ControlsHelp from "../../../components/at-a-distance/ControlsHelp.astro";
 import Deck from "../../../layouts/Deck.astro";
 import type { Locale } from "../../../lib/content";
 import { localePaths } from "../../../lib/paths";
+import { translator } from "../../../lib/i18n";
 
 export const getStaticPaths = localePaths;
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 ---
 
-<Deck {locale} title="Speaker Notes">
+<Deck {locale} title={_("Speaker Notes")}>
   <main>
-    <div id="connection-status">Loading speaker view...</div>
+    <div id="connection-status">{_("Loading speaker view...")}</div>
 
     <div id="current-slide">
-      <span class="overlay-element label">Current</span>
+      <span class="overlay-element label">{_("Current")}</span>
     </div>
     <div id="upcoming-slide">
-      <span class="overlay-element label">Upcoming</span>
+      <span class="overlay-element label">{_("Upcoming")}</span>
     </div>
     <div id="speaker-controls" class="flex-column">
       <div id="speaker-controls-top-row">
         <div id="time-elapsed">
-          <h4>Elapsed Time</h4>
+          <h4>{_("Elapsed Time")}</h4>
           <div class="value">
             <span class="hours-value">00</span>
             <span class="minutes-value">:00</span>
             <span class="seconds-value">:00</span>
           </div>
-          <h4 class="reset-button">Click to Reset</h4>
+          <h4 class="reset-button">{_("Click to Reset")}</h4>
         </div>
         <div id="time-clock">
-          <h4>Current Time</h4>
+          <h4>{_("Current Time")}</h4>
           <div class="value">0:00 AM</div>
         </div>
         <div id="speaker-layout">
           <h4>
-            <label for="speaker-layout-select">Layout</label>
+            <label for="speaker-layout-select">{_("Layout")}</label>
           </h4>
           <select id="speaker-layout-select" class="value"></select>
         </div>
       </div>
 
-      <ControlsHelp blank />
+      <ControlsHelp {locale} blank />
 
       <div id="speaker-controls-notes" class="flex-column hidden">
-        <h4>Notes</h4>
+        <h4>{_("Notes")}</h4>
         <div class="value speaker-notes"></div>
       </div>
     </div>

@@ -13,17 +13,20 @@ import type { Locale } from "../../../lib/content";
 import { image } from "../../../lib/images";
 import { localePaths } from "../../../lib/paths";
 import { heroes } from "../../../lib/heroes";
+import { translator } from "../../../lib/i18n";
 
 export const getStaticPaths = localePaths;
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 ---
 
 <Page
   {locale}
-  title="CS Unplugged at home"
+  title={_("CS Unplugged at home")}
   hero={heroes.section("at-home")}
-  description="Try something different away from the screen"
+  text="at-home/index"
+  description={_("Try something different away from the screen")}
 >
   <div class="at-home-intro">
     <Image src={image("img/topics/exercise-2.png")} alt="" />
@@ -44,7 +47,7 @@ const locale = Astro.params.locale as Locale;
         {activity.challenges.length > 0 && (
           <Fragment slot="actions">
             <a href={activityChallengesUrl(locale, activity.slug)}>
-              Arnold's Challenges
+              {_("Arnold's Challenges")}
             </a>
           </Fragment>
         )}

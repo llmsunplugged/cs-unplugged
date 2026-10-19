@@ -4,6 +4,7 @@
 import Page from "../layouts/Page.astro";
 import type { Locale } from "../lib/content";
 import { heroes } from "../lib/heroes";
+import { translator } from "../lib/i18n";
 import { aboutLinks, generalTitle, isAboutPage } from "../lib/general";
 import { url } from "../lib/urls";
 import Doc from "./Doc.astro";
@@ -14,7 +15,8 @@ interface Props {
   kind?: string;
 }
 
-const { locale, page, kind = "About" } = Astro.props;
+const { locale, page, kind } = Astro.props;
+const _ = translator(locale);
 const about = isAboutPage(page);
 const links = aboutLinks(locale);
 const breadcrumbs =
@@ -26,12 +28,13 @@ const breadcrumbs =
 <Page
   {locale}
   title={generalTitle(locale, page)}
-  {kind}
+  kind={kind ?? _("About")}
   {breadcrumbs}
   hero={heroes.general(page)}
+  text={`general/${page}`}
 >
   {about && (
-    <nav class="about-nav" aria-label="About pages" data-pagefind-ignore>
+    <nav class="about-nav" aria-label={_("About pages")} data-pagefind-ignore>
       <ul>
         {links.map((link) => (
           <li>

@@ -4,10 +4,12 @@ import { getTopics, type Locale } from "../../../lib/content";
 import { editorChallenges, localePaths } from "../../../lib/paths";
 import { editorLessonUrl } from "../../../lib/urls";
 import { heroes } from "../../../lib/heroes";
+import { translator } from "../../../lib/i18n";
 
 export const getStaticPaths = localePaths;
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 const topics = getTopics(locale).filter((topic) =>
   topic.lessons.some((lesson) => editorChallenges(lesson).length > 0),
 );
@@ -15,9 +17,11 @@ const topics = getTopics(locale).filter((topic) =>
 
 <Page
   {locale}
-  title="Plugging it in"
+  title={_("Plugging it in")}
   hero={heroes.section("plugging-it-in")}
-  description="Programming challenges that follow on from the unplugged lessons. Your code runs in your own browser; nothing is sent anywhere."
+  description={_(
+    "Programming challenges that follow on from the unplugged lessons. Your code runs in your own browser; nothing is sent anywhere.",
+  )}
 >
   {topics.map((topic) => (
     <>
@@ -28,7 +32,10 @@ const topics = getTopics(locale).filter((topic) =>
           .map((lesson) => (
             <li>
               <a href={editorLessonUrl(locale, lesson)}>{lesson.title}</a> (
-              {editorChallenges(lesson).length} challenges)
+              {_("%(number)s challenges", {
+                number: editorChallenges(lesson).length,
+              })}
+              )
             </li>
           ))}
       </ul>

@@ -17,10 +17,12 @@ import {
 } from "../../../../lib/at-a-distance";
 import type { Locale } from "../../../../lib/content";
 import { image } from "../../../../lib/images";
+import { translator } from "../../../../lib/i18n";
 
 export const getStaticPaths = distanceLessonPaths;
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 const { lesson } = Astro.props as { lesson: DistanceLesson };
 const script = slidesScriptOf(lesson);
 ---
@@ -29,11 +31,11 @@ const script = slidesScriptOf(lesson);
   <main>
     <div id="controls-modal-background" hidden>
       <div id="controls-modal">
-        <h3>Presentation controls</h3>
-        <ControlsHelp blank fullscreen speakerMode />
+        <h3>{_("Presentation controls")}</h3>
+        <ControlsHelp {locale} blank fullscreen speakerMode />
         <div class="centered">
           <button type="button" id="controls-modal-close">
-            Click here to close (or push any key)
+            {_("Click here to close (or push any key)")}
           </button>
         </div>
       </div>
@@ -41,11 +43,11 @@ const script = slidesScriptOf(lesson);
 
     <div id="slides">
       <div class="reveal">
-        <div class="slides">
+        <div class="slides" lang="en">
           <section class="r-title-slide" data-background-color="#800256">
             <img
               src={image("img/cs-unplugged-logo-at-a-distance-white.svg").src}
-              alt="CS Unplugged at a distance logo"
+              alt={_("CS Unplugged at a distance logo")}
             />
             <h1 class="r-text-white">{lesson.title}</h1>
           </section>
@@ -54,7 +56,7 @@ const script = slidesScriptOf(lesson);
 
           {lesson.supportingResources.length > 0 && (
             <section class="r-supporting-resources">
-              <h2>Supporting Resources</h2>
+              <h2>{_("Supporting Resources")}</h2>
               <ul id="supporting_resources">
                 {lesson.supportingResources.map((resource) => (
                   <li>
@@ -71,8 +73,9 @@ const script = slidesScriptOf(lesson);
                 <div class="speech-bubble">
                   <blockquote>
                     <p>
-                      Here are some supporting resources for you. I'll paste
-                      these links in the chat.
+                      {_(
+                        "Here are some supporting resources for you. I'll paste these links in the chat.",
+                      )}
                     </p>
                   </blockquote>
                   <div class="speech-bubble-arrow" />

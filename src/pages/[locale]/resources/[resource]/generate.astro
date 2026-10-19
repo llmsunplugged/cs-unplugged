@@ -4,9 +4,16 @@
 // a query string, so this page reads the options and forwards to the PDF.
 import Page from "../../../../layouts/Page.astro";
 import { LOCALES, type Locale } from "../../../../lib/content";
-import { fileUrl, type Resource, resources } from "../../../../lib/resources";
+import {
+  fileUrl,
+  type Resource,
+  resourceName,
+  resources,
+  resourceText,
+} from "../../../../lib/resources";
 import { resourceUrl, url } from "../../../../lib/urls";
 import { heroes } from "../../../../lib/heroes";
+import { translator } from "../../../../lib/i18n";
 
 export const getStaticPaths = () =>
   LOCALES.flatMap((locale) =>
@@ -17,6 +24,7 @@ export const getStaticPaths = () =>
   );
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 const { resource } = Astro.props as { resource: Resource };
 const data = {
   defaults: Object.fromEntries(
@@ -24,23 +32,25 @@ const data = {
   ),
   files: resource.files.map((file) => ({
     options: file.options,
-    url: fileUrl(locale, resource, file.filename),
+    url: fileUrl(resource, file.filename),
   })),
 };
 ---
 
 <Page
   {locale}
-  title={resource.name}
+  title={resourceName(locale, resource.slug)}
   hero={heroes.resource(resource.slug)}
-  breadcrumbs={[{ text: "Printables", href: url(locale, "resources") }]}
+  text={resourceText(resource.slug)}
+  breadcrumbs={[{ text: _("Printables"), href: url(locale, "resources") }]}
 >
   <p>
-    Your download should start in a moment. If it does not,
-    <a href={resourceUrl(locale, resource.slug)}>
-      choose a version of this printable
-    </a>
-    .
+    <Fragment
+      set:html={_(
+        'Your download should start in a moment. If it does not, <a href="%(url)s">choose a version of this printable</a>.',
+        { url: resourceUrl(locale, resource.slug) },
+      )}
+    />
   </p>
   <script
     type="application/json"

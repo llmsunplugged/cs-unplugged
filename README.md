@@ -8,9 +8,10 @@ doing the work of the Django, Postgres and Jobe services of
 [uccser/cs-unplugged](https://github.com/uccser/cs-unplugged) with files in git
 and a build. The live site remains [www.csunplugged.org](https://www.csunplugged.org).
 
-This is a spike of the whole site, in English: the seven topics, the at-home
-activities, the at-a-distance lessons and their slide decks, and the general
-pages.
+This is a spike of the whole site: the seven topics, the at-home activities,
+the at-a-distance lessons and their slide decks, and the general pages, in the
+six languages the Django site served (English, German, Spanish, French, te reo
+Māori and simplified Chinese).
 
 ## Commands
 
@@ -54,7 +55,8 @@ public URL of the bucket that holds the printable PDFs.
   the at-home and at-a-distance lessons is in
   `src/content/structure/lesson-metadata.yaml`.
 - Search is [Pagefind](https://pagefind.app), with a content-type filter, at
-  `/en/search/`.
+  `/<locale>/search/`. Pagefind indexes each language separately, by the page's
+  `lang`.
 
 ## Porting a topic
 
@@ -69,6 +71,65 @@ first and edit afterwards.
 
 The other sections have their own scripts, run the same way:
 `pnpm run port:at-home` and `pnpm run port:at-a-distance`.
+
+## Translations
+
+Every route is built once per locale (`LOCALES` in `src/lib/content.ts`), at
+the Django site's URL prefixes (`/de/`, `/zh-hans/`); the content directories
+keep Crowdin's names (`zh_Hans`).
+
+- Content text is the locale's copy of the English file. Where a locale has
+  none, the page shows the English under a notice, marked `lang="en"`, names
+  the English page as its canonical URL and stays out of that language's search
+  index. A
+  translated YAML file is read over the English one, entry by entry, so a
+  translation that predates an entry still loads.
+- Interface strings go through `t(locale, msgid)` (`src/lib/i18n.ts`), which
+  reads the gettext catalogues in `src/locale/`. The key is the English msgid,
+  as on the Django site, so upstream's translations carry over; `ALIASES`
+  (`src/lib/msgids.ts`) maps this site's wording to upstream's where the two
+  differ only slightly. A string with no translation stays English.
+- `pnpm run i18n:extract` writes the English catalogue from the msgids the
+  code uses, and `pnpm run check` fails when it is out of date. Where `t()`
+  takes a variable, mark the strings it can be with `msg()`.
+- Upstream's general pages were templates, so their translations are in the
+  catalogues; the port rebuilds each locale's copy of them from the English
+  MDX, paragraph by paragraph.
+- The printable PDFs and the at-a-distance slides are English in every locale.
+
+### Crowdin
+
+Translators work on Crowdin
+([translate.csunplugged.org](https://translate.csunplugged.org)), as they do
+for the Django site. `crowdin.yml` maps the English files (the content MDX and
+YAML, and the English catalogue) to each language's directory, and
+`.github/workflows/crowdin.yml` syncs nightly: it uploads the English, then
+opens one pull request with every language's approved translations.
+
+Switching the Crowdin project from the Django repository to this one is a
+manual step for a project manager, done once:
+
+1. Set the workflow's variable and secret (its header lists them).
+2. Upload this repository's sources and the existing translations, so they
+   are attached to the new files rather than only suggested by translation
+   memory:
+   `crowdin upload sources && crowdin upload translations --auto-approve-imported`
+   (the [Crowdin CLI](https://crowdin.github.io/crowdin-cli/), with the same
+   two values in the environment).
+3. Check a few MDX files in Crowdin's editor: components (`<Panel>`,
+   `<Figure>`) should show as tags, not text to translate.
+4. Delete the Django repository's files from the Crowdin project, or stop its
+   sync, so the two don't both upload sources.
+
+The translations come from the Django repository:
+
+```bash
+pnpm run port:translations <path to uccser/cs-unplugged>/csunplugged
+```
+
+`scripts/port-translations.ts` replaces every locale directory under
+`src/content/` and `src/locale/` from upstream; once Crowdin syncs here, don't
+run it again.
 
 ## At a distance
 

@@ -4,25 +4,27 @@ import { getTopics, type Locale } from "../../../lib/content";
 import { localePaths } from "../../../lib/paths";
 import { integrationUrl, topicUrl, url } from "../../../lib/urls";
 import { heroes } from "../../../lib/heroes";
+import { translator } from "../../../lib/i18n";
 
 export const getStaticPaths = localePaths;
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 const topics = getTopics(locale);
 ---
 
 <Page
   {locale}
-  title="Curriculum integrations"
+  title={_("Curriculum integrations")}
   hero={heroes.section("curriculum-integrations")}
-  breadcrumbs={[{ text: "Topics", href: url(locale, "topics") }]}
+  breadcrumbs={[{ text: _("Topics"), href: url(locale, "topics") }]}
 >
   <table>
     <thead>
       <tr>
-        <th>Topic</th>
-        <th>Activity</th>
-        <th>Curriculum areas</th>
+        <th>{_("Topic")}</th>
+        <th>{_("Activity")}</th>
+        <th>{_("Curriculum areas")}</th>
       </tr>
     </thead>
     <tbody>

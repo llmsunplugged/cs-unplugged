@@ -4,8 +4,10 @@
 
 import { z } from "astro/zod";
 import { parse } from "yaml";
-import { DEFAULT_LOCALE, type Locale, LOCALES, titleOf } from "./content";
+import { DEFAULT_LOCALE, type Locale, localeDir, LOCALES, titleOf } from "./content";
+import { t } from "./i18n";
 import { image } from "./images";
+import { msg } from "./msgids";
 import { RESOURCE_BASE } from "./resources";
 import { url } from "./urls";
 
@@ -52,19 +54,23 @@ function localised(
   locale: Locale,
   file: string,
 ): string | undefined {
-  return files[`${locale}/${SECTION}/${file}`] ?? files[`${DEFAULT_LOCALE}/${SECTION}/${file}`];
+  return (
+    files[`${localeDir(locale)}/${SECTION}/${file}`] ??
+    files[`${DEFAULT_LOCALE}/${SECTION}/${file}`]
+  );
 }
 
 // the Django model's choices, and the labels it gives them
 const SUITABILITY = {
-  suitable: "Suitable",
-  "not-suitable": "Not suitable",
-  "not-recommended": "Not recommended",
+  suitable: msg("Suitable"),
+  "not-suitable": msg("Not suitable"),
+  "not-recommended": msg("Not recommended"),
 } as const;
 const suitability = z.enum(["suitable", "not-suitable", "not-recommended"]);
 
 export type Suitability = z.infer<typeof suitability>;
-export const suitabilityLabel = (value: Suitability) => SUITABILITY[value];
+export const suitabilityLabel = (locale: Locale, value: Suitability) =>
+  t(locale, SUITABILITY[value]);
 
 const lessonSchema = z.object({
   icon: z.string().optional(),
@@ -93,7 +99,7 @@ export interface DistanceLesson {
 
 function loadLesson(locale: Locale, slug: string): DistanceLesson {
   const structure = readYaml(`structure/${SECTION}/${slug}/${slug}.yaml`, lessonSchema);
-  const resourcesFile = [locale, DEFAULT_LOCALE]
+  const resourcesFile = [localeDir(locale), DEFAULT_LOCALE]
     .map((l) => `${l}/${SECTION}/${slug}/supporting-resources.yaml`)
     .find((file) => file in yamlFiles);
   if (structure["supporting-resources"] && !resourcesFile) {
@@ -175,18 +181,18 @@ export const distanceLessonPaths = () =>
   );
 
 export const distanceCrumbs = (locale: Locale) => [
-  { text: "CS Unplugged at a distance", href: distanceUrl(locale) },
+  { text: t(locale, "CS Unplugged at a distance"), href: distanceUrl(locale) },
 ];
 
 // --- downloads -------------------------------------------------------------
 // The slides and speaker-notes PDFs are generated offline by
 // scripts/at-a-distance-pdfs.ts and served from the bucket the printables
 // are in, under slides/ with the path the Django site gave them beneath
-// /static/.
+// /static/. They are English only, whatever the page's locale.
 
 export type SlidesFile = "slides" | "speaker-notes";
 
 export const slidesFilename = (lesson: string, file: SlidesFile) => `${lesson}-${file}.pdf`;
 
-export const slidesFileUrl = (locale: Locale, lesson: DistanceLesson, file: SlidesFile) =>
-  `${RESOURCE_BASE}/slides/${locale}/${lesson.slug}/${slidesFilename(lesson.slug, file)}`;
+export const slidesFileUrl = (lesson: DistanceLesson, file: SlidesFile) =>
+  `${RESOURCE_BASE}/slides/${DEFAULT_LOCALE}/${lesson.slug}/${slidesFilename(lesson.slug, file)}`;

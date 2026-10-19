@@ -1,0 +1,19 @@
+---
+// Links in the content are written to the English pages, as upstream's are;
+// on another locale's page they go to that locale's copy, which every route
+// has.
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"a">;
+
+const { href, ...rest } = Astro.props;
+const locale = Astro.currentLocale;
+const to =
+  locale && typeof href === "string" && href.startsWith("/en/")
+    ? `/${locale}/${href.slice("/en/".length)}`
+    : href;
+---
+
+<a href={to} {...rest}>
+  <slot />
+</a>

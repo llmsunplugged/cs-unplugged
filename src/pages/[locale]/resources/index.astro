@@ -4,13 +4,15 @@ import CardGrid from "astro-theme-university/components/CardGrid.astro";
 import Page from "../../../layouts/Page.astro";
 import type { Locale } from "../../../lib/content";
 import { localePaths } from "../../../lib/paths";
-import { resources } from "../../../lib/resources";
+import { resourceName, resources } from "../../../lib/resources";
 import { resourceUrl } from "../../../lib/urls";
 import { heroes } from "../../../lib/heroes";
+import { translator } from "../../../lib/i18n";
 
 export const getStaticPaths = localePaths;
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 const thumbnails = import.meta.glob<{ default: ImageMetadata }>(
   "../../../assets/img/resources/*/thumbnail.png",
   {
@@ -21,16 +23,16 @@ const thumbnails = import.meta.glob<{ default: ImageMetadata }>(
 
 <Page
   {locale}
-  title="Printables"
+  title={_("Printables")}
   hero={heroes.section("resources")}
-  description="Cards and worksheets to print for the unplugged lessons."
+  description={_("Cards and worksheets to print for the unplugged lessons.")}
 >
   <CardGrid columns={3}>
     {resources.map((resource) => (
       <Card
         headingLevel="h2"
         imageAlt=""
-        title={resource.name}
+        title={resourceName(locale, resource.slug)}
         href={resourceUrl(locale, resource.slug)}
         image={
           thumbnails[

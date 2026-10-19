@@ -4,42 +4,51 @@ import Doc from "../../../../components/Doc.astro";
 import Page from "../../../../layouts/Page.astro";
 import {
   type Activity,
+  activityDoc,
   activityUrl,
   atHomeUrl,
   challengePaths,
 } from "../../../../lib/at-home";
-import type { Locale } from "../../../../lib/content";
+import { fallbackLang, type Locale } from "../../../../lib/content";
 import { image } from "../../../../lib/images";
 import { heroes } from "../../../../lib/heroes";
+import { translator } from "../../../../lib/i18n";
 
 export const getStaticPaths = challengePaths;
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 const { activity } = Astro.props as { activity: Activity };
+const challengesLang = fallbackLang(
+  locale,
+  activityDoc(activity.slug, "challenges"),
+);
 ---
 
 <Page
   {locale}
   title={activity.title}
   hero={heroes.atHome(activity.slug)}
-  description="Arnold's Challenges"
+  text={`at-home/${activity.slug}/introduction`}
+  description={_("Arnold's Challenges")}
   breadcrumbs={[
-    { text: "At home", href: atHomeUrl(locale) },
+    { text: _("At home"), href: atHomeUrl(locale) },
     { text: activity.title, href: activityUrl(locale, activity.slug) },
   ]}
 >
   <Doc {locale} file="at-home/challenges-intro" />
 
-  <h2 id="challenges">Challenges</h2>
+  <h2 id="challenges">{_("Challenges")}</h2>
   <ol class="challenges" data-activity={activity.slug}>
     {activity.challenges.map((challenge) => (
       <li class="challenge" id={`challenge-${challenge.number}`}>
         <h3>{challenge.title}</h3>
-        <p>{challenge.question}</p>
+        <p lang={challengesLang}>{challenge.question}</p>
         {challenge.image && (
           <Image
             src={image(challenge.image)}
             alt={challenge.imageDescription}
+            lang={challengesLang}
             class="challenge__image"
           />
         )}
@@ -52,7 +61,7 @@ const { activity } = Astro.props as { activity: Activity };
             hidden
           >
             <label for={`challenge-user-input-${challenge.number}`}>
-              Your answer
+              {_("Your answer")}
             </label>
             <input
               id={`challenge-user-input-${challenge.number}`}
@@ -60,10 +69,10 @@ const { activity } = Astro.props as { activity: Activity };
               autocomplete="off"
               autocapitalize="off"
               spellcheck="false"
-              placeholder="Enter your answer here"
+              placeholder={_("Enter your answer here")}
               aria-describedby={`challenge-feedback-${challenge.number}`}
             />
-            <button type="submit">Submit answer</button>
+            <button type="submit">{_("Submit answer")}</button>
             <p
               id={`challenge-feedback-${challenge.number}`}
               class="challenge__feedback"
@@ -75,7 +84,7 @@ const { activity } = Astro.props as { activity: Activity };
     ))}
   </ol>
   <noscript>
-    <p>Your browser needs JavaScript on to check your answers.</p>
+    <p>{_("Your browser needs JavaScript on to check your answers.")}</p>
   </noscript>
 </Page>
 

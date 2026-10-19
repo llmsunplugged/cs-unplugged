@@ -1,35 +1,42 @@
 ---
 // The keyboard help for a deck: which lines show depends on where it is.
 import "../../styles/at-a-distance/controls-help.css";
+import type { Locale } from "../../lib/content";
+import { translator } from "../../lib/i18n";
 
 interface Props {
+  locale: Locale;
   speakerMode?: boolean;
   fullscreen?: boolean;
   blank?: boolean;
 }
 
-const { speakerMode = false, fullscreen = false, blank = false } = Astro.props;
+const {
+  locale,
+  speakerMode = false,
+  fullscreen = false,
+  blank = false,
+} = Astro.props;
+const _ = translator(locale);
 ---
 
 <ul class="reveal-controls-help">
-  <li>
-    Press the arrow keys <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> to
-    control the slideshow.
-  </li>
+  <li
+    set:html={_(
+      "Press the arrow keys <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> to control the slideshow.",
+    )}
+  />
   {speakerMode && (
-    <li>
-      Press <kbd>S</kbd> to open the speaker/presenter window.
-    </li>
+    <li
+      set:html={_("Press <kbd>S</kbd> to open the speaker/presenter window.")}
+    />
   )}
   {fullscreen && (
-    <li>
-      Press <kbd>F</kbd> to enter full screen, and <kbd>Esc</kbd> to exit full
-      screen.
-    </li>
+    <li
+      set:html={_(
+        "Press <kbd>F</kbd> to enter full screen, and <kbd>Esc</kbd> to exit full screen.",
+      )}
+    />
   )}
-  {blank && (
-    <li>
-      Press <kbd>B</kbd> to blank the screen.
-    </li>
-  )}
+  {blank && <li set:html={_("Press <kbd>B</kbd> to blank the screen.")} />}
 </ul>

@@ -2,16 +2,24 @@
 import Callout from "astro-theme-university/components/Callout.astro";
 import { getEntry, render } from "astro:content";
 import Doc from "../../../components/Doc.astro";
+import Lang from "../../../components/Lang.astro";
 import { components } from "../../../components/verto";
 import Page from "../../../layouts/Page.astro";
 import { distanceCrumbs } from "../../../lib/at-a-distance";
-import { docId, type Locale, titleOf } from "../../../lib/content";
+import {
+  docId,
+  fallbackLang,
+  type Locale,
+  titleOf,
+} from "../../../lib/content";
 import { localePaths } from "../../../lib/paths";
 import { heroes } from "../../../lib/heroes";
+import { translator } from "../../../lib/i18n";
 
 export const getStaticPaths = localePaths;
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 const file = "at-a-distance/delivery-guide";
 // the guide's notes are theme callouts, which the lesson text never needed
 const { Content } = await render(
@@ -23,7 +31,8 @@ const { Content } = await render(
   {locale}
   title={titleOf(locale, file)}
   hero={heroes.section("at-a-distance")}
-  kind="At a distance"
+  text={file}
+  kind={_("At a distance")}
   breadcrumbs={distanceCrumbs(locale)}
 >
   <nav
@@ -31,11 +40,17 @@ const { Content } = await render(
     aria-labelledby="guide-contents"
     data-pagefind-ignore
   >
-    <h2 id="guide-contents">Table of contents</h2>
+    <h2 id="guide-contents">{_("Table of contents")}</h2>
     <Doc {locale} file={`${file}-contents`} />
   </nav>
 
-  <Content components={{ ...components, Callout }} />
+  {fallbackLang(locale, file) ? (
+    <Lang lang={fallbackLang(locale, file)!}>
+      <Content components={{ ...components, Callout }} />
+    </Lang>
+  ) : (
+    <Content components={{ ...components, Callout }} />
+  )}
 </Page>
 
 <style>

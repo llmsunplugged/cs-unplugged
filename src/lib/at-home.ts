@@ -3,7 +3,8 @@
 
 import { z } from "astro/zod";
 import { parse } from "yaml";
-import { DEFAULT_LOCALE, docId, type Locale, LOCALES, titleOf } from "./content";
+import { DEFAULT_LOCALE, docId, type Locale, localeDir, LOCALES, titleOf } from "./content";
+import { t } from "./i18n";
 import { url } from "./urls";
 
 const structureFiles = import.meta.glob("../content/structure/at-home/*.yaml", {
@@ -83,7 +84,7 @@ export interface Activity {
 export const activityDoc = (activity: string, file: string) => `at-home/${activity}/${file}`;
 
 function readText<T>(locale: Locale, activity: string, file: string, schema: z.ZodType<T>) {
-  const found = [locale, DEFAULT_LOCALE]
+  const found = [localeDir(locale), DEFAULT_LOCALE]
     .map((l) => `../content/${l}/at-home/${activity}/${file}`)
     .find((path) => path in textFiles);
   if (!found) return undefined;
@@ -122,7 +123,7 @@ export function getActivities(locale: Locale): Activity[] {
           .toSorted(([a], [b]) => Number(a) - Number(b))
           .map(([number, challenge]) => ({
             number: Number(number),
-            title: `Challenge #${number}`,
+            title: `${t(locale, "Challenge").trim()} #${number}`,
             question: challenge.question,
             answer: challenge.answer,
             image: challenge.image,

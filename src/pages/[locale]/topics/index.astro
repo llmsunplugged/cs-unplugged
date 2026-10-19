@@ -7,13 +7,15 @@ import { image } from "../../../lib/images";
 import { localePaths } from "../../../lib/paths";
 import { glossaryUrl, topicUrl, url } from "../../../lib/urls";
 import { heroes } from "../../../lib/heroes";
+import { translator } from "../../../lib/i18n";
 
 export const getStaticPaths = localePaths;
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 ---
 
-<Page {locale} title="Topics" hero={heroes.section("topics")}>
+<Page {locale} title={_("Topics")} hero={heroes.section("topics")}>
   <CardGrid columns={3}>
     {getTopics(locale).map((topic) => (
       <Card
@@ -22,17 +24,19 @@ const locale = Astro.params.locale as Locale;
         href={topicUrl(locale, topic.slug)}
         image={image(heroes.topic(topic.slug))}
       >
-        {topic.lessons.length} lessons
+        {`${topic.lessons.length} ${_("lessons")}`}
       </Card>
     ))}
   </CardGrid>
-  <p>
-    See also the{" "}
-    <a href={url(locale, "topics", "curriculum-integrations")}>
-      curriculum integrations
-    </a>{" "}
-    for every topic, and the <a href={glossaryUrl(locale)}>glossary</a>.
-  </p>
+  <p
+    set:html={_(
+      'See also the <a href="%(integrations)s">curriculum integrations</a> for every topic, and the <a href="%(glossary)s">glossary</a>.',
+      {
+        integrations: url(locale, "topics", "curriculum-integrations"),
+        glossary: glossaryUrl(locale),
+      },
+    )}
+  />
 </Page>
 
 <style>

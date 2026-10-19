@@ -1,11 +1,14 @@
 ---
 import YouTubeEmbed from "astro-theme-university/components/YouTubeEmbed.astro";
+import type { Locale } from "../../lib/content";
+import { t } from "../../lib/i18n";
 
 interface Props {
   url: string;
 }
 
 const { url } = Astro.props;
+const title = t(Astro.currentLocale as Locale, "Video");
 const youtube =
   /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([\w-]+)/.exec(url)?.[1];
 const vimeo = /vimeo\.com\/(?:video\/)?(\d+)/.exec(url)?.[1];
@@ -13,12 +16,12 @@ if (!youtube && !vimeo) throw new Error(`unsupported video host: ${url}`);
 ---
 
 {youtube ? (
-  <YouTubeEmbed id={youtube} title="Video" />
+  <YouTubeEmbed id={youtube} {title} />
 ) : (
   <iframe
     class="embed embed--video"
     src={`https://player.vimeo.com/video/${vimeo}`}
-    title="Video"
+    {title}
     loading="lazy"
     allowfullscreen
   />

@@ -4,7 +4,7 @@
 // footer, and no data-pagefind-body, so the search index leaves them out.
 import { Font } from "astro:assets";
 import favicon from "../assets/brand/logo-mono-small.svg";
-import type { Locale } from "../lib/content";
+import { LANGUAGES, type Locale } from "../lib/content";
 
 interface Props {
   locale: Locale;
@@ -16,7 +16,7 @@ const { locale, title, bodyClass } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={LANGUAGES[locale].lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

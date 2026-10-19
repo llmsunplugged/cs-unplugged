@@ -2,10 +2,12 @@
 import GeneralPage from "../../../components/GeneralPage.astro";
 import type { Locale } from "../../../lib/content";
 import { localePaths } from "../../../lib/paths";
+import { translator } from "../../../lib/i18n";
 
 export const getStaticPaths = localePaths;
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 ---
 
-<GeneralPage {locale} page="moocs" kind="Online course" />
+<GeneralPage {locale} page="moocs" kind={_("Online course")} />

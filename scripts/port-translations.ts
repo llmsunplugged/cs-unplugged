@@ -6,6 +6,9 @@
 // included) to src/content/<locale>/resources/<slug>.mdx, and the interface
 // strings (locale/<locale>/LC_MESSAGES/django.po) to src/locale/.
 //
+// Crowdin owns the locale directories once it syncs with this repository
+// (crowdin.yml), so this is for seeding them, and for nothing after that.
+//
 //   pnpm run port:translations <path to upstream csunplugged/ dir>
 
 import fs from "node:fs";
@@ -107,9 +110,10 @@ for (const image of images) {
   fs.copyFileSync(path.join(upstream, "static", image), to);
 }
 
-// interface strings, as Crowdin writes them
+// interface strings, as Crowdin writes them; the English catalogue is
+// this site's own (scripts/extract-strings.ts)
 const catalogues = new Map<string, string>();
-for (const locale of ["en", ...LOCALES]) {
+for (const locale of LOCALES) {
   const file = `${locale}/LC_MESSAGES/django.po`;
   const text = fs.readFileSync(path.join(upstream, "locale", file), "utf8");
   write(path.resolve("src/locale", file), text);

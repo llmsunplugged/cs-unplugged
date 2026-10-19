@@ -2,28 +2,32 @@
 // The facts about a lesson, shown the same way on every kind of lesson page.
 // Each value is also a search filter: Pagefind reads data-pagefind-filter
 // even here, inside a block whose text stays out of the index.
+import type { Locale } from "../lib/content";
+import { translator } from "../lib/i18n";
 import {
   agesLabel,
   durationLabel,
-  FORMATS,
+  formatLabel,
   type LessonSummary,
 } from "../lib/lessons";
 
 interface Props {
+  locale: Locale;
   lesson: LessonSummary;
 }
 
-const { lesson } = Astro.props;
+const { locale, lesson } = Astro.props;
+const _ = translator(locale);
 ---
 
 <dl class="lesson-meta" data-pagefind-ignore>
   <div>
-    <dt>Format</dt>
-    <dd data-pagefind-filter="format">{FORMATS[lesson.format]}</dd>
+    <dt>{_("Format")}</dt>
+    <dd data-pagefind-filter="format">{formatLabel(locale, lesson.format)}</dd>
   </div>
   {lesson.topics.length > 0 && (
     <div>
-      <dt>{lesson.topics.length === 1 ? "Topic" : "Topics"}</dt>
+      <dt>{lesson.topics.length === 1 ? _("Topic") : _("Topics")}</dt>
       {lesson.topics.map((topic) => (
         <dd>
           <a href={topic.href} data-pagefind-filter="topic">
@@ -34,18 +38,20 @@ const { lesson } = Astro.props;
     </div>
   )}
   <div>
-    <dt>Duration</dt>
-    <dd data-pagefind-filter="duration">{durationLabel(lesson.duration)}</dd>
+    <dt>{_("Duration")}</dt>
+    <dd data-pagefind-filter="duration">
+      {durationLabel(locale, lesson.duration)}
+    </dd>
   </div>
   <div>
-    <dt>Ages</dt>
+    <dt>{_("Ages")}</dt>
     {lesson.ages.map((ages) => (
-      <dd data-pagefind-filter="ages">{agesLabel(ages)}</dd>
+      <dd data-pagefind-filter="ages">{agesLabel(locale, ages)}</dd>
     ))}
   </div>
   {lesson.audiences.length > 0 && (
     <div>
-      <dt>Suitability</dt>
+      <dt>{_("Suitability")}</dt>
       {lesson.audiences.map((audience) => (
         <dd
           class:list={["verdict", `verdict--${audience.verdict}`]}
@@ -62,7 +68,7 @@ const { lesson } = Astro.props;
   )}
   {lesson.curriculumAreas.length > 0 && (
     <div>
-      <dt>Curriculum areas</dt>
+      <dt>{_("Curriculum areas")}</dt>
       {lesson.curriculumAreas.map((area) => (
         <dd data-pagefind-filter="curriculum area">{area.name}</dd>
       ))}

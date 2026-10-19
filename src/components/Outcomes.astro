@@ -1,20 +1,23 @@
 ---
-import type { Outcome } from "../lib/content";
+import type { Locale, Outcome } from "../lib/content";
+import { translator } from "../lib/i18n";
 
 interface Props {
+  locale: Locale;
   outcomes: Outcome[];
 }
 
-const { outcomes } = Astro.props;
+const { locale, outcomes } = Astro.props;
+const _ = translator(locale);
 ---
 
 {outcomes.length > 0 && (
   <details class="panel panel--outcomes">
     <summary>
-      <strong>Learning outcomes</strong>
+      <strong>{_("Learning outcomes")}</strong>
     </summary>
     <div class="panel__body">
-      <p>Students will be able to:</p>
+      <p>{_("Students will be able to:")}</p>
       <ul>
         {outcomes.map((outcome) => (
           <li>

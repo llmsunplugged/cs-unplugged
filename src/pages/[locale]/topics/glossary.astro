@@ -1,26 +1,59 @@
 ---
 import Doc from "../../../components/Doc.astro";
 import Page from "../../../layouts/Page.astro";
-import { getGlossary, type Locale } from "../../../lib/content";
+import Callout from "astro-theme-university/components/Callout.astro";
+import {
+  DEFAULT_LOCALE,
+  getGlossary,
+  isTranslated,
+  LANGUAGES,
+  type Locale,
+} from "../../../lib/content";
 import { localePaths } from "../../../lib/paths";
 import { url } from "../../../lib/urls";
 import { heroes } from "../../../lib/heroes";
+import { translator } from "../../../lib/i18n";
 
 export const getStaticPaths = localePaths;
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
+// as upstream: the terms in this language, then the rest in English
+const terms = getGlossary(locale);
+const own = (slug: string) =>
+  locale === DEFAULT_LOCALE || isTranslated(locale, `glossary/${slug}`);
+const translated = terms.filter((term) => own(term.slug));
+const untranslated = terms.filter((term) => !own(term.slug));
 ---
 
 <Page
   {locale}
-  title="Glossary"
+  title={_("Glossary")}
   hero={heroes.section("glossary")}
-  kind="Glossary"
-  breadcrumbs={[{ text: "Topics", href: url(locale, "topics") }]}
+  kind={_("Glossary")}
+  breadcrumbs={[{ text: _("Topics"), href: url(locale, "topics") }]}
 >
-  {getGlossary(locale).map(({ slug, term }) => (
+  {translated.map(({ slug, term }) => (
     <>
       <h2 id={slug}>{term}</h2>
+      <Doc {locale} file={`glossary/${slug}`} />
+    </>
+  ))}
+  {untranslated.length > 0 && (
+    <Callout type="warning">
+      <strong>
+        {_(
+          "The following glossary terms are not yet available in %(language)s. Sorry about that!",
+          { language: LANGUAGES[locale].name },
+        )}
+      </strong>
+    </Callout>
+  )}
+  {untranslated.map(({ slug, term }) => (
+    <>
+      <h2 id={slug} lang="en">
+        {term}
+      </h2>
       <Doc {locale} file={`glossary/${slug}`} />
     </>
   ))}

@@ -5,6 +5,7 @@ import type { Integration, Locale, Topic } from "../../../../../lib/content";
 import { topicCrumbs, topicPaths } from "../../../../../lib/paths";
 import { lessonUrl } from "../../../../../lib/urls";
 import { heroes } from "../../../../../lib/heroes";
+import { translator } from "../../../../../lib/i18n";
 
 export const getStaticPaths = () =>
   topicPaths().flatMap(({ params, props: { topic } }) =>
@@ -15,6 +16,7 @@ export const getStaticPaths = () =>
   );
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 const { topic, integration } = Astro.props as {
   topic: Topic;
   integration: Integration;
@@ -28,7 +30,8 @@ const prerequisites = topic.lessons.filter((lesson) =>
   {locale}
   title={integration.title}
   hero={heroes.integration(topic.slug, integration.slug)}
-  kind="Curriculum integration"
+  text={`${topic.slug}/curriculum-integrations/${integration.slug}`}
+  kind={_("Curriculum integration")}
   breadcrumbs={topicCrumbs(locale, topic)}
 >
   <p data-pagefind-ignore>
@@ -38,7 +41,7 @@ const prerequisites = topic.lessons.filter((lesson) =>
   </p>
   {prerequisites.length > 0 && (
     <p data-pagefind-ignore>
-      Prerequisite lessons:{" "}
+      {_("Prerequisite lessons:")}{" "}
       {prerequisites.map((lesson, index) => (
         <>
           {index > 0 && ", "}

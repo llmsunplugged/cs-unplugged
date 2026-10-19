@@ -7,13 +7,15 @@ import Page from "../../../../../layouts/Page.astro";
 import type { Lesson, Locale, Topic } from "../../../../../lib/content";
 import { findLesson } from "../../../../../lib/lessons";
 import { lessonPaths, topicCrumbs } from "../../../../../lib/paths";
-import { findResource } from "../../../../../lib/resources";
+import { findResource, resourceName } from "../../../../../lib/resources";
 import { lessonChallengesUrl, resourceUrl } from "../../../../../lib/urls";
 import { heroes } from "../../../../../lib/heroes";
+import { translator } from "../../../../../lib/i18n";
 
 export const getStaticPaths = lessonPaths;
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 const { topic, lesson } = Astro.props as { topic: Topic; lesson: Lesson };
 
 const thumbnails = import.meta.glob<{ default: ImageMetadata }>(
@@ -31,23 +33,33 @@ const thumbnail = (slug: string) =>
   {locale}
   title={lesson.title}
   hero={heroes.lesson(topic.slug, lesson.slug)}
-  kind="Lesson"
+  text={`${topic.slug}/lessons/${lesson.slug}`}
+  kind={_("Lesson")}
   breadcrumbs={topicCrumbs(locale, topic)}
 >
   <LessonMeta
+    {locale}
     lesson={findLesson(locale, "classroom", lesson.slug, topic.slug)}
   />
   {lesson.ages.length > 0 && (
     <p data-pagefind-ignore>
-      {`${lesson.ages.map((age) => `Lesson ${age.number} for ages ${age.min} to ${age.max}`).join(", ")}.`}
+      {`${lesson.ages
+        .map((age) =>
+          _("Lesson %(number)s for ages %(lower)s to %(upper)s", {
+            number: age.number,
+            lower: age.min,
+            upper: age.max,
+          }),
+        )
+        .join(", ")}.`}
     </p>
   )}
 
-  <Outcomes outcomes={lesson.outcomes} />
+  <Outcomes {locale} outcomes={lesson.outcomes} />
 
   {lesson.printables.length > 0 && (
     <>
-      <h2 id="printables">Printables</h2>
+      <h2 id="printables">{_("Printables")}</h2>
       <ul class="printables">
         {lesson.printables.map((printable) => {
           const resource = findResource(printable.slug);
@@ -58,7 +70,7 @@ const thumbnail = (slug: string) =>
               <span>
                 {resource ? (
                   <a href={resourceUrl(locale, resource.slug)}>
-                    {resource.name}
+                    {resourceName(locale, resource.slug)}
                   </a>
                 ) : (
                   // a resource with no generated PDFs has no page to link to
@@ -75,7 +87,7 @@ const thumbnail = (slug: string) =>
 
   {lesson.classroomResources.length > 0 && (
     <>
-      <h2 id="classroom-resources">Classroom resources</h2>
+      <h2 id="classroom-resources">{_("Classroom resources")}</h2>
       <ul>
         {lesson.classroomResources.map((resource) => (
           <li>{resource}</li>
@@ -87,7 +99,7 @@ const thumbnail = (slug: string) =>
   {lesson.challenges.length > 0 && (
     <p>
       <a href={lessonChallengesUrl(locale, lesson)}>
-        View related programming challenges
+        {_("View related programming challenges")}
       </a>
     </p>
   )}
@@ -96,7 +108,7 @@ const thumbnail = (slug: string) =>
 
   {lesson.ctLinks && (
     <>
-      <h2 id="ct-links">Computational thinking</h2>
+      <h2 id="ct-links">{_("Computational thinking")}</h2>
       <Doc {locale} file={`${topic.slug}/lessons/${lesson.ctLinks}`} />
     </>
   )}

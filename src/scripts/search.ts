@@ -3,6 +3,8 @@
 // (src/layouts/Page.astro) and the lesson facts on lesson pages
 // (src/components/LessonMeta.astro).
 
+import { ui } from "./ui";
+
 interface PagefindResult {
   data(): Promise<{
     url: string;
@@ -22,13 +24,13 @@ interface Pagefind {
 
 // the filters offered, in order, with the legend each group carries
 const FILTERS: Record<string, string> = {
-  type: "Type of content",
-  format: "Lesson format",
-  topic: "Topic",
-  ages: "Ages",
-  duration: "Duration",
-  "suitable for": "Suitable for",
-  "curriculum area": "Curriculum area",
+  type: ui("Type of content"),
+  format: ui("Lesson format"),
+  topic: ui("Topic"),
+  ages: ui("Ages"),
+  duration: ui("Duration"),
+  "suitable for": ui("Suitable for"),
+  "curriculum area": ui("Curriculum area"),
 };
 
 const form = document.querySelector<HTMLFormElement>("form.search")!;
@@ -43,7 +45,7 @@ async function start() {
     pagefind = (await import(/* @vite-ignore */ form.dataset.pagefind!)) as Pagefind;
   } catch {
     // the index only exists in a built site, not under the dev server
-    summary.textContent = "The search index is not available.";
+    summary.textContent = ui("The search index is not available.");
     return;
   }
 
@@ -95,7 +97,9 @@ async function start() {
     );
     const { results } = await pagefind.search(query || null, { filters });
     const pages = await Promise.all(results.slice(0, 50).map((result) => result.data()));
-    summary.textContent = `${results.length} ${results.length === 1 ? "result" : "results"}`;
+    summary.textContent = ui(results.length === 1 ? "%(count)s result" : "%(count)s results", {
+      count: results.length,
+    });
     list.replaceChildren(
       ...pages.map((page) => {
         const item = document.createElement("li");

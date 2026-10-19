@@ -10,10 +10,12 @@ import { image } from "../../lib/images";
 import { localePaths } from "../../lib/paths";
 import { url } from "../../lib/urls";
 import { heroes } from "../../lib/heroes";
+import { translator } from "../../lib/i18n";
 
 export const getStaticPaths = localePaths;
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 // the hero's lead is the home document's one paragraph
 const home = await getEntry("docs", docId(locale, "general/home")!);
 ---
@@ -22,81 +24,88 @@ const home = await getEntry("docs", docId(locale, "general/home")!);
   {locale}
   title={generalTitle(locale, "home")}
   hero={heroes.general("home")}
+  text="general/home"
   description={home?.body?.trim()}
 >
   <p>
     <a class="at-button" href={url(locale, "at-a-distance")}>
-      <strong>New!</strong> Adapted CS Unplugged lessons for teaching students
-      and educators online
+      <strong>{_("New!")}</strong>
+      {_(
+        "Adapted CS Unplugged lessons for teaching students and educators online",
+      )}
     </a>
   </p>
 
   <CardGrid columns={2}>
     <Card
       headingLevel="h2"
-      title="What is Computer Science?"
+      title={_("What is Computer Science?")}
       href={url(locale, "what-is-computer-science")}
       image={image(heroes.general("what-is-computer-science"))}
       imageAlt=""
     />
     <Card
       headingLevel="h2"
-      title="How do I teach CS Unplugged?"
+      title={_("How do I teach CS Unplugged?")}
       href={url(locale, "how-do-i-teach-cs-unplugged")}
       image={image(heroes.general("how-do-i-teach-cs-unplugged"))}
       imageAlt=""
     />
   </CardGrid>
 
-  <h2>For educators</h2>
+  <h2>{_("For educators")}</h2>
   <CardGrid columns={3}>
-    <Card headingLevel="h3" title="Topics" href={url(locale, "topics")} />
+    <Card headingLevel="h3" title={_("Topics")} href={url(locale, "topics")} />
     <Card
       headingLevel="h3"
-      title="Printables"
+      title={_("Printables")}
       href={url(locale, "resources")}
     />
     <Card
       headingLevel="h3"
-      title="Curriculum Integrations"
+      title={_("Curriculum Integrations")}
       href={url(locale, "topics", "curriculum-integrations")}
     />
   </CardGrid>
 
-  <h2>For remote educators</h2>
+  <h2>{_("For remote educators")}</h2>
   <CardGrid columns={3}>
     <Card
       headingLevel="h3"
-      title="Distance lessons"
+      title={_("Distance lessons")}
       href={url(locale, "at-a-distance")}
     />
     <Card
       headingLevel="h3"
-      title="MOOC (Online Course)"
+      title={_("MOOC (Online Course)")}
       href={url(locale, "moocs")}
     />
   </CardGrid>
 
-  <h2>For students</h2>
+  <h2>{_("For students")}</h2>
   <CardGrid columns={3}>
     <Card
       headingLevel="h3"
-      title="Plugging it in"
+      title={_("Plugging it in")}
       href={url(locale, "plugging-it-in")}
     />
   </CardGrid>
 
-  <h2>At home</h2>
+  <h2>{_("At home")}</h2>
   <CardGrid columns={3}>
-    <Card headingLevel="h3" title="Activities" href={url(locale, "at-home")} />
+    <Card
+      headingLevel="h3"
+      title={_("Activities")}
+      href={url(locale, "at-home")}
+    />
   </CardGrid>
 
-  <p class="lead">The original activities are still available at</p>
+  <p class="lead">{_("The original activities are still available at")}</p>
   <p>
     <a href="https://classic.csunplugged.org/">
       <Image
         src={image("img/cs-unplugged-classic-logo.svg")}
-        alt="Classic CS Unplugged"
+        alt={_("Classic CS Unplugged")}
         width={280}
       />
     </a>

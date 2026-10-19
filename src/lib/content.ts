@@ -7,8 +7,21 @@ import { parse } from "yaml";
 import type { TestCase } from "./runner/check";
 
 export const DEFAULT_LOCALE = "en";
-export const LOCALES = [DEFAULT_LOCALE] as const;
+/** URL prefixes, as the Django site's. */
+export const LOCALES = [DEFAULT_LOCALE, "de", "es", "fr", "mi", "zh-hans"] as const;
 export type Locale = (typeof LOCALES)[number];
+
+export const LANGUAGES: Record<Locale, { name: string; lang: string; dir: string }> = {
+  en: { name: "English", lang: "en", dir: "en" },
+  de: { name: "Deutsch", lang: "de", dir: "de" },
+  es: { name: "Español", lang: "es", dir: "es" },
+  fr: { name: "Français", lang: "fr", dir: "fr" },
+  mi: { name: "Te Reo Māori", lang: "mi", dir: "mi" },
+  "zh-hans": { name: "简体中文", lang: "zh-Hans", dir: "zh_Hans" },
+};
+
+/** The locale's directory under src/content and src/locale (Crowdin's name). */
+export const localeDir = (locale: Locale) => LANGUAGES[locale].dir;
 
 const raw = (glob: Record<string, unknown>) =>
   Object.fromEntries(
@@ -25,21 +38,59 @@ const mdxFiles = raw(
   import.meta.glob("../content/**/*.mdx", { query: "?raw", import: "default", eager: true }),
 );
 
-function readYaml<T>(file: string, schema: z.ZodType<T>): T {
+function parseYaml(file: string): unknown {
   const text = yamlFiles[file];
   if (text === undefined) throw new Error(`missing content file: ${file}`);
   // upstream repeats a few keys (learning-outcomes.yaml); the last one wins,
   // as it does in the PyYAML loader the Django site used
-  const result = schema.safeParse(parse(text, { uniqueKeys: false }));
+  return parse(text, { uniqueKeys: false });
+}
+
+function validate<T>(file: string, value: unknown, schema: z.ZodType<T>): T {
+  const result = schema.safeParse(value);
   if (!result.success) throw new Error(`${file}: ${result.error.message}`);
   return result.data;
 }
 
-/** Locale text falls back to English, as untranslated pages do upstream. */
+const readYaml = <T>(file: string, schema: z.ZodType<T>): T =>
+  validate(file, parseYaml(file), schema);
+
+type Entries = Record<string, Record<string, unknown>>;
+
+/** A text YAML file: the locale's entries over the English ones, field by
+ *  field, as upstream's loader filled in what a translation lacked. */
+function readText<T>(locale: Locale, file: string, schema: z.ZodType<T>): T {
+  const english = parseYaml(`${DEFAULT_LOCALE}/${file}`) as Entries;
+  const ownFile = `${localeDir(locale)}/${file}`;
+  const own = (
+    locale !== DEFAULT_LOCALE && ownFile in yamlFiles ? parseYaml(ownFile) : {}
+  ) as Entries;
+  const merged = Object.fromEntries(
+    Object.entries(english).map(([key, fields]) => [
+      key,
+      { ...fields, ...Object.fromEntries(Object.entries(own[key] ?? {}).filter(([, v]) => v)) },
+    ]),
+  );
+  return validate(ownFile, merged, schema);
+}
+
+/** Whether the locale has its own text of a file (path without extension). */
+export function isTranslated(locale: Locale, file: string): boolean {
+  const own = `${localeDir(locale)}/${file}`;
+  return `${own}.mdx` in mdxFiles || `${own}.yaml` in yamlFiles;
+}
+
+/** `lang` for text read from a file: English where the locale has no copy of
+ *  it, so the text is the English fallback, and otherwise unset. */
+export const fallbackLang = (locale: Locale, file: string) =>
+  locale === DEFAULT_LOCALE || isTranslated(locale, file)
+    ? undefined
+    : LANGUAGES[DEFAULT_LOCALE].lang;
+
+/** Locale text falls back to English, where upstream showed nothing. */
 function localised(locale: Locale, file: string): string {
-  return `${locale}/${file}` in yamlFiles || `${locale}/${file}` in mdxFiles
-    ? `${locale}/${file}`
-    : `${DEFAULT_LOCALE}/${file}`;
+  const own = `${localeDir(locale)}/${file}`;
+  return own in mdxFiles ? own : `${DEFAULT_LOCALE}/${file}`;
 }
 
 /** Collection id of a locale's MDX file, or undefined when no locale has it. */
@@ -163,10 +214,7 @@ function curriculumAreas(locale: Locale): Map<string, CurriculumArea> {
     "structure/curriculum-areas.yaml",
     record(z.object({ colour: z.string().optional(), children: slugs })),
   );
-  const names = readYaml(
-    localised(locale, "curriculum-areas.yaml"),
-    record(z.object({ name: z.string() })),
-  );
+  const names = readText(locale, "curriculum-areas.yaml", record(z.object({ name: z.string() })));
   const areas = new Map<string, CurriculumArea>();
   for (const [slug, { colour, children }] of Object.entries(structure)) {
     // child areas take their parent's colour
@@ -183,10 +231,7 @@ function outcomeLookup(locale: Locale): (slug: string) => Outcome {
     "structure/learning-outcomes.yaml",
     record(z.object({ "curriculum-areas": slugs })),
   );
-  const text = readYaml(
-    localised(locale, "learning-outcomes.yaml"),
-    record(z.object({ text: z.string() })),
-  );
+  const text = readText(locale, "learning-outcomes.yaml", record(z.object({ text: z.string() })));
   return (slug) => {
     if (!text[slug]) throw new Error(`unknown learning outcome: ${slug}`);
     return {
@@ -215,20 +260,23 @@ function loadTopic(locale: Locale, slug: string): Topic {
     "structure/age-groups.yaml",
     record(z.object({ min_age: z.number(), max_age: z.number() })),
   );
-  const classroomResources = readYaml(
-    localised(locale, "classroom-resources.yaml"),
+  const classroomResources = readText(
+    locale,
+    "classroom-resources.yaml",
     record(z.object({ description: z.string() })),
   );
   const { languages } = readYaml(
     "structure/programming-challenges-structure.yaml",
     z.object({ languages: record(z.object({ number: z.number() })) }),
   );
-  const languageNames = readYaml(
-    localised(locale, "programming-challenges-structure-languages.yaml"),
+  const languageNames = readText(
+    locale,
+    "programming-challenges-structure-languages.yaml",
     record(z.object({ name: z.string() })),
   );
-  const difficulties = readYaml(
-    localised(locale, "programming-challenges-structure-difficulties.yaml"),
+  const difficulties = readText(
+    locale,
+    "programming-challenges-structure-difficulties.yaml",
     record(z.object({ name: z.string() })),
   );
 
@@ -266,13 +314,10 @@ function loadTopic(locale: Locale, slug: string): Topic {
   const lessons: Lesson[] = Object.entries(
     readYaml(`structure/${slug}/lessons/lessons.yaml`, record(lessonSchema)),
   ).map(([lesson, data]) => {
-    const descriptionsFile = localised(
-      locale,
-      `${slug}/lessons/${lesson}-resource-descriptions.yaml`,
-    );
+    const descriptionsFile = `${slug}/lessons/${lesson}-resource-descriptions.yaml`;
     const descriptions =
-      descriptionsFile in yamlFiles
-        ? readYaml(descriptionsFile, record(z.object({ description: z.string() })))
+      `${DEFAULT_LOCALE}/${descriptionsFile}` in yamlFiles
+        ? readText(locale, descriptionsFile, record(z.object({ description: z.string() })))
         : {};
     return {
       topic: slug,

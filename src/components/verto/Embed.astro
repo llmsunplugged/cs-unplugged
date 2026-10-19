@@ -1,12 +1,16 @@
 ---
+import type { Locale } from "../../lib/content";
+import { t } from "../../lib/i18n";
+
 interface Props {
   src: string;
 }
 
 const { src } = Astro.props;
+const locale = Astro.currentLocale as Locale;
 const title = src.includes("scratch.mit.edu")
-  ? "Scratch project"
-  : "Embedded content";
+  ? t(locale, "Scratch project")
+  : t(locale, "Embedded content");
 ---
 
 <iframe

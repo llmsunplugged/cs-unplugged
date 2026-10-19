@@ -22,3 +22,11 @@ h2,
   font-family: var(--font-csu-headings), var(--at-font-body);
   font-weight: 400;
 }
+
+/* Chinese pages: neither face has CJK glyphs, so name each platform's
+   simplified Chinese face rather than leave the choice to the browser */
+:root:lang(zh-Hans) {
+  --at-font-body:
+    var(--font-public-sans, "Public Sans"), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+}

@@ -3,25 +3,27 @@ import Page from "../../layouts/Page.astro";
 import type { Locale } from "../../lib/content";
 import { localePaths } from "../../lib/paths";
 import { heroes } from "../../lib/heroes";
+import { translator } from "../../lib/i18n";
 
 export const getStaticPaths = localePaths;
 
 const locale = Astro.params.locale as Locale;
+const _ = translator(locale);
 ---
 
-<Page {locale} title="Search" hero={heroes.section("search")}>
+<Page {locale} title={_("Search")} hero={heroes.section("search")}>
   <form
     class="search"
     role="search"
     data-pagefind={`${import.meta.env.BASE_URL}pagefind/pagefind.js`}
   >
-    <label for="q">Search lessons, challenges and printables</label>
+    <label for="q">{_("Search lessons, challenges and printables")}</label>
     <input id="q" name="q" type="search" autocomplete="off" />
     <div class="search__filters"></div>
   </form>
   <p class="search__summary" role="status"></p>
   <ol class="search__results"></ol>
-  <noscript>Search needs JavaScript.</noscript>
+  <noscript>{_("Search needs JavaScript.")}</noscript>
 </Page>
 
 <script>
