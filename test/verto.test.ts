@@ -61,6 +61,14 @@ describe("vertoToMdx", () => {
     ).toBe("[a](/en/topics/error-detection-and-correction/whats-it-all-about/)\n");
   });
 
+  it("resolves named routes in double quotes, keeping a query string", () => {
+    expect(
+      vertoToMdx(
+        "[a](\"resources:resource\" \"sorting-network-cards\") [b]('resources:resource' 'x'?type=riding_hood)\n",
+      ).mdx,
+    ).toBe("[a](/en/resources/sorting-network-cards/) [b](/en/resources/x/?type=riding_hood)\n");
+  });
+
   it("refuses a tag it does not know", () => {
     expect(() => vertoToMdx('{boxed-text type="x"}\n')).toThrow(/unknown verto tag/);
   });

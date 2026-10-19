@@ -73,13 +73,17 @@ function inlineTags(line: string, images: string[]): string {
 }
 
 function namedRoutes(line: string, notes: string[]): string {
-  return line.replaceAll(/\]\('([a-z_:]+)'((?:\s+'[^']*')+)\)/g, (whole, route: string, raw) => {
-    const resolve = NAMED_ROUTES[route];
-    if (!resolve) throw new Error(`unknown named route in link: ${whole}`);
-    notes.push(`named route ${route} resolved to a path`);
-    const args = Array.from((raw as string).matchAll(/'([^']*)'/g), (m) => m[1]!);
-    return `](${resolve(...args)})`;
-  });
+  // either quote, and an optional query string after the arguments
+  return line.replaceAll(
+    /\]\((['"])([a-z_:]+)\1((?:\s+(['"])[^'"]*\4)+)(\?[^)\s]*)?\)/g,
+    (whole, _quote, route: string, raw: string, _argQuote, query = "") => {
+      const resolve = NAMED_ROUTES[route];
+      if (!resolve) throw new Error(`unknown named route in link: ${whole}`);
+      notes.push(`named route ${route} resolved to a path`);
+      const args = Array.from(raw.matchAll(/['"]([^'"]*)['"]/g), (m) => m[1]!);
+      return `](${resolve(...args)}${query as string})`;
+    },
+  );
 }
 
 /** A block tag whose arguments run over several lines becomes one line. */
