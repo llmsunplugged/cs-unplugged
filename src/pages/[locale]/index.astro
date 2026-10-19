@@ -55,16 +55,26 @@ const home = await getEntry("docs", docId(locale, "general/home")!);
 
   <h2>{_("For educators")}</h2>
   <CardGrid columns={3}>
-    <Card headingLevel="h3" title={_("Topics")} href={url(locale, "topics")} />
+    <Card
+      headingLevel="h3"
+      title={_("Topics")}
+      href={url(locale, "topics")}
+      image={image(heroes.section("topics"))}
+      imageAlt=""
+    />
     <Card
       headingLevel="h3"
       title={_("Printables")}
       href={url(locale, "resources")}
+      image={image(heroes.section("resources"))}
+      imageAlt=""
     />
     <Card
       headingLevel="h3"
       title={_("Curriculum Integrations")}
       href={url(locale, "topics", "curriculum-integrations")}
+      image={image(heroes.section("curriculum-integrations"))}
+      imageAlt=""
     />
   </CardGrid>
 
@@ -74,11 +84,15 @@ const home = await getEntry("docs", docId(locale, "general/home")!);
       headingLevel="h3"
       title={_("Distance lessons")}
       href={url(locale, "at-a-distance")}
+      image={image(heroes.section("at-a-distance"))}
+      imageAlt=""
     />
     <Card
       headingLevel="h3"
       title={_("MOOC (Online Course)")}
       href={url(locale, "moocs")}
+      image={image(heroes.general("moocs"))}
+      imageAlt=""
     />
   </CardGrid>
 
@@ -88,6 +102,8 @@ const home = await getEntry("docs", docId(locale, "general/home")!);
       headingLevel="h3"
       title={_("Plugging it in")}
       href={url(locale, "plugging-it-in")}
+      image={image(heroes.section("plugging-it-in"))}
+      imageAlt=""
     />
   </CardGrid>
 
@@ -97,6 +113,8 @@ const home = await getEntry("docs", docId(locale, "general/home")!);
       headingLevel="h3"
       title={_("Activities")}
       href={url(locale, "at-home")}
+      image={image(heroes.section("at-home"))}
+      imageAlt=""
     />
   </CardGrid>
 
