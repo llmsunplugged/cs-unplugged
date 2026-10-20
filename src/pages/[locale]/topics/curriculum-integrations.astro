@@ -1,6 +1,9 @@
 ---
+import Card from "astro-theme-university/components/Card.astro";
+import CardGrid from "astro-theme-university/components/CardGrid.astro";
 import Page from "../../../layouts/Page.astro";
 import { getTopics, type Locale } from "../../../lib/content";
+import { image } from "../../../lib/images";
 import { localePaths } from "../../../lib/paths";
 import { integrationUrl, topicUrl, url } from "../../../lib/urls";
 import { heroes } from "../../../lib/heroes";
@@ -10,7 +13,9 @@ export const getStaticPaths = localePaths;
 
 const locale = Astro.params.locale as Locale;
 const _ = translator(locale);
-const topics = getTopics(locale);
+const topics = getTopics(locale).filter(
+  (topic) => topic.integrations.length > 0,
+);
 ---
 
 <Page
@@ -19,36 +24,35 @@ const topics = getTopics(locale);
   hero={heroes.section("curriculum-integrations")}
   breadcrumbs={[{ text: _("Topics"), href: url(locale, "topics") }]}
 >
-  <table>
-    <thead>
-      <tr>
-        <th>{_("Topic")}</th>
-        <th>{_("Activity")}</th>
-        <th>{_("Curriculum areas")}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {topics.flatMap((topic) =>
-        topic.integrations.map((integration) => (
-          <tr>
-            <td>
-              <a href={topicUrl(locale, topic.slug)}>{topic.title}</a>
-            </td>
-            <td>
-              <a href={integrationUrl(locale, integration)}>
-                {integration.title}
-              </a>
-            </td>
-            <td>
-              {integration.areas.map((area) => (
-                <span class:list={["badge", `badge--${area.colour}`]}>
-                  {area.name}
-                </span>
-              ))}
-            </td>
-          </tr>
-        )),
-      )}
-    </tbody>
-  </table>
+  {topics.map((topic) => (
+    <>
+      <h2>
+        <a href={topicUrl(locale, topic.slug)}>{topic.title}</a>
+      </h2>
+      <CardGrid columns={3}>
+        {topic.integrations.map((integration) => (
+          <Card
+            headingLevel="h3"
+            title={integration.title}
+            href={integrationUrl(locale, integration)}
+            image={image(heroes.integration(topic.slug, integration.slug))}
+            imageAlt=""
+          >
+            {integration.areas.map((area) => (
+              <span class:list={["badge", `badge--${area.colour}`]}>
+                {area.name}
+              </span>
+            ))}
+          </Card>
+        ))}
+      </CardGrid>
+    </>
+  ))}
 </Page>
+
+<style>
+  /* the heroes are 21:9; showing them whole keeps the cards short */
+  :global(.at-card-image) {
+    aspect-ratio: 21 / 9;
+  }
+</style>

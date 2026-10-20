@@ -24,7 +24,6 @@ msgstr ""
 #: src/pages/[locale]/topics/[topic]/index.astro
 #: src/pages/[locale]/topics/[topic]/other-resources.astro
 #: src/pages/[locale]/topics/[topic]/whats-it-all-about.astro
-#: src/pages/[locale]/topics/curriculum-integrations.astro
 #: src/lib/client-strings.ts
 msgid "Topic"
 msgstr ""
@@ -41,7 +40,6 @@ msgid "Topics"
 msgstr ""
 
 #: src/components/LessonMeta.astro
-#: src/pages/[locale]/topics/[topic]/index.astro
 #: src/lib/client-strings.ts
 msgid "Duration"
 msgstr ""
@@ -56,7 +54,6 @@ msgid "Suitability"
 msgstr ""
 
 #: src/components/LessonMeta.astro
-#: src/pages/[locale]/topics/curriculum-integrations.astro
 msgid "Curriculum Areas"
 msgstr ""
 
@@ -236,11 +233,11 @@ msgid "Start here"
 msgstr ""
 
 #: src/pages/[locale]/at-a-distance/index.astro
-msgid "Introduction"
+msgid "How to deliver CS Unplugged at a distance"
 msgstr ""
 
 #: src/pages/[locale]/at-a-distance/index.astro
-msgid "How to deliver CS Unplugged at a distance"
+msgid "Introduction"
 msgstr ""
 
 #: src/pages/[locale]/at-a-distance/index.astro
@@ -585,7 +582,6 @@ msgid "Search needs JavaScript."
 msgstr ""
 
 #: src/pages/[locale]/topics/[topic]/[lesson]/index.astro
-#: src/pages/[locale]/topics/[topic]/index.astro
 msgid "Lesson"
 msgstr ""
 
@@ -632,10 +628,6 @@ msgstr ""
 #: src/pages/[locale]/topics/[topic]/index.astro
 #, python-format
 msgid "Ages %(min_age)s to %(max_age)s"
-msgstr ""
-
-#: src/pages/[locale]/topics/[topic]/index.astro
-msgid "Programming"
 msgstr ""
 
 #: src/pages/[locale]/topics/[topic]/index.astro
@@ -695,10 +687,6 @@ msgstr ""
 #: src/pages/[locale]/topics/[topic]/programming/[challenge]/index.astro
 #, python-format
 msgid "Show %(name)s solution"
-msgstr ""
-
-#: src/pages/[locale]/topics/curriculum-integrations.astro
-msgid "Activity"
 msgstr ""
 
 #: src/pages/[locale]/topics/glossary.astro

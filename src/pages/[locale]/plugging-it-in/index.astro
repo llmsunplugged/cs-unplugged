@@ -1,6 +1,9 @@
 ---
+import Card from "astro-theme-university/components/Card.astro";
+import CardGrid from "astro-theme-university/components/CardGrid.astro";
 import Page from "../../../layouts/Page.astro";
 import { getTopics, type Locale } from "../../../lib/content";
+import { image } from "../../../lib/images";
 import { editorChallenges, localePaths } from "../../../lib/paths";
 import { editorLessonUrl } from "../../../lib/urls";
 import { heroes } from "../../../lib/heroes";
@@ -26,19 +29,30 @@ const topics = getTopics(locale).filter((topic) =>
   {topics.map((topic) => (
     <>
       <h2>{topic.title}</h2>
-      <ul>
+      <CardGrid columns={3}>
         {topic.lessons
           .filter((lesson) => editorChallenges(lesson).length > 0)
           .map((lesson) => (
-            <li>
-              <a href={editorLessonUrl(locale, lesson)}>{lesson.title}</a> (
+            <Card
+              headingLevel="h3"
+              title={lesson.title}
+              href={editorLessonUrl(locale, lesson)}
+              image={image(heroes.lesson(topic.slug, lesson.slug))}
+              imageAlt=""
+            >
               {_("%(number)s challenges", {
                 number: editorChallenges(lesson).length,
               })}
-              )
-            </li>
+            </Card>
           ))}
-      </ul>
+      </CardGrid>
     </>
   ))}
 </Page>
+
+<style>
+  /* the heroes are 21:9; showing them whole keeps the cards short */
+  :global(.at-card-image) {
+    aspect-ratio: 21 / 9;
+  }
+</style>

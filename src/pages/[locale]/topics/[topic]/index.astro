@@ -1,17 +1,14 @@
 ---
+import Card from "astro-theme-university/components/Card.astro";
+import CardGrid from "astro-theme-university/components/CardGrid.astro";
 import Doc from "../../../../components/Doc.astro";
 import Page from "../../../../layouts/Page.astro";
 import type { Locale, Topic } from "../../../../lib/content";
+import { image } from "../../../../lib/images";
 import { heroes } from "../../../../lib/heroes";
 import { durationLabel } from "../../../../lib/lessons";
 import { topicPaths } from "../../../../lib/paths";
-import {
-  integrationUrl,
-  lessonChallengesUrl,
-  lessonUrl,
-  topicUrl,
-  url,
-} from "../../../../lib/urls";
+import { integrationUrl, lessonUrl, topicUrl, url } from "../../../../lib/urls";
 import { translator } from "../../../../lib/i18n";
 
 export const getStaticPaths = topicPaths;
@@ -64,56 +61,50 @@ const ageGroups = [
           max_age: group.max,
         })}
       </h3>
-      <table>
-        <thead>
-          <tr>
-            <th>{_("Lesson")}</th>
-            <th>{_("Duration")}</th>
-            <th>{_("Programming")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {group.lessons.map(({ lesson, number }) => (
-            <tr>
-              <td>
-                {number}. <a href={lessonUrl(locale, lesson)}>{lesson.title}</a>
-              </td>
-              <td>
-                {lesson.duration && durationLabel(locale, lesson.duration)}
-              </td>
-              <td>
-                {lesson.challenges.length > 0 && (
-                  <a href={lessonChallengesUrl(locale, lesson)}>
-                    {_("%(number)s challenges", {
-                      number: lesson.challenges.length,
-                    })}
-                  </a>
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <CardGrid columns={3}>
+        {group.lessons.map(({ lesson, number }) => (
+          <Card
+            headingLevel="h4"
+            title={`${number}. ${lesson.title}`}
+            href={lessonUrl(locale, lesson)}
+            image={image(heroes.lesson(topic.slug, lesson.slug))}
+            imageAlt=""
+          >
+            {[
+              lesson.duration && durationLabel(locale, lesson.duration),
+              lesson.challenges.length > 0 &&
+                _("%(number)s challenges", {
+                  number: lesson.challenges.length,
+                }),
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </Card>
+        ))}
+      </CardGrid>
     </>
   ))}
 
   {topic.integrations.length > 0 && (
     <>
       <h2>{_("Curriculum integrations")}</h2>
-      <ul>
+      <CardGrid columns={3}>
         {topic.integrations.map((integration) => (
-          <li>
-            <a href={integrationUrl(locale, integration)}>
-              {integration.title}
-            </a>{" "}
+          <Card
+            headingLevel="h3"
+            title={integration.title}
+            href={integrationUrl(locale, integration)}
+            image={image(heroes.integration(topic.slug, integration.slug))}
+            imageAlt=""
+          >
             {integration.areas.map((area) => (
               <span class:list={["badge", `badge--${area.colour}`]}>
                 {area.name}
               </span>
             ))}
-          </li>
+          </Card>
         ))}
-      </ul>
+      </CardGrid>
     </>
   )}
 
@@ -126,3 +117,10 @@ const ageGroups = [
     </a>
   </p>
 </Page>
+
+<style>
+  /* the heroes are 21:9; showing them whole keeps the cards short */
+  :global(.at-card-image) {
+    aspect-ratio: 21 / 9;
+  }
+</style>

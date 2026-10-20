@@ -1,5 +1,6 @@
 ---
-import { Image } from "astro:assets";
+import Card from "astro-theme-university/components/Card.astro";
+import CardGrid from "astro-theme-university/components/CardGrid.astro";
 import Doc from "../../../../../components/Doc.astro";
 import LessonMeta from "../../../../../components/LessonMeta.astro";
 import Outcomes from "../../../../../components/Outcomes.astro";
@@ -60,28 +61,25 @@ const thumbnail = (slug: string) =>
   {lesson.printables.length > 0 && (
     <>
       <h2 id="printables">{_("Printables")}</h2>
-      <ul class="printables">
+      <CardGrid columns={3}>
         {lesson.printables.map((printable) => {
           const resource = findResource(printable.slug);
-          const image = thumbnail(printable.slug);
           return (
-            <li>
-              {image && <Image src={image} alt="" width={96} />}
-              <span>
-                {resource ? (
-                  <a href={resourceUrl(locale, resource.slug)}>
-                    {resourceName(locale, resource.slug)}
-                  </a>
-                ) : (
-                  // a resource with no generated PDFs has no page to link to
-                  printable.slug
-                )}
-                {printable.description && ` — ${printable.description}`}
-              </span>
-            </li>
+            <Card
+              headingLevel="h3"
+              title={
+                resource ? resourceName(locale, resource.slug) : printable.slug
+              }
+              // a resource with no generated PDFs has no page to link to
+              href={resource && resourceUrl(locale, resource.slug)}
+              image={thumbnail(printable.slug)}
+              imageAlt=""
+            >
+              {printable.description}
+            </Card>
           );
         })}
-      </ul>
+      </CardGrid>
     </>
   )}
 
