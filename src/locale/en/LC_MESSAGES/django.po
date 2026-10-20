@@ -349,14 +349,6 @@ msgid "Try something different away from the screen"
 msgstr ""
 
 #: src/pages/[locale]/index.astro
-msgid "New!"
-msgstr ""
-
-#: src/pages/[locale]/index.astro
-msgid "Adapted CS Unplugged lessons for teaching students and educators online"
-msgstr ""
-
-#: src/pages/[locale]/index.astro
 msgid "What is Computer Science?"
 msgstr ""
 
@@ -392,11 +384,15 @@ msgid "Distance lessons"
 msgstr ""
 
 #: src/pages/[locale]/index.astro
+msgid "Adapted CS Unplugged lessons for teaching students and educators online"
+msgstr ""
+
+#: src/pages/[locale]/index.astro
 msgid "MOOC (Online Course)"
 msgstr ""
 
 #: src/pages/[locale]/index.astro
-msgid "For students"
+msgid "For students and families"
 msgstr ""
 
 #: src/pages/[locale]/index.astro
@@ -409,15 +405,7 @@ msgid "Plugging it in"
 msgstr ""
 
 #: src/pages/[locale]/index.astro
-msgid "Activities"
-msgstr ""
-
-#: src/pages/[locale]/index.astro
 msgid "The original activities are still available at"
-msgstr ""
-
-#: src/pages/[locale]/index.astro
-msgid "Classic CS Unplugged"
 msgstr ""
 
 #: src/pages/[locale]/moocs/index.astro

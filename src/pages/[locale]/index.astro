@@ -1,6 +1,5 @@
 ---
 import { getEntry } from "astro:content";
-import { Image } from "astro:assets";
 import Card from "astro-theme-university/components/Card.astro";
 import CardGrid from "astro-theme-university/components/CardGrid.astro";
 import Page from "../../layouts/Page.astro";
@@ -27,15 +26,6 @@ const home = await getEntry("docs", docId(locale, "general/home")!);
   text="general/home"
   description={home?.body?.trim()}
 >
-  <p>
-    <a class="at-button" href={url(locale, "at-a-distance")}>
-      <strong>{_("New!")}</strong>
-      {_(
-        "Adapted CS Unplugged lessons for teaching students and educators online",
-      )}
-    </a>
-  </p>
-
   <CardGrid columns={2}>
     <Card
       headingLevel="h2"
@@ -86,7 +76,11 @@ const home = await getEntry("docs", docId(locale, "general/home")!);
       href={url(locale, "at-a-distance")}
       image={image(heroes.section("at-a-distance"))}
       imageAlt=""
-    />
+    >
+      {_(
+        "Adapted CS Unplugged lessons for teaching students and educators online",
+      )}
+    </Card>
     <Card
       headingLevel="h3"
       title={_("MOOC (Online Course)")}
@@ -96,7 +90,7 @@ const home = await getEntry("docs", docId(locale, "general/home")!);
     />
   </CardGrid>
 
-  <h2>{_("For students")}</h2>
+  <h2>{_("For students and families")}</h2>
   <CardGrid columns={3}>
     <Card
       headingLevel="h3"
@@ -105,28 +99,18 @@ const home = await getEntry("docs", docId(locale, "general/home")!);
       image={image(heroes.section("plugging-it-in"))}
       imageAlt=""
     />
-  </CardGrid>
-
-  <h2>{_("At home")}</h2>
-  <CardGrid columns={3}>
     <Card
       headingLevel="h3"
-      title={_("Activities")}
+      title={_("At home")}
       href={url(locale, "at-home")}
       image={image(heroes.section("at-home"))}
       imageAlt=""
     />
   </CardGrid>
 
-  <p class="lead">{_("The original activities are still available at")}</p>
   <p>
-    <a href="https://classic.csunplugged.org/">
-      <Image
-        src={image("img/cs-unplugged-classic-logo.svg")}
-        alt={_("Classic CS Unplugged")}
-        width={280}
-      />
-    </a>
+    {_("The original activities are still available at")}{" "}
+    <a href="https://classic.csunplugged.org/">classic.csunplugged.org</a>.
   </p>
 </Page>
 
