@@ -3,6 +3,7 @@ import Card from "astro-theme-university/components/Card.astro";
 import CardGrid from "astro-theme-university/components/CardGrid.astro";
 import Page from "../../../layouts/Page.astro";
 import type { Locale } from "../../../lib/content";
+import { image } from "../../../lib/images";
 import { localePaths } from "../../../lib/paths";
 import { resourceName, resources } from "../../../lib/resources";
 import { resourceUrl } from "../../../lib/urls";
@@ -13,12 +14,6 @@ export const getStaticPaths = localePaths;
 
 const locale = Astro.params.locale as Locale;
 const _ = translator(locale);
-const thumbnails = import.meta.glob<{ default: ImageMetadata }>(
-  "../../../assets/img/resources/*/thumbnail.png",
-  {
-    eager: true,
-  },
-);
 ---
 
 <Page
@@ -34,12 +29,15 @@ const thumbnails = import.meta.glob<{ default: ImageMetadata }>(
         imageAlt=""
         title={resourceName(locale, resource.slug)}
         href={resourceUrl(locale, resource.slug)}
-        image={
-          thumbnails[
-            `../../../assets/img/resources/${resource.slug}/thumbnail.png`
-          ]?.default
-        }
+        image={image(heroes.resource(resource.slug))}
       />
     ))}
   </CardGrid>
 </Page>
+
+<style>
+  /* the heroes are 21:9; showing them whole keeps the cards short */
+  :global(.at-card-image) {
+    aspect-ratio: 21 / 9;
+  }
+</style>
