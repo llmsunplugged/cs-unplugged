@@ -1,6 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import Callout from "astro-theme-university/components/Callout.astro";
+import Card from "astro-theme-university/components/Card.astro";
+import CardGrid from "astro-theme-university/components/CardGrid.astro";
 import Suitability from "../../../components/at-a-distance/Suitability.astro";
 import Page from "../../../layouts/Page.astro";
 import {
@@ -49,32 +51,32 @@ const principles = url(locale, "principles");
   </div>
 
   <h2>{_("Start here")}</h2>
-  <a class="distance-item" href={distanceUrl(locale, "delivery-guide")}>
-    <span class="distance-item__title">
-      <small>{_("Introduction")}</small>
-      {_("How to deliver CS Unplugged at a distance")}
-    </span>
-    <Image
-      src={image("img/at_a_distance/computer-thumbs-up.png")}
-      alt=""
-      width={96}
-    />
-  </a>
+  <CardGrid columns={3}>
+    <Card
+      headingLevel="h3"
+      title={_("How to deliver CS Unplugged at a distance")}
+      href={distanceUrl(locale, "delivery-guide")}
+      image={image(heroes.atADistance("delivery-guide"))}
+      imageAlt=""
+    >
+      {_("Introduction")}
+    </Card>
+  </CardGrid>
 
   <h2>{_("Lessons")}</h2>
-  <ul class="distance-lessons">
+  <CardGrid columns={3}>
     {getDistanceLessons(locale).map((lesson) => (
-      <li class="distance-item">
-        {lesson.icon && (
-          <Image src={image(lesson.icon)} alt="" class="distance-item__icon" />
-        )}
-        <h3 class="distance-item__title">
-          <a href={distanceLessonUrl(locale, lesson)}>{lesson.title}</a>
-        </h3>
+      <Card
+        headingLevel="h3"
+        title={lesson.title}
+        href={distanceLessonUrl(locale, lesson)}
+        image={image(heroes.atADistance(lesson.slug))}
+        imageAlt=""
+      >
         <Suitability {locale} {lesson} />
-      </li>
+      </Card>
     ))}
-  </ul>
+  </CardGrid>
 </Page>
 
 <style>
@@ -90,62 +92,8 @@ const principles = url(locale, "principles");
     height: auto;
   }
 
-  .distance-lessons {
-    padding: 0;
-    list-style: none;
-  }
-
-  .distance-item {
-    --atd-colour: #800256;
-
-    display: flex;
-    position: relative;
-    flex-wrap: wrap;
-    gap: var(--at-spacing-sm) var(--at-spacing-lg);
-    align-items: center;
-    justify-content: space-between;
-    margin-block-end: var(--at-spacing-md);
-    padding: var(--at-spacing-sm) var(--at-spacing-md);
-    border: 1px solid var(--at-border);
-    border-inline-start: 0.375rem solid var(--atd-colour);
-    border-radius: var(--at-border-radius);
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .distance-item:hover,
-  .distance-item:focus-within {
-    background-color: var(--at-bg-alt);
-  }
-
-  .distance-item__title {
-    flex: 1 1 14rem;
-    margin: 0;
-    font-size: var(--at-font-size-h4);
-  }
-
-  .distance-item__title small {
-    display: block;
-    font-size: var(--at-font-size-sm);
-  }
-
-  /* the whole row follows the lesson's link */
-  .distance-item__title a::after {
-    position: absolute;
-    inset: 0;
-    content: "";
-  }
-
-  .distance-item__icon {
-    width: auto;
-    max-height: 5rem;
-  }
-
-  .distance-item img {
-    height: auto;
-  }
-
-  .distance-item :global(.suitability) {
-    flex: 0 1 22rem;
+  /* the heroes are 21:9; showing them whole keeps the cards short */
+  :global(.at-card-image) {
+    aspect-ratio: 21 / 9;
   }
 </style>
