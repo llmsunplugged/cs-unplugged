@@ -372,6 +372,7 @@ msgstr ""
 #: src/pages/[locale]/index.astro
 #: src/pages/[locale]/topics/[topic]/index.astro
 #: src/pages/[locale]/topics/curriculum-integrations.astro
+#: src/pages/[locale]/topics/index.astro
 msgid "Curriculum Integrations"
 msgstr ""
 
@@ -678,6 +679,7 @@ msgid "Show %(name)s solution"
 msgstr ""
 
 #: src/pages/[locale]/topics/glossary.astro
+#: src/pages/[locale]/topics/index.astro
 msgid "Glossary"
 msgstr ""
 
@@ -687,12 +689,15 @@ msgid "The following glossary terms are not yet available in %(language)s. Sorry
 msgstr ""
 
 #: src/pages/[locale]/topics/index.astro
+msgid "lesson"
+msgstr ""
+
+#: src/pages/[locale]/topics/index.astro
 msgid "lessons"
 msgstr ""
 
 #: src/pages/[locale]/topics/index.astro
-#, python-format
-msgid "See also the <a href=\"%(integrations)s\">curriculum integrations</a> for every topic, and the <a href=\"%(glossary)s\">glossary</a>."
+msgid "See also"
 msgstr ""
 
 #: src/site-config.ts

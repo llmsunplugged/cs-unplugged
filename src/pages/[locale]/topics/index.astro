@@ -24,19 +24,29 @@ const _ = translator(locale);
         href={topicUrl(locale, topic.slug)}
         image={image(heroes.topic(topic.slug))}
       >
-        {`${topic.lessons.length} ${_("lessons")}`}
+        {`${topic.lessons.length} ${
+          topic.lessons.length === 1 ? _("lesson") : _("lessons")
+        }`}
       </Card>
     ))}
   </CardGrid>
-  <p
-    set:html={_(
-      'See also the <a href="%(integrations)s">curriculum integrations</a> for every topic, and the <a href="%(glossary)s">glossary</a>.',
-      {
-        integrations: url(locale, "topics", "curriculum-integrations"),
-        glossary: glossaryUrl(locale),
-      },
-    )}
-  />
+  <h2>{_("See also")}</h2>
+  <CardGrid columns={3}>
+    <Card
+      headingLevel="h3"
+      title={_("Curriculum integrations")}
+      href={url(locale, "topics", "curriculum-integrations")}
+      image={image(heroes.section("curriculum-integrations"))}
+      imageAlt=""
+    />
+    <Card
+      headingLevel="h3"
+      title={_("Glossary")}
+      href={glossaryUrl(locale)}
+      image={image(heroes.section("glossary"))}
+      imageAlt=""
+    />
+  </CardGrid>
 </Page>
 
 <style>
