@@ -1,19 +1,13 @@
 ---
 import Page from "../../../../../layouts/Page.astro";
 import type { Lesson, Locale, Topic } from "../../../../../lib/content";
-import {
-  editorChallenges,
-  editorLanguages,
-  lessonPaths,
-} from "../../../../../lib/paths";
+import { editorChallenges, editorLanguages, lessonPaths } from "../../../../../lib/paths";
 import { editorUrl, lessonUrl, url } from "../../../../../lib/urls";
 import { heroes } from "../../../../../lib/heroes";
 import { translator } from "../../../../../lib/i18n";
 
 export const getStaticPaths = () =>
-  lessonPaths().filter(
-    ({ props }) => editorChallenges(props.lesson).length > 0,
-  );
+  lessonPaths().filter(({ props }) => editorChallenges(props.lesson).length > 0);
 
 const locale = Astro.params.locale as Locale;
 const _ = translator(locale);
@@ -25,9 +19,7 @@ const { topic, lesson } = Astro.props as { topic: Topic; lesson: Lesson };
   title={lesson.title}
   hero={heroes.lesson(topic.slug, lesson.slug)}
   text={`${topic.slug}/lessons/${lesson.slug}`}
-  breadcrumbs={[
-    { text: _("Plugging it in"), href: url(locale, "plugging-it-in") },
-  ]}
+  breadcrumbs={[{ text: _("Plugging it in"), href: url(locale, "plugging-it-in") }]}
 >
   <p>
     {_("Programming challenges for the unplugged lesson")}{" "}
@@ -43,31 +35,21 @@ const { topic, lesson } = Astro.props as { topic: Topic; lesson: Lesson };
       </tr>
     </thead>
     <tbody>
-      {editorChallenges(lesson).map((challenge) => (
-        <tr>
-          <td>
-            {challenge.set}.{challenge.number}
-          </td>
-          <td>{challenge.title}</td>
-          <td>
-            {challenge.languages
-              .filter((language) =>
-                editorLanguages(challenge).some(
-                  (slug) => slug === language.slug,
-                ),
-              )
-              .map((language) => (
-                <a
-                  class="language-link"
-                  href={editorUrl(locale, lesson, challenge, language.slug)}
-                >
-                  {language.name}
-                </a>
-              ))}
-          </td>
-          <td>{challenge.difficulty.name}</td>
-        </tr>
-      ))}
+      {editorChallenges(lesson).map((challenge) => <tr>
+        <td>{challenge.set}.{challenge.number}</td>
+        <td>{challenge.title}</td>
+        <td>
+          {challenge.languages
+            .filter((language) => editorLanguages(challenge).some((slug) => slug === language.slug))
+            .map((language) => <a
+              class="language-link"
+              href={editorUrl(locale, lesson, challenge, language.slug)}
+            >
+              {language.name}
+            </a>)}
+        </td>
+        <td>{challenge.difficulty.name}</td>
+      </tr>)}
     </tbody>
   </table>
 </Page>

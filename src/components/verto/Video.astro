@@ -9,8 +9,7 @@ interface Props {
 
 const { url } = Astro.props;
 const title = t(Astro.currentLocale as Locale, "Video");
-const youtube =
-  /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([\w-]+)/.exec(url)?.[1];
+const youtube = /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([\w-]+)/.exec(url)?.[1];
 const vimeo = /vimeo\.com\/(?:video\/)?(\d+)/.exec(url)?.[1];
 if (!youtube && !vimeo) throw new Error(`unsupported video host: ${url}`);
 ---

@@ -32,19 +32,17 @@ const topics = getTopics(locale).filter((topic) =>
       <CardGrid columns={3}>
         {topic.lessons
           .filter((lesson) => editorChallenges(lesson).length > 0)
-          .map((lesson) => (
-            <Card
-              headingLevel="h3"
-              title={lesson.title}
-              href={editorLessonUrl(locale, lesson)}
-              image={image(heroes.lesson(topic.slug, lesson.slug))}
-              imageAlt=""
-            >
-              {_("%(number)s challenges", {
-                number: editorChallenges(lesson).length,
-              })}
-            </Card>
-          ))}
+          .map((lesson) => <Card
+            headingLevel="h3"
+            title={lesson.title}
+            href={editorLessonUrl(locale, lesson)}
+            image={image(heroes.lesson(topic.slug, lesson.slug))}
+            imageAlt=""
+          >
+            {_("%(number)s challenges", {
+              number: editorChallenges(lesson).length,
+            })}
+          </Card>)}
       </CardGrid>
     </>
   ))}

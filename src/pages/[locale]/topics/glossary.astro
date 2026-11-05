@@ -20,8 +20,7 @@ const locale = Astro.params.locale as Locale;
 const _ = translator(locale);
 // as upstream: the terms in this language, then the rest in English
 const terms = getGlossary(locale);
-const own = (slug: string) =>
-  locale === DEFAULT_LOCALE || isTranslated(locale, `glossary/${slug}`);
+const own = (slug: string) => locale === DEFAULT_LOCALE || isTranslated(locale, `glossary/${slug}`);
 const translated = terms.filter((term) => own(term.slug));
 const untranslated = terms.filter((term) => !own(term.slug));
 ---
@@ -39,16 +38,13 @@ const untranslated = terms.filter((term) => !own(term.slug));
       <Doc {locale} file={`glossary/${slug}`} />
     </>
   ))}
-  {untranslated.length > 0 && (
-    <Callout type="warning">
-      <strong>
-        {_(
-          "The following glossary terms are not yet available in %(language)s. Sorry about that!",
-          { language: LANGUAGES[locale].name },
-        )}
-      </strong>
-    </Callout>
-  )}
+  {untranslated.length > 0 && <Callout type="warning">
+    <strong>
+      {_("The following glossary terms are not yet available in %(language)s. Sorry about that!", {
+        language: LANGUAGES[locale].name,
+      })}
+    </strong>
+  </Callout>}
   {untranslated.map(({ slug, term }) => (
     <>
       <h2 id={slug} lang="en">

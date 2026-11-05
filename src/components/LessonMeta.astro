@@ -4,12 +4,7 @@
 // even here, inside a block whose text stays out of the index.
 import type { Locale } from "../lib/content";
 import { translator } from "../lib/i18n";
-import {
-  agesLabel,
-  durationLabel,
-  formatLabel,
-  type LessonSummary,
-} from "../lib/lessons";
+import { agesLabel, durationLabel, formatLabel, type LessonSummary } from "../lib/lessons";
 
 interface Props {
   locale: Locale;
@@ -25,18 +20,14 @@ const _ = translator(locale);
     <dt>{_("Format")}</dt>
     <dd data-pagefind-filter="format">{formatLabel(locale, lesson.format)}</dd>
   </div>
-  {lesson.topics.length > 0 && (
-    <div>
-      <dt>{lesson.topics.length === 1 ? _("Topic") : _("Topics")}</dt>
-      {lesson.topics.map((topic) => (
-        <dd>
-          <a href={topic.href} data-pagefind-filter="topic">
-            {topic.title}
-          </a>
-        </dd>
-      ))}
-    </div>
-  )}
+  {lesson.topics.length > 0 && <div>
+    <dt>{lesson.topics.length === 1 ? _("Topic") : _("Topics")}</dt>
+    {lesson.topics.map((topic) => <dd>
+      <a href={topic.href} data-pagefind-filter="topic">
+        {topic.title}
+      </a>
+    </dd>)}
+  </div>}
   <div>
     <dt>{_("Duration")}</dt>
     <dd data-pagefind-filter="duration">
@@ -45,35 +36,25 @@ const _ = translator(locale);
   </div>
   <div>
     <dt>{_("Ages")}</dt>
-    {lesson.ages.map((ages) => (
-      <dd data-pagefind-filter="ages">{agesLabel(locale, ages)}</dd>
-    ))}
+    {lesson.ages.map((ages) => <dd data-pagefind-filter="ages">{agesLabel(locale, ages)}</dd>)}
   </div>
-  {lesson.audiences.length > 0 && (
-    <div>
-      <dt>{_("Suitability")}</dt>
-      {lesson.audiences.map((audience) => (
-        <dd
-          class:list={["verdict", `verdict--${audience.verdict}`]}
-          data-pagefind-filter={
-            audience.verdict === "suitable"
-              ? `suitable for:${audience.name}`
-              : undefined
-          }
-        >
-          {audience.name}: <strong>{audience.label}</strong>
-        </dd>
-      ))}
-    </div>
-  )}
-  {lesson.curriculumAreas.length > 0 && (
-    <div>
-      <dt>{_("Curriculum areas")}</dt>
-      {lesson.curriculumAreas.map((area) => (
-        <dd data-pagefind-filter="curriculum area">{area.name}</dd>
-      ))}
-    </div>
-  )}
+  {lesson.audiences.length > 0 && <div>
+    <dt>{_("Suitability")}</dt>
+    {lesson.audiences.map((audience) => <dd
+      class:list={["verdict", `verdict--${audience.verdict}`]}
+      data-pagefind-filter={
+        audience.verdict === "suitable" ? `suitable for:${audience.name}` : undefined
+      }
+    >
+      {audience.name}: <strong>{audience.label}</strong>
+    </dd>)}
+  </div>}
+  {lesson.curriculumAreas.length > 0 && <div>
+    <dt>{_("Curriculum areas")}</dt>
+    {lesson.curriculumAreas.map((area) => <dd data-pagefind-filter="curriculum area">
+      {area.name}
+    </dd>)}
+  </div>}
 </dl>
 
 <style>

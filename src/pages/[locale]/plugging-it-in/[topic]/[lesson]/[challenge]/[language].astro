@@ -33,8 +33,7 @@ const dir = `${topic.slug}/programming-challenges/${challenge.slug}`;
 const challenges = editorChallenges(lesson, LANGUAGE);
 const otherLanguages = challenge.languages.filter(
   (language) =>
-    language.slug !== LANGUAGE &&
-    editorLanguages(challenge).some((slug) => slug === language.slug),
+    language.slug !== LANGUAGE && editorLanguages(challenge).some((slug) => slug === language.slug),
 );
 const index = challenges.findIndex((c) => c.slug === challenge.slug);
 const previous = challenges[index - 1];
@@ -77,16 +76,14 @@ const data = {
   <section class="editor">
     <div class="editor__info">
       <Doc {locale} file={`${dir}/${challenge.slug}`} />
-      {docId(locale, `${dir}/${LANGUAGE}-hints`) && (
-        <details class="panel panel--help">
-          <summary>
-            <strong>{_("Hints")}</strong>
-          </summary>
-          <div class="panel__body">
-            <Doc {locale} file={`${dir}/${LANGUAGE}-hints`} />
-          </div>
-        </details>
-      )}
+      {docId(locale, `${dir}/${LANGUAGE}-hints`) && <details class="panel panel--help">
+        <summary>
+          <strong>{_("Hints")}</strong>
+        </summary>
+        <div class="panel__body">
+          <Doc {locale} file={`${dir}/${LANGUAGE}-hints`} />
+        </div>
+      </details>}
       <details class="panel panel--help">
         <summary>
           <strong>{_("Programming reminders")}</strong>
@@ -97,21 +94,11 @@ const data = {
       </details>
     </div>
 
-    <div
-      class:list={[
-        "editor__code",
-        LANGUAGE !== "python" && "editor__code--wide",
-      ]}
-    >
+    <div class:list={["editor__code", LANGUAGE !== "python" && "editor__code--wide"]}>
       {LANGUAGE === "python" ? (
         <>
           <label for="code">{_("Enter your code in the editor below")}</label>
-          <textarea
-            id="code"
-            rows="16"
-            spellcheck="false"
-            autocapitalize="off"
-          />
+          <textarea id="code" rows="16" spellcheck="false" autocapitalize="off" />
         </>
       ) : (
         <>
@@ -125,19 +112,13 @@ const data = {
         <button type="button" id="check" class="at-button">
           {_("Test code")}
         </button>
-        <button
-          type="button"
-          id="download"
-          class="at-button at-button--outline"
-        >
+        <button type="button" id="download" class="at-button at-button--outline">
           {_("Download")}
         </button>
         <span id="runner-status" role="status"></span>
       </div>
       <noscript>
-        {_(
-          "Testing your code needs JavaScript, because Python runs in your browser.",
-        )}
+        {_("Testing your code needs JavaScript, because Python runs in your browser.")}
       </noscript>
     </div>
 
@@ -156,25 +137,23 @@ const data = {
                 <th>{_("Status")}</th>
               </tr>
             </thead>
-            {challenge.testCases.map((testCase) => (
-              <tbody data-test-case={testCase.id}>
-                <tr>
-                  <td>
-                    <pre>{testCase.given}</pre>
-                  </td>
-                  <td>
-                    <pre>{testCase.expected}</pre>
-                  </td>
-                  <td>
-                    <pre data-cell="output" />
-                  </td>
-                  <td data-cell="status">{_("Not yet run")}</td>
-                </tr>
-                <tr class="results__help">
-                  <td colspan="4" data-cell="help" />
-                </tr>
-              </tbody>
-            ))}
+            {challenge.testCases.map((testCase) => <tbody data-test-case={testCase.id}>
+              <tr>
+                <td>
+                  <pre>{testCase.given}</pre>
+                </td>
+                <td>
+                  <pre>{testCase.expected}</pre>
+                </td>
+                <td>
+                  <pre data-cell="output" />
+                </td>
+                <td data-cell="status">{_("Not yet run")}</td>
+              </tr>
+              <tr class="results__help">
+                <td colspan="4" data-cell="help" />
+              </tr>
+            </tbody>)}
           </table>
           <p class="editor__note">
             {_(
@@ -189,11 +168,9 @@ const data = {
 
   <nav class="editor__nav" aria-label={_("Challenges in this lesson")}>
     <span>
-      {previous && (
-        <a href={editorUrl(locale, lesson, previous, LANGUAGE)}>
-          {_("Previous challenge")}
-        </a>
-      )}
+      {previous && <a href={editorUrl(locale, lesson, previous, LANGUAGE)}>
+        {_("Previous challenge")}
+      </a>}
     </span>
     <span>
       {_("Challenge %(number)s of %(total)s", {
@@ -202,11 +179,9 @@ const data = {
       })}
     </span>
     <span>
-      {next && (
-        <a href={editorUrl(locale, lesson, next, LANGUAGE)}>
-          {_("Next challenge")}
-        </a>
-      )}
+      {next && <a href={editorUrl(locale, lesson, next, LANGUAGE)}>
+        {_("Next challenge")}
+      </a>}
     </span>
   </nav>
 
@@ -215,26 +190,20 @@ const data = {
       <strong>{_("Challenges in this lesson")}</strong>
     </summary>
     <ol class="panel__body editor__list">
-      {challenges.map((item) => (
-        <li>
-          <a
-            href={editorUrl(locale, lesson, item, LANGUAGE)}
-            aria-current={item.slug === challenge.slug ? "page" : undefined}
-          >
-            {item.set}.{item.number} {item.title}
-          </a>{" "}
-          <span class="badge" data-attempt={item.slug} />
-        </li>
-      ))}
+      {challenges.map((item) => <li>
+        <a
+          href={editorUrl(locale, lesson, item, LANGUAGE)}
+          aria-current={item.slug === challenge.slug ? "page" : undefined}
+        >
+          {item.set}.{item.number} {item.title}
+        </a
+        >{" "}
+        <span class="badge" data-attempt={item.slug} />
+      </li>)}
     </ol>
   </details>
 
-  <script
-    type="application/json"
-    id="editor-data"
-    set:html={JSON.stringify(data)}
-  />
-</Page>
+  <script type="application/json" id="editor-data" set:html={JSON.stringify(data)} /></Page>
 
 <script>
   import "../../../../../../scripts/editor.ts";
@@ -310,9 +279,7 @@ const data = {
     background: color-mix(in oklab, #e4ab0d 22%, transparent);
   }
 
-  .results
-    [data-status]:not([data-status="Passed"], [data-status="Syntax Error"])
-    td {
+  .results [data-status]:not([data-status="Passed"], [data-status="Syntax Error"]) td {
     background: color-mix(in oklab, #e30613 16%, transparent);
   }
 

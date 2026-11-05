@@ -1,13 +1,7 @@
 ---
 import BaseLayout from "astro-theme-university/layouts/BaseLayout.astro";
 import Callout from "astro-theme-university/components/Callout.astro";
-import {
-  DEFAULT_LOCALE,
-  isTranslated,
-  LANGUAGES,
-  type Locale,
-  LOCALES,
-} from "../lib/content";
+import { DEFAULT_LOCALE, isTranslated, LANGUAGES, type Locale, LOCALES } from "../lib/content";
 import { CLIENT_STRINGS } from "../lib/client-strings";
 import { t } from "../lib/i18n";
 import { image } from "../lib/images";
@@ -32,15 +26,7 @@ interface Props {
   text?: string;
 }
 
-const {
-  locale,
-  title,
-  description,
-  breadcrumbs = [],
-  kind,
-  hero,
-  text,
-} = Astro.props;
+const { locale, title, description, breadcrumbs = [], kind, hero, text } = Astro.props;
 
 // the same page in each language, which the footer links to
 const rest = Astro.url.pathname.slice(`/${locale}/`.length);
@@ -51,13 +37,9 @@ const available = LOCALES.filter(
 const fallback = !available.includes(locale);
 const absolute = (other: Locale) => new URL(localeUrl(other), Astro.site).href;
 const heroImage = hero ? image(hero) : undefined;
-const heroProps = heroImage
-  ? { heroTitle: title, heroImage, socialImage: heroImage }
-  : {};
+const heroProps = heroImage ? { heroTitle: title, heroImage, socialImage: heroImage } : {};
 const mainAttrs =
-  kind && !fallback
-    ? { "data-pagefind-body": "", "data-pagefind-filter": `type:${kind}` }
-    : {};
+  kind && !fallback ? { "data-pagefind-body": "", "data-pagefind-filter": `type:${kind}` } : {};
 ---
 
 <BaseLayout
@@ -73,65 +55,43 @@ const mainAttrs =
       type="application/json"
       id="ui-strings"
       set:html={JSON.stringify(
-        Object.fromEntries(
-          CLIENT_STRINGS.map((msgid) => [msgid, t(locale, msgid)]),
-        ),
+        Object.fromEntries(CLIENT_STRINGS.map((msgid) => [msgid, t(locale, msgid)])),
       )}
     />
     {fallback && <link rel="canonical" href={absolute(DEFAULT_LOCALE)} />}
     {available.map((other) => (
-      <link
-        rel="alternate"
-        hreflang={LANGUAGES[other].lang}
-        href={absolute(other)}
-      />
+      <link rel="alternate" hreflang={LANGUAGES[other].lang} href={absolute(other)} />
     ))}
 
-    <link
-      rel="alternate"
-      hreflang="x-default"
-      href={absolute(DEFAULT_LOCALE)}
-    />
+    <link rel="alternate" hreflang="x-default" href={absolute(DEFAULT_LOCALE)} />
   </Fragment>
-  {breadcrumbs.length > 0 && (
-    <nav class="breadcrumbs" aria-label="Breadcrumb" data-pagefind-ignore>
-      <ol>
-        {breadcrumbs.map((crumb) => (
-          <li>
-            <a href={crumb.href}>{crumb.text}</a>
-          </li>
-        ))}
-      </ol>
-    </nav>
-  )}
+  {breadcrumbs.length > 0 && <nav class="breadcrumbs" aria-label="Breadcrumb" data-pagefind-ignore>
+    <ol>
+      {breadcrumbs.map((crumb) => <li>
+        <a href={crumb.href}>{crumb.text}</a>
+      </li>)}
+    </ol>
+  </nav>}
   {!hero && <h1>{title}</h1>}
   {description && <p class="lead">{description}</p>}
-  {fallback && (
-    <Callout type="warning">
-      <Fragment
-        set:html={t(
-          locale,
-          "<h4>Sorry! This item is not yet available in %(language)s.</h4> <p>This item is available in the following languages:</p>",
-          { language: LANGUAGES[locale].name },
-        )
-          .replace("<h4>", "<p><strong>")
-          .replace("</h4>", "</strong></p>")}
-      />
-      <ul>
-        {available.map((other) => (
-          <li>
-            <a
-              href={localeUrl(other)}
-              lang={LANGUAGES[other].lang}
-              hreflang={LANGUAGES[other].lang}
-            >
-              {LANGUAGES[other].name}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </Callout>
-  )}
+  {fallback && <Callout type="warning">
+    <Fragment
+      set:html={t(
+        locale,
+        "<h4>Sorry! This item is not yet available in %(language)s.</h4> <p>This item is available in the following languages:</p>",
+        { language: LANGUAGES[locale].name },
+      )
+        .replace("<h4>", "<p><strong>")
+        .replace("</h4>", "</strong></p>")}
+    />
+    <ul>
+      {available.map((other) => <li>
+        <a href={localeUrl(other)} lang={LANGUAGES[other].lang} hreflang={LANGUAGES[other].lang}>
+          {LANGUAGES[other].name}
+        </a>
+      </li>)}
+    </ul>
+  </Callout>}
   <slot />
   <Fragment slot="footer-legal">
     <span aria-hidden="true">|</span>

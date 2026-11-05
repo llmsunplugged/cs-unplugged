@@ -56,11 +56,9 @@ const contents = [
   <nav class="contents" aria-labelledby="contents-heading" data-pagefind-ignore>
     <h2 id="contents-heading">{_("Table of contents")}</h2>
     <ul>
-      {contents.map((entry) => (
-        <li>
-          <a href={`#${entry.id}`}>{entry.text}</a>
-        </li>
-      ))}
+      {contents.map((entry) => <li>
+        <a href={`#${entry.id}`}>{entry.text}</a>
+      </li>)}
     </ul>
   </nav>
 
@@ -68,25 +66,17 @@ const contents = [
 
   <h2 id="activity-steps">{_("Activity steps")}</h2>
   <ol class="steps">
-    {activity.steps.map((step, index) => (
-      <li class="step">
-        <h3>{_("Step %(number)s", { number: index + 1 })}</h3>
-        <Image
-          src={image(step.image)}
-          alt={step.imageDescription}
-          lang={stepsLang}
-          class="step__image"
-        />
-        {step.says && (
-          <blockquote
-            class="speech-bubble"
-            lang={stepsLang}
-            set:html={step.says}
-          />
-        )}
-        {step.commentary && <p lang={stepsLang} set:html={step.commentary} />}
-      </li>
-    ))}
+    {activity.steps.map((step, index) => <li class="step">
+      <h3>{_("Step %(number)s", { number: index + 1 })}</h3>
+      <Image
+        src={image(step.image)}
+        alt={step.imageDescription}
+        lang={stepsLang}
+        class="step__image"
+      />
+      {step.says && <blockquote class="speech-bubble" lang={stepsLang} set:html={step.says} />}
+      {step.commentary && <p lang={stepsLang} set:html={step.commentary} />}
+    </li>)}
   </ol>
   {sections["activity-extra-information"] && (
     <Doc {locale} file={doc("activity-extra-information")} />

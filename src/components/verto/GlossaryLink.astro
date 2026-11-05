@@ -9,9 +9,6 @@ interface Props {
 const { term } = Astro.props;
 ---
 
-<a
-  class="glossary-link"
-  href={glossaryUrl(Astro.currentLocale as Locale, term)}
->
+<a class="glossary-link" href={glossaryUrl(Astro.currentLocale as Locale, term)}>
   <slot />
 </a>

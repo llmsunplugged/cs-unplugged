@@ -19,11 +19,7 @@ const { topic } = Astro.props as { topic: Topic };
 
 // the lessons of each age group, in teaching order
 const ageGroups = [
-  ...new Map(
-    topic.lessons
-      .flatMap((lesson) => lesson.ages)
-      .map((age) => [age.slug, age]),
-  ).values(),
+  ...new Map(topic.lessons.flatMap((lesson) => lesson.ages).map((age) => [age.slug, age])).values(),
 ]
   .toSorted((a, b) => a.min - b.min)
   .map((group) => ({
@@ -62,25 +58,23 @@ const ageGroups = [
         })}
       </h3>
       <CardGrid columns={3}>
-        {group.lessons.map(({ lesson, number }) => (
-          <Card
-            headingLevel="h4"
-            title={`${number}. ${lesson.title}`}
-            href={lessonUrl(locale, lesson)}
-            image={image(heroes.lesson(topic.slug, lesson.slug))}
-            imageAlt=""
-          >
-            {[
-              lesson.duration && durationLabel(locale, lesson.duration),
-              lesson.challenges.length > 0 &&
-                _("%(number)s challenges", {
-                  number: lesson.challenges.length,
-                }),
-            ]
-              .filter(Boolean)
-              .join(" · ")}
-          </Card>
-        ))}
+        {group.lessons.map(({ lesson, number }) => <Card
+          headingLevel="h4"
+          title={`${number}. ${lesson.title}`}
+          href={lessonUrl(locale, lesson)}
+          image={image(heroes.lesson(topic.slug, lesson.slug))}
+          imageAlt=""
+        >
+          {[
+            lesson.duration && durationLabel(locale, lesson.duration),
+            lesson.challenges.length > 0 &&
+              _("%(number)s challenges", {
+                number: lesson.challenges.length,
+              }),
+          ]
+            .filter(Boolean)
+            .join(" · ")}
+        </Card>)}
       </CardGrid>
     </>
   ))}
@@ -89,21 +83,17 @@ const ageGroups = [
     <>
       <h2>{_("Curriculum integrations")}</h2>
       <CardGrid columns={3}>
-        {topic.integrations.map((integration) => (
-          <Card
-            headingLevel="h3"
-            title={integration.title}
-            href={integrationUrl(locale, integration)}
-            image={image(heroes.integration(topic.slug, integration.slug))}
-            imageAlt=""
-          >
-            {integration.areas.map((area) => (
-              <span class:list={["badge", `badge--${area.colour}`]}>
-                {area.name}
-              </span>
-            ))}
-          </Card>
-        ))}
+        {topic.integrations.map((integration) => <Card
+          headingLevel="h3"
+          title={integration.title}
+          href={integrationUrl(locale, integration)}
+          image={image(heroes.integration(topic.slug, integration.slug))}
+          imageAlt=""
+        >
+          {integration.areas.map((area) => <span class:list={["badge", `badge--${area.colour}`]}>
+            {area.name}
+          </span>)}
+        </Card>)}
       </CardGrid>
     </>
   )}

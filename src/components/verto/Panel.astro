@@ -19,9 +19,7 @@ const { type, title, subtitle, open, icon } = Astro.props;
   <summary>
     <strong>{title}</strong>
     {subtitle && <span class="panel__subtitle">{subtitle}</span>}
-    {icon && (
-      <Image src={image(icon)} alt="" class="inline-image panel__icon" />
-    )}
+    {icon && <Image src={image(icon)} alt="" class="inline-image panel__icon" />}
   </summary>
   <div class="panel__body">
     <slot />

@@ -4,11 +4,7 @@ import Card from "astro-theme-university/components/Card.astro";
 import CardGrid from "astro-theme-university/components/CardGrid.astro";
 import Doc from "../../../components/Doc.astro";
 import Page from "../../../layouts/Page.astro";
-import {
-  activityChallengesUrl,
-  activityUrl,
-  getActivities,
-} from "../../../lib/at-home";
+import { activityChallengesUrl, activityUrl, getActivities } from "../../../lib/at-home";
 import type { Locale } from "../../../lib/content";
 import { image } from "../../../lib/images";
 import { localePaths } from "../../../lib/paths";
@@ -36,23 +32,19 @@ const _ = translator(locale);
     <Image src={image("img/topics/searching-algorithms-icon.png")} alt="" />
   </div>
   <CardGrid columns={3}>
-    {getActivities(locale).map((activity) => (
-      <Card
-        headingLevel="h2"
-        title={activity.title}
-        href={activityUrl(locale, activity.slug)}
-        image={image(heroes.atHome(activity.slug))}
-        imageAlt=""
-      >
-        {activity.challenges.length > 0 && (
-          <Fragment slot="actions">
-            <a href={activityChallengesUrl(locale, activity.slug)}>
-              {_("Arnold's Challenges")}
-            </a>
-          </Fragment>
-        )}
-      </Card>
-    ))}
+    {getActivities(locale).map((activity) => <Card
+      headingLevel="h2"
+      title={activity.title}
+      href={activityUrl(locale, activity.slug)}
+      image={image(heroes.atHome(activity.slug))}
+      imageAlt=""
+    >
+      {activity.challenges.length > 0 && <Fragment slot="actions">
+        <a href={activityChallengesUrl(locale, activity.slug)}>
+          {_("Arnold's Challenges")}
+        </a>
+      </Fragment>}
+    </Card>)}
   </CardGrid>
 </Page>
 

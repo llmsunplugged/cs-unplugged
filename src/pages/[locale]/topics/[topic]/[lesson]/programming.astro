@@ -1,11 +1,7 @@
 ---
 import Page from "../../../../../layouts/Page.astro";
 import type { Lesson, Locale, Topic } from "../../../../../lib/content";
-import {
-  editorChallenges,
-  lessonCrumbs,
-  lessonPaths,
-} from "../../../../../lib/paths";
+import { editorChallenges, lessonCrumbs, lessonPaths } from "../../../../../lib/paths";
 import { challengeUrl, editorLessonUrl } from "../../../../../lib/urls";
 import { heroes } from "../../../../../lib/heroes";
 import { translator } from "../../../../../lib/i18n";
@@ -45,20 +41,16 @@ const { topic, lesson } = Astro.props as { topic: Topic; lesson: Lesson };
       </tr>
     </thead>
     <tbody>
-      {lesson.challenges.map((challenge) => (
-        <tr>
-          <td>
-            {challenge.set}.{challenge.number}
-          </td>
-          <td>
-            <a href={challengeUrl(locale, challenge)}>{challenge.title}</a>
-          </td>
-          <td>{challenge.difficulty.name}</td>
-          <td>
-            {challenge.languages.map((language) => language.name).join(", ")}
-          </td>
-        </tr>
-      ))}
+      {lesson.challenges.map((challenge) => <tr>
+        <td>{challenge.set}.{challenge.number}</td>
+        <td>
+          <a href={challengeUrl(locale, challenge)}>{challenge.title}</a>
+        </td>
+        <td>{challenge.difficulty.name}</td>
+        <td>
+          {challenge.languages.map((language) => language.name).join(", ")}
+        </td>
+      </tr>)}
     </tbody>
   </table>
 </Page>

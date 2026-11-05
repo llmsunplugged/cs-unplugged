@@ -33,23 +33,14 @@ const breadcrumbs =
   hero={heroes.general(page)}
   text={`general/${page}`}
 >
-  {about && (
-    <nav class="about-nav" aria-label={_("About pages")} data-pagefind-ignore>
-      <ul>
-        {links.map((link) => (
-          <li>
-            <a
-              href={link.href}
-              aria-current={
-                link.href === url(locale, page) ? "page" : undefined
-              }
-            >
-              {link.text}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  )}
+  {about && <nav class="about-nav" aria-label={_("About pages")} data-pagefind-ignore>
+    <ul>
+      {links.map((link) => <li>
+        <a href={link.href} aria-current={link.href === url(locale, page) ? "page" : undefined}>
+          {link.text}
+        </a>
+      </li>)}
+    </ul>
+  </nav>}
   <Doc {locale} file={`general/${page}`} />
 </Page>

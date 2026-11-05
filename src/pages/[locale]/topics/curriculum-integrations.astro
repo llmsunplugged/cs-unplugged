@@ -13,9 +13,7 @@ export const getStaticPaths = localePaths;
 
 const locale = Astro.params.locale as Locale;
 const _ = translator(locale);
-const topics = getTopics(locale).filter(
-  (topic) => topic.integrations.length > 0,
-);
+const topics = getTopics(locale).filter((topic) => topic.integrations.length > 0);
 ---
 
 <Page
@@ -30,21 +28,17 @@ const topics = getTopics(locale).filter(
         <a href={topicUrl(locale, topic.slug)}>{topic.title}</a>
       </h2>
       <CardGrid columns={3}>
-        {topic.integrations.map((integration) => (
-          <Card
-            headingLevel="h3"
-            title={integration.title}
-            href={integrationUrl(locale, integration)}
-            image={image(heroes.integration(topic.slug, integration.slug))}
-            imageAlt=""
-          >
-            {integration.areas.map((area) => (
-              <span class:list={["badge", `badge--${area.colour}`]}>
-                {area.name}
-              </span>
-            ))}
-          </Card>
-        ))}
+        {topic.integrations.map((integration) => <Card
+          headingLevel="h3"
+          title={integration.title}
+          href={integrationUrl(locale, integration)}
+          image={image(heroes.integration(topic.slug, integration.slug))}
+          imageAlt=""
+        >
+          {integration.areas.map((area) => <span class:list={["badge", `badge--${area.colour}`]}>
+            {area.name}
+          </span>)}
+        </Card>)}
       </CardGrid>
     </>
   ))}

@@ -7,6 +7,7 @@
     "src/content/**",
     "src/vendor/**"
   ],
+  "astro": { "compressHTML": "html" },
   "overrides": [
     {
       "files": ["**/*.md", "**/*.mdx"],

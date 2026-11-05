@@ -11,12 +11,7 @@ interface Props {
   blank?: boolean;
 }
 
-const {
-  locale,
-  speakerMode = false,
-  fullscreen = false,
-  blank = false,
-} = Astro.props;
+const { locale, speakerMode = false, fullscreen = false, blank = false } = Astro.props;
 const _ = translator(locale);
 ---
 
@@ -26,11 +21,7 @@ const _ = translator(locale);
       "Press the arrow keys <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> to control the slideshow.",
     )}
   />
-  {speakerMode && (
-    <li
-      set:html={_("Press <kbd>S</kbd> to open the speaker/presenter window.")}
-    />
-  )}
+  {speakerMode && <li set:html={_("Press <kbd>S</kbd> to open the speaker/presenter window.")} />}
   {fullscreen && (
     <li
       set:html={_(

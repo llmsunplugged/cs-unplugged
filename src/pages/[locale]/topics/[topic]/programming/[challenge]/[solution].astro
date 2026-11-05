@@ -53,10 +53,7 @@ const { topic, challenge, language } = Astro.props as {
     { text: challenge.title, href: challengeUrl(locale, challenge) },
   ]}
 >
-  <p>
-    {_("A solution to")}{" "}
-    <a href={challengeUrl(locale, challenge)}>{challenge.title}</a>.
-  </p>
+  <p>{_("A solution to")}{" "} <a href={challengeUrl(locale, challenge)}>{challenge.title}</a>.</p>
   <Doc
     {locale}
     file={`${topic.slug}/programming-challenges/${challenge.slug}/${language.slug}-solution`}

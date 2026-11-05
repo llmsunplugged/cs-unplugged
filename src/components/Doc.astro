@@ -16,8 +16,7 @@ const { locale, file } = Astro.props;
 const id = docId(locale, file);
 const entry = id ? await getEntry("docs", id) : undefined;
 const Content = entry ? (await render(entry)).Content : undefined;
-const fallback =
-  locale !== DEFAULT_LOCALE && id?.startsWith(`${DEFAULT_LOCALE}/`);
+const fallback = locale !== DEFAULT_LOCALE && id?.startsWith(`${DEFAULT_LOCALE}/`);
 ---
 
 {Content &&

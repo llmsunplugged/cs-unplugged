@@ -2,11 +2,7 @@
 // Who a lesson suits: the pair of boxes on the index and on each lesson.
 import type { Locale } from "../../lib/content";
 import { translator } from "../../lib/i18n";
-import {
-  type DistanceLesson,
-  type Suitability,
-  suitabilityLabel,
-} from "../../lib/at-a-distance";
+import { type DistanceLesson, type Suitability, suitabilityLabel } from "../../lib/at-a-distance";
 
 interface Props {
   locale: Locale;
@@ -27,17 +23,17 @@ const boxes = [
 ---
 
 <dl class="suitability">
-  {boxes.map(({ key, value }) => (
-    <div class:list={["suitability__box", `suitability__box--${value}`]}>
-      <dt>{key}</dt>
-      <dd>
-        <span class="suitability__icon" aria-hidden="true">
-          {ICONS[value]}
-        </span>
-        {suitabilityLabel(locale, value)}
-      </dd>
-    </div>
-  ))}
+  {boxes.map(({ key, value }) => <div
+    class:list={["suitability__box", `suitability__box--${value}`]}
+  >
+    <dt>{key}</dt>
+    <dd>
+      <span class="suitability__icon" aria-hidden="true">
+        {ICONS[value]}
+      </span>
+      {suitabilityLabel(locale, value)}
+    </dd>
+  </div>)}
 </dl>
 
 <style>

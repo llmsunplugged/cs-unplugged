@@ -54,48 +54,41 @@ const script = slidesScriptOf(lesson);
 
           <Fragment set:html={slidesOf(locale, lesson)} />
 
-          {lesson.supportingResources.length > 0 && (
-            <section class="r-supporting-resources">
-              <h2>{_("Supporting Resources")}</h2>
-              <ul id="supporting_resources">
-                {lesson.supportingResources.map((resource) => (
-                  <li>
-                    <a href={resource.url} target="_blank">
-                      {resource.text}
-                    </a>
-                    <br />
-                    <span class="raw-link">{resource.url}</span>
-                  </li>
-                ))}
-              </ul>
+          {lesson.supportingResources.length > 0 && <section class="r-supporting-resources">
+            <h2>{_("Supporting Resources")}</h2>
+            <ul id="supporting_resources">
+              {lesson.supportingResources.map((resource) => <li>
+                <a href={resource.url} target="_blank">
+                  {resource.text}
+                </a>
+                <br />
+                <span class="raw-link">{resource.url}</span>
+              </li>)}
+            </ul>
 
-              <aside class="notes">
-                <div class="speech-bubble">
-                  <blockquote>
-                    <p>
-                      {_(
-                        "Here are some supporting resources for you. I'll paste these links in the chat.",
-                      )}
-                    </p>
-                  </blockquote>
-                  <div class="speech-bubble-arrow" />
-                </div>
+            <aside class="notes">
+              <div class="speech-bubble">
+                <blockquote>
+                  <p>
+                    {_(
+                      "Here are some supporting resources for you. I'll paste these links in the chat.",
+                    )}
+                  </p>
+                </blockquote>
+                <div class="speech-bubble-arrow" />
+              </div>
 
-                <pre
-                  set:text={lesson.supportingResources
-                    .map((resource) => `${resource.text}\n${resource.url}`)
-                    .join("\n\n")}
-                />
-              </aside>
-            </section>
-          )}
+              <pre
+                set:text={lesson.supportingResources
+                  .map((resource) => `${resource.text}\n${resource.url}`)
+                  .join("\n\n")}
+              />
+            </aside>
+          </section>}
         </div>
 
         <div class="footer">
-          <img
-            src={image("img/cs-unplugged-logo-at-a-distance.svg").src}
-            alt=""
-          />
+          <img src={image("img/cs-unplugged-logo-at-a-distance.svg").src} alt="" />
         </div>
       </div>
     </div>

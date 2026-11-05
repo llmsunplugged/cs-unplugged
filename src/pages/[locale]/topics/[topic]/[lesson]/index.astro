@@ -29,23 +29,18 @@ const { topic, lesson } = Astro.props as { topic: Topic; lesson: Lesson };
   kind={_("Lesson")}
   breadcrumbs={topicCrumbs(locale, topic)}
 >
-  <LessonMeta
-    {locale}
-    lesson={findLesson(locale, "classroom", lesson.slug, topic.slug)}
-  />
-  {lesson.ages.length > 0 && (
-    <p data-pagefind-ignore>
-      {`${lesson.ages
-        .map((age) =>
-          _("Lesson %(number)s for ages %(lower)s to %(upper)s", {
-            number: age.number,
-            lower: age.min,
-            upper: age.max,
-          }),
-        )
-        .join(", ")}.`}
-    </p>
-  )}
+  <LessonMeta {locale} lesson={findLesson(locale, "classroom", lesson.slug, topic.slug)} />
+  {lesson.ages.length > 0 && <p data-pagefind-ignore>
+    {`${lesson.ages
+      .map((age) =>
+        _("Lesson %(number)s for ages %(lower)s to %(upper)s", {
+          number: age.number,
+          lower: age.min,
+          upper: age.max,
+        }),
+      )
+      .join(", ")}.`}
+  </p>}
 
   <Outcomes {locale} outcomes={lesson.outcomes} />
 
@@ -55,20 +50,16 @@ const { topic, lesson } = Astro.props as { topic: Topic; lesson: Lesson };
       <CardGrid columns={3}>
         {lesson.printables.map((printable) => {
           const resource = findResource(printable.slug);
-          return (
-            <Card
-              headingLevel="h3"
-              title={
-                resource ? resourceName(locale, resource.slug) : printable.slug
-              }
-              // a resource with no generated PDFs has no page or hero
-              href={resource && resourceUrl(locale, resource.slug)}
-              image={resource && image(heroes.resource(resource.slug))}
-              imageAlt=""
-            >
-              {printable.description}
-            </Card>
-          );
+          return <Card
+            headingLevel="h3"
+            title={resource ? resourceName(locale, resource.slug) : printable.slug}
+            // a resource with no generated PDFs has no page or hero
+            href={resource && resourceUrl(locale, resource.slug)}
+            image={resource && image(heroes.resource(resource.slug))}
+            imageAlt=""
+          >
+            {printable.description}
+          </Card>;
         })}
       </CardGrid>
     </>
@@ -78,20 +69,16 @@ const { topic, lesson } = Astro.props as { topic: Topic; lesson: Lesson };
     <>
       <h2 id="classroom-resources">{_("Classroom resources")}</h2>
       <ul>
-        {lesson.classroomResources.map((resource) => (
-          <li>{resource}</li>
-        ))}
+        {lesson.classroomResources.map((resource) => <li>{resource}</li>)}
       </ul>
     </>
   )}
 
-  {lesson.challenges.length > 0 && (
-    <p>
-      <a href={lessonChallengesUrl(locale, lesson)}>
-        {_("View related programming challenges")}
-      </a>
-    </p>
-  )}
+  {lesson.challenges.length > 0 && <p>
+    <a href={lessonChallengesUrl(locale, lesson)}>
+      {_("View related programming challenges")}
+    </a>
+  </p>}
 
   <Doc {locale} file={`${topic.slug}/lessons/${lesson.slug}`} />
 

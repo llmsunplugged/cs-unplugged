@@ -34,10 +34,7 @@ const slides = distanceSlidesUrl(locale, lesson);
   kind={_("At a distance")}
   breadcrumbs={distanceCrumbs(locale)}
 >
-  <LessonMeta
-    {locale}
-    lesson={findLesson(locale, "at-a-distance", lesson.slug)}
-  />
+  <LessonMeta {locale} lesson={findLesson(locale, "at-a-distance", lesson.slug)} />
 
   <Doc {locale} file={lesson.introduction} />
 
@@ -45,13 +42,11 @@ const slides = distanceSlidesUrl(locale, lesson);
     <>
       <h3>{_("Supporting Resources")}</h3>
       <ul id="supporting_resources">
-        {lesson.supportingResources.map((resource) => (
-          <li>
-            <a href={resource.url} target="_blank">
-              {resource.text}
-            </a>
-          </li>
-        ))}
+        {lesson.supportingResources.map((resource) => <li>
+          <a href={resource.url} target="_blank">
+            {resource.text}
+          </a>
+        </li>)}
       </ul>
     </>
   )}
@@ -70,10 +65,7 @@ const slides = distanceSlidesUrl(locale, lesson);
         download={`${lesson.title} - Speaker Notes.pdf`}
         data-external
       >
-        <Image
-          src={image("img/at_a_distance/button-download-speaker-notes.svg")}
-          alt=""
-        />
+        <Image src={image("img/at_a_distance/button-download-speaker-notes.svg")} alt="" />
         {_("Download speaker notes as PDF")}
       </a>
     </li>
@@ -84,10 +76,7 @@ const slides = distanceSlidesUrl(locale, lesson);
         download={`${lesson.title} - Slides.pdf`}
         data-external
       >
-        <Image
-          src={image("img/at_a_distance/button-download-slides.svg")}
-          alt=""
-        />
+        <Image src={image("img/at_a_distance/button-download-slides.svg")} alt="" />
         {_("Download slides as PDF")}
       </a>
       <small>{_("(not recommended - no interactive elements)")}</small>

@@ -27,9 +27,7 @@ const locale = Astro.params.locale as Locale;
 const _ = translator(locale);
 const { resource } = Astro.props as { resource: Resource };
 const data = {
-  defaults: Object.fromEntries(
-    resource.options.map((option) => [option.name, option.default]),
-  ),
+  defaults: Object.fromEntries(resource.options.map((option) => [option.name, option.default])),
   files: resource.files.map((file) => ({
     options: file.options,
     url: fileUrl(resource, file.filename),
@@ -52,12 +50,7 @@ const data = {
       )}
     />
   </p>
-  <script
-    type="application/json"
-    id="generate-data"
-    set:html={JSON.stringify(data)}
-  />
-</Page>
+  <script type="application/json" id="generate-data" set:html={JSON.stringify(data)} /></Page>
 
 <script>
   interface GenerateData {
@@ -70,10 +63,7 @@ const data = {
   ) as GenerateData;
   const query = new URLSearchParams(location.search);
   const wanted = Object.fromEntries(
-    Object.entries(defaults).map(([name, value]) => [
-      name,
-      query.get(name) ?? value,
-    ]),
+    Object.entries(defaults).map(([name, value]) => [name, query.get(name) ?? value]),
   );
   const file = files.find((f) =>
     Object.entries(wanted).every(([name, value]) => f.options[name] === value),

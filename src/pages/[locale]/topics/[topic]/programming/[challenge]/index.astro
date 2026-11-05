@@ -9,11 +9,7 @@ import {
   type Locale,
   type Topic,
 } from "../../../../../../lib/content";
-import {
-  editorLanguages,
-  topicCrumbs,
-  topicPaths,
-} from "../../../../../../lib/paths";
+import { editorLanguages, topicCrumbs, topicPaths } from "../../../../../../lib/paths";
 import { editorUrl, lessonUrl, solutionUrl } from "../../../../../../lib/urls";
 import { heroes } from "../../../../../../lib/heroes";
 import { translator } from "../../../../../../lib/i18n";
@@ -45,24 +41,18 @@ const lessons = lessonsOf(topic, challenge);
   breadcrumbs={topicCrumbs(locale, topic)}
 >
   <p data-pagefind-ignore>
-    <span class="difficulty">
-      {_("Challenge level:")} {challenge.difficulty.name}
-    </span>
+    <span class="difficulty"> {_("Challenge level:")} {challenge.difficulty.name} </span>
   </p>
-  {lessons.length > 0 && (
-    <p data-pagefind-ignore>
-      {_("This programming challenge is linked to:")}{" "}
-      {lessons.map((lesson) => (
-        <a href={lessonUrl(locale, lesson)}>
-          {_("Challenge %(set_num)s.%(chal_num)s for %(name)s", {
-            set_num: challenge.set,
-            chal_num: challenge.number,
-            name: lesson.title,
-          })}
-        </a>
-      ))}
-    </p>
-  )}
+  {lessons.length > 0 && <p data-pagefind-ignore>
+    {_("This programming challenge is linked to:")}{" "}
+    {lessons.map((lesson) => <a href={lessonUrl(locale, lesson)}>
+      {_("Challenge %(set_num)s.%(chal_num)s for %(name)s", {
+        set_num: challenge.set,
+        chal_num: challenge.number,
+        name: lesson.title,
+      })}
+    </a>)}
+  </p>}
   <Outcomes {locale} outcomes={challenge.outcomes} />
   <Doc {locale} file={`${dir}/${challenge.slug}`} />
   <Doc {locale} file={`${dir}/testing-examples`} />
@@ -74,40 +64,31 @@ const lessons = lessonsOf(topic, challenge);
   )}
 
   <h2>{_("Languages")}</h2>
-  {challenge.languages.map((language) => (
-    <details class="panel">
-      <summary>
-        <strong>{language.name}</strong>
-      </summary>
-      <div class="panel__body">
-        {editorLanguages(challenge).some((slug) => slug === language.slug) &&
-          lessons[0] && (
-            <p>
-              <a href={editorUrl(locale, lessons[0], challenge, language.slug)}>
-                {_("Try this challenge out in Plugging it in")}
-              </a>
-            </p>
-          )}
-        <h3>{_("What it should look like")}</h3>
-        <Doc {locale} file={`${dir}/${language.slug}-expected`} />
-        {docId(locale, `${dir}/${language.slug}-hints`) && (
-          <details class="panel panel--help">
-            <summary>
-              <strong>{_("Hints")}</strong>
-            </summary>
-            <div class="panel__body">
-              <Doc {locale} file={`${dir}/${language.slug}-hints`} />
-            </div>
-          </details>
-        )}
-        {docId(locale, `${dir}/${language.slug}-solution`) && (
-          <p>
-            <a href={solutionUrl(locale, challenge, language.slug)}>
-              {_("Show %(name)s solution", { name: language.name })}
-            </a>
-          </p>
-        )}
-      </div>
-    </details>
-  ))}
+  {challenge.languages.map((language) => <details class="panel">
+    <summary>
+      <strong>{language.name}</strong>
+    </summary>
+    <div class="panel__body">
+      {editorLanguages(challenge).some((slug) => slug === language.slug) && lessons[0] && <p>
+        <a href={editorUrl(locale, lessons[0], challenge, language.slug)}>
+          {_("Try this challenge out in Plugging it in")}
+        </a>
+      </p>}
+      <h3>{_("What it should look like")}</h3>
+      <Doc {locale} file={`${dir}/${language.slug}-expected`} />
+      {docId(locale, `${dir}/${language.slug}-hints`) && <details class="panel panel--help">
+        <summary>
+          <strong>{_("Hints")}</strong>
+        </summary>
+        <div class="panel__body">
+          <Doc {locale} file={`${dir}/${language.slug}-hints`} />
+        </div>
+      </details>}
+      {docId(locale, `${dir}/${language.slug}-solution`) && <p>
+        <a href={solutionUrl(locale, challenge, language.slug)}>
+          {_("Show %(name)s solution", { name: language.name })}
+        </a>
+      </p>}
+    </div>
+  </details>)}
 </Page>

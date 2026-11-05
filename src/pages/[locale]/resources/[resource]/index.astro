@@ -32,8 +32,7 @@ const thumbnails = import.meta.glob<{ default: ImageMetadata }>(
   },
 );
 const thumbnail =
-  thumbnails[`../../../../assets/img/resources/${resource.slug}/thumbnail.png`]
-    ?.default;
+  thumbnails[`../../../../assets/img/resources/${resource.slug}/thumbnail.png`]?.default;
 const megabytes = (bytes: number) => `${(bytes / 1_000_000).toFixed(1)} MB`;
 const label = (option: Resource["options"][number], value: string) =>
   // the long labels explain the option; the table only needs the answer
@@ -65,9 +64,7 @@ const label = (option: Resource["options"][number], value: string) =>
     {resource.options.map((option) => (
       <>
         <dt>{_(option.label)}</dt>
-        {option.values.map((value) => (
-          <dd>{_(value.label)}</dd>
-        ))}
+        {option.values.map((value) => <dd>{_(value.label)}</dd>)}
       </>
     ))}
   </dl>
@@ -76,25 +73,19 @@ const label = (option: Resource["options"][number], value: string) =>
   <table data-pagefind-ignore>
     <thead>
       <tr>
-        {resource.options.map((option) => (
-          <th>{_(option.label)}</th>
-        ))}
+        {resource.options.map((option) => <th>{_(option.label)}</th>)}
         <th>{_("PDF")}</th>
       </tr>
     </thead>
     <tbody>
-      {resource.files.map((file) => (
-        <tr>
-          {resource.options.map((option) => (
-            <td>{label(option, file.options[option.name]!)}</td>
-          ))}
-          <td>
-            <a href={fileUrl(resource, file.filename)} data-external>
-              {_("Download")} ({megabytes(file.bytes)})
-            </a>
-          </td>
-        </tr>
-      ))}
+      {resource.files.map((file) => <tr>
+        {resource.options.map((option) => <td>{label(option, file.options[option.name]!)}</td>)}
+        <td>
+          <a href={fileUrl(resource, file.filename)} data-external>
+            {_("Download")} ({megabytes(file.bytes)})
+          </a>
+        </td>
+      </tr>)}
     </tbody>
   </table>
 </Page>

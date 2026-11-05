@@ -5,11 +5,7 @@ import Card from "astro-theme-university/components/Card.astro";
 import CardGrid from "astro-theme-university/components/CardGrid.astro";
 import Suitability from "../../../components/at-a-distance/Suitability.astro";
 import Page from "../../../layouts/Page.astro";
-import {
-  distanceLessonUrl,
-  distanceUrl,
-  getDistanceLessons,
-} from "../../../lib/at-a-distance";
+import { distanceLessonUrl, distanceUrl, getDistanceLessons } from "../../../lib/at-a-distance";
 import type { Locale } from "../../../lib/content";
 import { image } from "../../../lib/images";
 import { localePaths } from "../../../lib/paths";
@@ -65,17 +61,15 @@ const principles = url(locale, "principles");
 
   <h2>{_("Lessons")}</h2>
   <CardGrid columns={3}>
-    {getDistanceLessons(locale).map((lesson) => (
-      <Card
-        headingLevel="h3"
-        title={lesson.title}
-        href={distanceLessonUrl(locale, lesson)}
-        image={image(heroes.atADistance(lesson.slug))}
-        imageAlt=""
-      >
-        <Suitability {locale} {lesson} />
-      </Card>
-    ))}
+    {getDistanceLessons(locale).map((lesson) => <Card
+      headingLevel="h3"
+      title={lesson.title}
+      href={distanceLessonUrl(locale, lesson)}
+      image={image(heroes.atADistance(lesson.slug))}
+      imageAlt=""
+    >
+      <Suitability {locale} {lesson} />
+    </Card>)}
   </CardGrid>
 </Page>
 

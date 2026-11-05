@@ -17,18 +17,14 @@ const _ = translator(locale);
 
 <Page {locale} title={_("Topics")} hero={heroes.section("topics")}>
   <CardGrid columns={3}>
-    {getTopics(locale).map((topic) => (
-      <Card
-        headingLevel="h2"
-        title={topic.title}
-        href={topicUrl(locale, topic.slug)}
-        image={image(heroes.topic(topic.slug))}
-      >
-        {`${topic.lessons.length} ${
-          topic.lessons.length === 1 ? _("lesson") : _("lessons")
-        }`}
-      </Card>
-    ))}
+    {getTopics(locale).map((topic) => <Card
+      headingLevel="h2"
+      title={topic.title}
+      href={topicUrl(locale, topic.slug)}
+      image={image(heroes.topic(topic.slug))}
+    >
+      {`${topic.lessons.length} ${topic.lessons.length === 1 ? _("lesson") : _("lessons")}`}
+    </Card>)}
   </CardGrid>
   <h2>{_("See also")}</h2>
   <CardGrid columns={3}>
