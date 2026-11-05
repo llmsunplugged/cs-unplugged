@@ -8,3 +8,12 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - astro
   - "@astrojs/*"
+
+overrides:
+  # miniflare (via wrangler) pins undici exactly (7.28.0 in its latest
+  # release); advisories patched in >=7.30.1. Drop once miniflare allows >=7.30.1.
+  "miniflare>undici": ^7.30.1
+  # eslint, @eslint/config-array and @typescript-eslint/typescript-estree
+  # (via eslint-plugin-perfectionist) pin minimatch ^10;
+  # GHSA-g3hv-75wg-m249 is patched in >=11.0.1. Drop once they allow >=11.0.1.
+  minimatch: ^11.0.1
