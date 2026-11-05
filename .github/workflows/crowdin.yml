@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - uses: crowdin/github-action@v2.16.0
+      - uses: crowdin/github-action@v3
         with:
           config: crowdin.yml
           upload_sources: true
