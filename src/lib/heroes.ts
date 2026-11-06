@@ -1,6 +1,6 @@
 // The hero illustration of each page, as an `img/...` path for `image()`.
 // Pages without a picture of their own borrow their topic's or lesson's.
-// CLAUDE.md ("Image generation style") has how they are made.
+// AGENTS.md ("Image generation style") has how they are made.
 
 const hero = (...parts: string[]) => `img/heroes/${parts.join("/")}.jpg`;
 
