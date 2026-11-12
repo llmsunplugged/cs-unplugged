@@ -51,7 +51,7 @@
     "eslint-plugin-perfectionist": "^5.13.0",
     "eslint-plugin-unused-imports": "^4.4.1",
     "oxfmt": "^0.76.0",
-    "oxlint": "^1.91.0",
+    "oxlint": "^1.93.0",
     "pagefind": "^1.6.0",
     "postcss-html": "^2.0.0",
     "sharp": "^0.35.5",
