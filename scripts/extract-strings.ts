@@ -15,6 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import resources from "../src/data/resources.json" with { type: "json" };
 import { CLIENT_STRINGS } from "../src/lib/client-strings.ts";
+import { parseJsonString } from "../src/lib/guards.ts";
 import { ALIASES } from "../src/lib/msgids.ts";
 
 const CATALOGUE = path.resolve("src/locale/en/LC_MESSAGES/django.po");
@@ -41,14 +42,14 @@ function walk(dir: string): string[] {
 const unquote = (literal: string): string =>
   literal.startsWith("`")
     ? literal.slice(1, -1)
-    : (JSON.parse(
+    : parseJsonString(
         literal.startsWith("'")
           ? `"${literal
               .slice(1, -1)
               .replaceAll(String.raw`\'`, "'")
               .replaceAll('"', String.raw`\"`)}"`
           : literal,
-      ) as string);
+      );
 
 /** Each msgid, with the files that use it, in a stable order. */
 const found = new Map<string, Set<string>>();
@@ -65,7 +66,7 @@ for (const file of sources) {
   const text = fs.readFileSync(file, "utf8");
   const where = path.relative(process.cwd(), file);
   for (const pattern of CALLS) {
-    for (const match of text.matchAll(pattern)) add(unquote(match[1]!), where);
+    for (const match of text.matchAll(pattern)) add(unquote(match[1]), where);
   }
 }
 for (const msgid of CLIENT_STRINGS) add(msgid, "src/lib/client-strings.ts");

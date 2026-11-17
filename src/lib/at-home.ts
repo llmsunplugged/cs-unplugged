@@ -7,16 +7,16 @@ import { DEFAULT_LOCALE, docId, type Locale, localeDir, LOCALES, titleOf } from 
 import { t } from "./i18n";
 import { url } from "./urls";
 
-const structureFiles = import.meta.glob("../content/structure/at-home/*.yaml", {
+const structureFiles = import.meta.glob<string>("../content/structure/at-home/*.yaml", {
   query: "?raw",
   import: "default",
   eager: true,
-}) as Record<string, string>;
-const textFiles = import.meta.glob("../content/*/at-home/*/*.yaml", {
+});
+const textFiles = import.meta.glob<string>("../content/*/at-home/*/*.yaml", {
   query: "?raw",
   import: "default",
   eager: true,
-}) as Record<string, string>;
+});
 
 const structureSchema = z.object({
   activities: z.record(z.string(), z.object({ "order-number": z.number(), icon: z.string() })),
@@ -88,7 +88,7 @@ function readText<T>(locale: Locale, activity: string, file: string, schema: z.Z
     .map((l) => `../content/${l}/at-home/${activity}/${file}`)
     .find((path) => path in textFiles);
   if (!found) return undefined;
-  const result = schema.safeParse(parse(textFiles[found]!));
+  const result = schema.safeParse(parse(textFiles[found]));
   if (!result.success) throw new Error(`${found}: ${result.error.message}`);
   return result.data;
 }
@@ -109,6 +109,8 @@ export function getActivities(locale: Locale): Activity[] {
       const steps = readText(locale, slug, "activity-steps.yaml", stepsSchema);
       if (!steps) throw new Error(`${slug}: no activity-steps.yaml`);
       const challenges = readText(locale, slug, "challenges.yaml", challengesSchema) ?? {};
+      const hasSection = (section: Section) =>
+        docId(locale, activityDoc(slug, section)) !== undefined;
       return {
         slug,
         title: titleOf(locale, activityDoc(slug, "introduction")),
@@ -129,12 +131,12 @@ export function getActivities(locale: Locale): Activity[] {
             image: challenge.image,
             imageDescription: challenge.image_description ?? "",
           })),
-        sections: Object.fromEntries(
-          SECTIONS.map((section) => [
-            section,
-            docId(locale, activityDoc(slug, section)) !== undefined,
-          ]),
-        ) as Record<Section, boolean>,
+        sections: {
+          "activity-extra-information": hasSection("activity-extra-information"),
+          "inside-the-computer": hasSection("inside-the-computer"),
+          project: hasSection("project"),
+          "more-information": hasSection("more-information"),
+        } satisfies Record<Section, boolean>,
       };
     });
 }

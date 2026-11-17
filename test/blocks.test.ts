@@ -38,7 +38,7 @@ describe("the block-based editor's blocks", () => {
   };
 
   it("defines every block the toolbox offers", () => {
-    const types = new Set(Array.from(toolbox.matchAll(/<block type="([^"]+)"/g), (m) => m[1]!));
+    const types = new Set(Array.from(toolbox.matchAll(/<block type="([^"]+)"/g), (m) => m[1]));
     expect(types.size).toBeGreaterThan(20);
     for (const type of types) {
       expect(Blockly.Blocks[type], type).toBeDefined();

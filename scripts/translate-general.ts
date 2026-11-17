@@ -6,6 +6,7 @@
 // component, stays as it is. Pure functions only: scripts/port-translations.ts
 // does the file handling.
 
+import { parseJsonString } from "../src/lib/guards.ts";
 import type { Catalogue } from "../src/lib/po.ts";
 
 const ENTITIES: Record<string, string> = {
@@ -70,7 +71,7 @@ function toMarkdown(html: string, links: string[]): string {
 
 /** The targets of a block's links, Markdown and HTML, in order. */
 const links = (block: string) =>
-  Array.from(block.matchAll(/\]\(([^)]*)\)|href="([^"]*)"/g), (m) => (m[1] ?? m[2])!);
+  Array.from(block.matchAll(/\]\(([^)]*)\)|href="([^"]*)"/g), (m) => m[1] ?? m[2]);
 
 export interface Translation {
   mdx: string;
@@ -88,7 +89,7 @@ export function translateGeneral(english: string, catalogue: Catalogue): Transla
   const [, frontmatter = "", body = english] =
     /^(---\n[\s\S]*?\n---\n)([\s\S]*)$/.exec(english) ?? [];
   const title = /^title: (".*")$/m.exec(frontmatter)?.[1];
-  const translatedTitle = title && translate(JSON.parse(title) as string);
+  const translatedTitle = title && translate(parseJsonString(title));
   const head =
     title && translatedTitle
       ? frontmatter.replace(

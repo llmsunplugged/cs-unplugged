@@ -3,6 +3,8 @@
 // The check is the Django site's (static/js/at-home-challenges.js): trim the
 // answer, lower-case it, and drop the single space after any comma.
 
+import { isRecord } from "./guards";
+
 export type Verdict = "empty" | "correct" | "incorrect";
 
 export interface ChallengeAttempt {
@@ -35,9 +37,20 @@ export function recordChallengeAttempt(
 
 const KEY = "csu:at-home-challenges";
 
+const isChallengeAttempt = (value: unknown): value is ChallengeAttempt =>
+  isRecord(value) && typeof value.answer === "string" && typeof value.correct === "boolean";
+
+// a malformed save (from an older version, or hand-edited) is dropped, not trusted
+const isProgress = (value: unknown): value is ChallengeProgress =>
+  isRecord(value) &&
+  Object.values(value).every(
+    (byChallenge) => isRecord(byChallenge) && Object.values(byChallenge).every(isChallengeAttempt),
+  );
+
 export function loadChallengeProgress(): ChallengeProgress {
   try {
-    return JSON.parse(localStorage.getItem(KEY) ?? "{}") as ChallengeProgress;
+    const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? "{}");
+    return isProgress(saved) ? saved : {};
   } catch {
     return {};
   }

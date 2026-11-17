@@ -26,14 +26,15 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { z } from "astro/zod";
 import { parse } from "yaml";
 
 const site = (process.argv[2] ?? "http://localhost:8787").replace(/\/$/, "");
 const locale = "en";
 const out = path.resolve("out/slides", locale);
-const { lessons } = parse(
-  fs.readFileSync("src/content/structure/at-a-distance/structure.yaml", "utf8"),
-) as { lessons: string[] };
+const { lessons } = z
+  .object({ lessons: z.array(z.string()) })
+  .parse(parse(fs.readFileSync("src/content/structure/at-a-distance/structure.yaml", "utf8")));
 
 // The slide size the decks are drawn at, which is also the PDF's page size.
 const WIDTH = 1920;
@@ -78,15 +79,14 @@ async function launchChrome(profile: string): Promise<Chrome> {
     child.stderr.on("data", (chunk: Buffer) => {
       log += chunk.toString();
       const match = /DevTools listening on (ws:\/\/\S+)/.exec(log);
-      if (match) resolve(match[1]!);
+      if (match) resolve(match[1]);
     });
     child.on("exit", () => reject(new Error(`Chrome exited before it was ready:\n${log}`)));
   });
   const { port } = new URL(browserUrl);
-  const targets = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()) as {
-    type: string;
-    webSocketDebuggerUrl: string;
-  }[];
+  const targets = z
+    .array(z.object({ type: z.string(), webSocketDebuggerUrl: z.string() }))
+    .parse(await (await fetch(`http://127.0.0.1:${port}/json`)).json());
   const socket = new WebSocket(
     targets.find((target) => target.type === "page")!.webSocketDebuggerUrl,
   );
@@ -98,26 +98,29 @@ async function launchChrome(profile: string): Promise<Chrome> {
   let nextId = 0;
   const pending = new Map<
     number,
-    { resolve: (value: never) => void; reject: (error: Error) => void }
+    { resolve: (value: unknown) => void; reject: (error: Error) => void }
   >();
   socket.addEventListener("message", (event) => {
-    const message = JSON.parse(event.data as string) as {
-      id?: number;
-      result?: unknown;
-      error?: { message: string };
-    };
+    const message = z
+      .object({
+        id: z.number().optional(),
+        result: z.unknown().optional(),
+        error: z.object({ message: z.string() }).optional(),
+      })
+      .parse(JSON.parse(z.string().parse(event.data)));
     if (message.id === undefined) return;
     const call = pending.get(message.id)!;
     pending.delete(message.id);
     if (message.error) call.reject(new Error(message.error.message));
-    else call.resolve(message.result as never);
+    else call.resolve(message.result);
   });
 
   return {
     send: (method, params = {}) =>
       new Promise((resolve, reject) => {
         nextId += 1;
-        pending.set(nextId, { resolve, reject });
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- CDP reply type is asserted by send<T>'s caller
+        pending.set(nextId, { resolve: (value) => resolve(value as never), reject });
         socket.send(JSON.stringify({ id: nextId, method, params }));
       }),
     close: () => {
@@ -311,7 +314,7 @@ try {
       document,
       notesDocument(
         title,
-        slides.map((slide, index) => ({ image: pictures[index]!, notes: slide.notes })),
+        slides.map((slide, index) => ({ image: pictures[index], notes: slide.notes })),
       ),
     );
     await chrome.send("Emulation.setEmulatedMedia", { media: "" });

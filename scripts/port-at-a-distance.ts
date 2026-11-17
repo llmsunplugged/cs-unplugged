@@ -16,6 +16,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { parseJsonString } from "../src/lib/guards.ts";
 import { convertSlides } from "./django-slides.ts";
 import { vertoToMdx } from "./verto.ts";
 
@@ -75,7 +76,7 @@ function resolveRoutes(markdown: string): string {
       const resolve = NAMED_ROUTES[route];
       if (!resolve) return whole;
       note(`named route ${route} resolved to a path`);
-      return `](${resolve(...Array.from(raw.matchAll(/'([^']*)'/g), (m) => m[1]!))})`;
+      return `](${resolve(...Array.from(raw.matchAll(/'([^']*)'/g), (m) => m[1]))})`;
     },
   );
 }
@@ -84,7 +85,7 @@ function resolveRoutes(markdown: string): string {
 
 const structure = fs.readFileSync(path.join(upstreamContent, "structure/structure.yaml"), "utf8");
 write(path.join(structureTo, "structure.yaml"), structure);
-const lessons = Array.from(structure.matchAll(/^\s+-\s+([a-z-]+)\s*$/gm), (m) => m[1]!);
+const lessons = Array.from(structure.matchAll(/^\s+-\s+([a-z-]+)\s*$/gm), (m) => m[1]);
 
 const names = new Map<string, string>();
 for (const lesson of lessons) {
@@ -99,7 +100,7 @@ for (const lesson of lessons) {
   write(path.join(textTo, lesson, "introduction.mdx"), introduction.mdx);
   for (const image of introduction.images) images.add(image);
   for (const text of introduction.notes) note(text);
-  names.set(lesson, JSON.parse(/^title: (".*")$/m.exec(introduction.mdx)![1]!) as string);
+  names.set(lesson, parseJsonString(/^title: (".*")$/m.exec(introduction.mdx)![1]));
   fs.cpSync(
     path.join(from, "supporting-resources.yaml"),
     path.join(textTo, lesson, "supporting-resources.yaml"),
@@ -119,9 +120,12 @@ for (const lesson of lessons) {
     for (const image of slides.images) images.add(image);
     for (const text of slides.notes) note(text);
   } catch (error) {
-    throw new Error(`${path.relative(upstream, template)}: ${(error as Error).message}`, {
-      cause: error,
-    });
+    throw new Error(
+      `${path.relative(upstream, template)}: ${error instanceof Error ? error.message : String(error)}`,
+      {
+        cause: error,
+      },
+    );
   }
 }
 
@@ -135,6 +139,16 @@ interface Element {
   children: (Element | string)[];
 }
 
+/** The children of an element that holds only elements, no loose text. */
+function elementsOf(parent: Element): Element[] {
+  return parent.children.map((child) => {
+    if (typeof child === "string") {
+      throw new TypeError(`delivery guide: unexpected text in <${parent.tag}>: ${child}`);
+    }
+    return child;
+  });
+}
+
 function parseHtml(html: string): Element {
   const root: Element = { tag: "root", attrs: {}, children: [] };
   const stack = [root];
@@ -146,9 +160,9 @@ function parseHtml(html: string): Element {
       if (stack.pop()!.tag !== tag) throw new Error(`delivery guide: unbalanced </${tag}>`);
     } else {
       const element: Element = {
-        tag: tag!,
+        tag: tag,
         attrs: Object.fromEntries(
-          Array.from(rawAttrs!.matchAll(/([a-z-]+)="([^"]*)"/g), (m) => [m[1]!, m[2]!]),
+          Array.from(rawAttrs.matchAll(/([a-z-]+)="([^"]*)"/g), (m) => [m[1], m[2]]),
         ),
         children: [],
       };
@@ -203,7 +217,7 @@ function blocks(children: Element["children"]): string {
           .join("\n");
       }
       if (tag === "details") {
-        const [summary, ...body] = child.children as Element[];
+        const [summary, ...body] = elementsOf(child);
         if (summary?.tag !== "summary") throw new Error("delivery guide: details has no summary");
         const title = inline(summary.children).replaceAll('"', "&quot;");
         return `<Panel type="general" title="${title}">\n\n${blocks(body)}\n\n</Panel>`;
@@ -220,28 +234,28 @@ function blocks(children: Element["children"]): string {
 
 /** The table of contents: a nested list of links to the guide's headings. */
 function contents(list: Element, indent = ""): string {
-  return (list.children as Element[])
+  return elementsOf(list)
     .map((item) => {
-      const [link, nested] = item.children as Element[];
-      const line = `${indent}- [${inline(link!.children)}](${link!.attrs.href})`;
+      const [link, nested] = elementsOf(item);
+      const line = `${indent}- [${inline(link.children)}](${link.attrs.href})`;
       return nested ? `${line}\n${contents(nested, `${indent}  `)}` : line;
     })
     .join("\n");
 }
 
 const guide = fs.readFileSync(path.join(templates, "at_a_distance/delivery-guide.html"), "utf8");
-const guideTitle = /\{% block title %\}\s*(.*?)\s*\{% endblock title %\}/s.exec(guide)![1]!;
+const guideTitle = /\{% block title %\}\s*(.*?)\s*\{% endblock title %\}/s.exec(guide)![1];
 const [, guideBody, guideContents] =
   /\{% block content_container %\}\s*<div class="[^"]*">(.*)<\/div>\s*<div class="[^"]*">\s*<div id="sticky-sidebar"[^>]*>\s*<h2[^>]*>.*?<\/h2>(.*)<\/div>\s*<\/div>\s*\{% endblock content_container %\}/s.exec(
     guide,
   )!;
 write(
   path.join(textTo, "delivery-guide.mdx"),
-  `---\ntitle: ${JSON.stringify(guideTitle)}\n---\n\n${blocks(parseHtml(guideBody!).children)}\n`,
+  `---\ntitle: ${JSON.stringify(guideTitle)}\n---\n\n${blocks(parseHtml(guideBody).children)}\n`,
 );
 write(
   path.join(textTo, "delivery-guide-contents.mdx"),
-  `${contents(parseHtml(guideContents!).children[0] as Element)}\n`,
+  `${contents(elementsOf(parseHtml(guideContents))[0])}\n`,
 );
 
 // --- images ----------------------------------------------------------------

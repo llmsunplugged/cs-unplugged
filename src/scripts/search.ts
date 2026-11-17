@@ -3,6 +3,7 @@
 // (src/layouts/Page.astro) and the lesson facts on lesson pages
 // (src/components/LessonMeta.astro).
 
+import { isRecord } from "../lib/guards";
 import { ui } from "./ui";
 
 interface PagefindResult {
@@ -21,6 +22,9 @@ interface Pagefind {
     options: { filters: Record<string, unknown> },
   ): Promise<{ results: PagefindResult[] }>;
 }
+
+const isPagefind = (value: unknown): value is Pagefind =>
+  isRecord(value) && typeof value.filters === "function" && typeof value.search === "function";
 
 // the filters offered, in order, with the legend each group carries
 const FILTERS: Record<string, string> = {
@@ -42,7 +46,9 @@ const list = document.querySelector<HTMLElement>(".search__results")!;
 async function start() {
   let pagefind: Pagefind;
   try {
-    pagefind = (await import(/* @vite-ignore */ form.dataset.pagefind!)) as Pagefind;
+    const loaded: unknown = await import(/* @vite-ignore */ form.dataset.pagefind!);
+    if (!isPagefind(loaded)) throw new TypeError("not a Pagefind module");
+    pagefind = loaded;
   } catch {
     // the index only exists in a built site, not under the dev server
     summary.textContent = ui("The search index is not available.");

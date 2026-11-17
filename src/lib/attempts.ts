@@ -2,6 +2,8 @@
 // (SaveAttemptView); here they live in the browser's localStorage, keyed the
 // same way: challenge slug, then language.
 
+import { isRecord } from "./guards";
+
 export type AttemptStatus = "started" | "passed" | "failed";
 
 export interface Attempt {
@@ -12,6 +14,18 @@ export interface Attempt {
 export type Attempts = Record<string, Record<string, Attempt>>;
 
 const KEY = "csu:saved-attempts";
+
+const isAttempt = (value: unknown): value is Attempt =>
+  isRecord(value) &&
+  (value.status === "started" || value.status === "passed" || value.status === "failed") &&
+  typeof value.code === "string";
+
+// a malformed save (from an older version, or hand-edited) is dropped, not trusted
+const isAttempts = (value: unknown): value is Attempts =>
+  isRecord(value) &&
+  Object.values(value).every(
+    (byLanguage) => isRecord(byLanguage) && Object.values(byLanguage).every(isAttempt),
+  );
 
 /**
  * The attempts with one more recorded. A "started" save never downgrades a
@@ -44,7 +58,8 @@ export function recordAttempt(
 
 export function loadAttempts(): Attempts {
   try {
-    return JSON.parse(localStorage.getItem(KEY) ?? "{}") as Attempts;
+    const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? "{}");
+    return isAttempts(saved) ? saved : {};
   } catch {
     return {};
   }

@@ -4,6 +4,7 @@
 
 import { z } from "astro/zod";
 import { parse } from "yaml";
+import { parseJsonString } from "./guards";
 import type { TestCase } from "./runner/check";
 
 export const DEFAULT_LOCALE = "en";
@@ -23,19 +24,31 @@ export const LANGUAGES: Record<Locale, { name: string; lang: string; dir: string
 /** The locale's directory under src/content and src/locale (Crowdin's name). */
 export const localeDir = (locale: Locale) => LANGUAGES[locale].dir;
 
-const raw = (glob: Record<string, unknown>) =>
+const raw = (glob: Record<string, string>) =>
   Object.fromEntries(
-    Object.entries(glob).map(([file, text]) => [file.replace("../content/", ""), text as string]),
+    Object.entries(glob).map(([file, text]) => [file.replace("../content/", ""), text]),
   );
 
 const yamlFiles = raw(
-  import.meta.glob("../content/**/*.yaml", { query: "?raw", import: "default", eager: true }),
+  import.meta.glob<string>("../content/**/*.yaml", {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }),
 );
 const textFiles = raw(
-  import.meta.glob("../content/**/*.txt", { query: "?raw", import: "default", eager: true }),
+  import.meta.glob<string>("../content/**/*.txt", {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }),
 );
 const mdxFiles = raw(
-  import.meta.glob("../content/**/*.mdx", { query: "?raw", import: "default", eager: true }),
+  import.meta.glob<string>("../content/**/*.mdx", {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  }),
 );
 
 function parseYaml(file: string): unknown {
@@ -55,16 +68,18 @@ function validate<T>(file: string, value: unknown, schema: z.ZodType<T>): T {
 const readYaml = <T>(file: string, schema: z.ZodType<T>): T =>
   validate(file, parseYaml(file), schema);
 
-type Entries = Record<string, Record<string, unknown>>;
+const entriesSchema = z.record(z.string(), z.record(z.string(), z.unknown()));
 
 /** A text YAML file: the locale's entries over the English ones, field by
  *  field, as upstream's loader filled in what a translation lacked. */
 function readText<T>(locale: Locale, file: string, schema: z.ZodType<T>): T {
-  const english = parseYaml(`${DEFAULT_LOCALE}/${file}`) as Entries;
+  const englishFile = `${DEFAULT_LOCALE}/${file}`;
+  const english = validate(englishFile, parseYaml(englishFile), entriesSchema);
   const ownFile = `${localeDir(locale)}/${file}`;
-  const own = (
-    locale !== DEFAULT_LOCALE && ownFile in yamlFiles ? parseYaml(ownFile) : {}
-  ) as Entries;
+  const own =
+    locale !== DEFAULT_LOCALE && ownFile in yamlFiles
+      ? validate(ownFile, parseYaml(ownFile), entriesSchema)
+      : {};
   const merged = Object.fromEntries(
     Object.entries(english).map(([key, fields]) => [
       key,
@@ -102,9 +117,9 @@ export function docId(locale: Locale, file: string): string | undefined {
 /** The title an MDX file carries in its frontmatter. */
 export function titleOf(locale: Locale, file: string): string {
   const id = docId(locale, file);
-  const title = id && /^---\ntitle: (".*")\n/.exec(mdxFiles[`${id}.mdx`]!)?.[1];
+  const title = id && /^---\ntitle: (".*")\n/.exec(mdxFiles[`${id}.mdx`])?.[1];
   if (!title) throw new Error(`no title for ${file}`);
-  return JSON.parse(title) as string;
+  return parseJsonString(title);
 }
 
 const slugs = z.array(z.string()).default([]);
@@ -294,13 +309,13 @@ function loadTopic(locale: Locale, slug: string): Topic {
               number: data["challenge-number"],
               difficulty: {
                 level: data["difficulty-level"],
-                name: difficulties[`difficulty-${data["difficulty-level"]}`]!.name,
+                name: difficulties[`difficulty-${data["difficulty-level"]}`].name,
               },
               languages: data["programming-languages"]
                 .map((language) => ({
                   slug: language,
-                  name: languageNames[language]!.name,
-                  number: languages[language]!.number,
+                  name: languageNames[language].name,
+                  number: languages[language].number,
                 }))
                 .toSorted((a, b) => a.number - b.number),
               outcomes: data["learning-outcomes"].map(outcome),
@@ -328,8 +343,8 @@ function loadTopic(locale: Locale, slug: string): Topic {
         groupLessons[lesson]
           ? {
               slug: group,
-              min: ageGroups[group]!.min_age,
-              max: ageGroups[group]!.max_age,
+              min: ageGroups[group].min_age,
+              max: ageGroups[group].max_age,
               number: groupLessons[lesson].number,
             }
           : [],
@@ -340,7 +355,7 @@ function loadTopic(locale: Locale, slug: string): Topic {
         description: descriptions[resource]?.description,
       })),
       classroomResources: data["classroom-resources"].map(
-        (resource) => classroomResources[resource]!.description,
+        (resource) => classroomResources[resource].description,
       ),
       challenges: challenges.filter((challenge) =>
         data["programming-challenges"].includes(challenge.slug),
@@ -416,5 +431,5 @@ export function solutionCode(
     locale,
     `${challenge.topic}/programming-challenges/${challenge.slug}/${language}-solution`,
   );
-  return id && /```python\n([\s\S]*?)\n```/.exec(mdxFiles[`${id}.mdx`]!)?.[1];
+  return id && /```python\n([\s\S]*?)\n```/.exec(mdxFiles[`${id}.mdx`])?.[1];
 }

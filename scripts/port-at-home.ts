@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
+import { z } from "astro/zod";
 import { parse } from "yaml";
 import { vertoToMdx } from "./verto.ts";
 
@@ -50,17 +51,22 @@ function port(from: string, to: string) {
     for (const note of result.notes) notes.set(note, (notes.get(note) ?? 0) + 1);
     converted += 1;
   } catch (error) {
-    throw new Error(`${path.relative(upstream, from)}: ${(error as Error).message}`, {
-      cause: error,
-    });
+    throw new Error(
+      `${path.relative(upstream, from)}: ${error instanceof Error ? error.message : String(error)}`,
+      {
+        cause: error,
+      },
+    );
   }
 }
 
 // structure: which activities there are, in what order, with what icon
 const structureFile = path.join(upstreamContent, "structure/activities.yaml");
-const { activities } = parse(fs.readFileSync(structureFile, "utf8")) as {
-  activities: Record<string, { "order-number": number; icon: string }>;
-};
+const { activities } = z
+  .object({
+    activities: z.record(z.string(), z.object({ "order-number": z.number(), icon: z.string() })),
+  })
+  .parse(parse(fs.readFileSync(structureFile, "utf8")));
 port(structureFile, path.join(content, "structure/at-home/activities.yaml"));
 for (const activity of Object.values(activities)) images.add(activity.icon);
 
@@ -77,10 +83,16 @@ for (const slug of Object.keys(activities)) {
   ] as const) {
     const from = path.join(dir, file);
     if (!fs.existsSync(from)) continue;
-    const data = parse(fs.readFileSync(from, "utf8")) as
-      | Record<string, Record<string, string>>
-      | Record<string, string>[];
-    for (const item of Object.values(data)) if (item[key]) images.add(item[key]);
+    const data = z
+      .union([
+        z.record(z.string(), z.record(z.string(), z.unknown())),
+        z.array(z.record(z.string(), z.unknown())),
+      ])
+      .parse(parse(fs.readFileSync(from, "utf8")));
+    for (const item of Object.values(data)) {
+      const image = item[key];
+      if (typeof image === "string" && image) images.add(image);
+    }
   }
 }
 

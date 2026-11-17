@@ -59,7 +59,7 @@ const files = import.meta.glob<string>(
 );
 
 function read<T>(file: string, schema: z.ZodType<T>): T {
-  const result = schema.safeParse(parse(files[`../content/structure/${file}`]!));
+  const result = schema.safeParse(parse(files[`../content/structure/${file}`]));
   if (!result.success) throw new Error(`${file}: ${result.error.message}`);
   return result.data;
 }
@@ -101,11 +101,11 @@ function summarise(locale: Locale): LessonSummary[] {
     const unknown = Object.keys(extra[section]).filter((slug) => !slugs.includes(slug));
     if (missing.length + unknown.length > 0) {
       throw new Error(
-        `lesson-metadata.yaml: ${section} is missing [${missing}] and has unknown [${unknown}]`,
+        `lesson-metadata.yaml: ${section} is missing [${missing.join(",")}] and has unknown [${unknown.join(",")}]`,
       );
     }
     return (slug: string) => {
-      const entry = extra[section][slug]!;
+      const entry = extra[section][slug];
       return {
         topics: entry.topics.map((name) => topic(name, slug)),
         ages: entry.ages.map((group) => ages(group, slug)),

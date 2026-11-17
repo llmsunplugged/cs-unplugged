@@ -20,7 +20,7 @@ const NAMED_ROUTES: Record<string, (...args: string[]) => string> = {
   "topics:topic_whats_it_all_about": (topic) => `/en/topics/${topic}/whats-it-all-about/`,
   "topics:lesson": (topic, lesson) => `/en/topics/${topic}/${lesson}/`,
   "topics:programming_challenge": (topic, challenge) =>
-    `/en/topics/${TOPIC_RENAMES[topic!] ?? topic}/programming/${challenge}/`,
+    `/en/topics/${TOPIC_RENAMES[topic] ?? topic}/programming/${challenge}/`,
 };
 
 // links upstream never updated after a topic changed its slug
@@ -34,9 +34,7 @@ const TAG = /^(\s*)\{([a-z-]+)((?:\s+[a-z-]+="[^"]*")*|\s+end)\s*\}\s*$/;
 const HEADING = /^\s*(#{1,6})\s+(.*?)\s*$/;
 
 function parseArgs(raw: string): Record<string, string> {
-  return Object.fromEntries(
-    Array.from(raw.matchAll(/([a-z-]+)="([^"]*)"/g), (m) => [m[1]!, m[2]!]),
-  );
+  return Object.fromEntries(Array.from(raw.matchAll(/([a-z-]+)="([^"]*)"/g), (m) => [m[1], m[2]]));
 }
 
 function attr(name: string, value: string | undefined): string {
@@ -63,7 +61,7 @@ function inlineTags(line: string, images: string[]): string {
   return line
     .replaceAll(/\{image-inline((?:\s+[a-z-]+="[^"]*")*)\s*\}/g, (_, raw: string) => {
       const args = parseArgs(raw);
-      images.push(args["file-path"]!);
+      images.push(args["file-path"]);
       return `<InlineImage${attr("src", args["file-path"])}${attr("alt", args.alt)} />`;
     })
     .replaceAll(
@@ -76,12 +74,12 @@ function namedRoutes(line: string, notes: string[]): string {
   // either quote, and an optional query string after the arguments
   return line.replaceAll(
     /\]\((['"])([a-z_:]+)\1((?:\s+(['"])[^'"]*\4)+)(\?[^)\s]*)?\)/g,
-    (whole, _quote, route: string, raw: string, _argQuote, query = "") => {
+    (whole, _quote, route: string, raw: string, _argQuote, query?: string) => {
       const resolve = NAMED_ROUTES[route];
       if (!resolve) throw new Error(`unknown named route in link: ${whole}`);
       notes.push(`named route ${route} resolved to a path`);
-      const args = Array.from(raw.matchAll(/['"]([^'"]*)['"]/g), (m) => m[1]!);
-      return `](${resolve(...args)}${query as string})`;
+      const args = Array.from(raw.matchAll(/['"]([^'"]*)['"]/g), (m) => m[1]);
+      return `](${resolve(...args)}${query ?? ""})`;
     },
   );
 }
@@ -133,7 +131,7 @@ export function vertoToMdx(source: string): Conversion {
     let line = original;
     const fenceMatch = FENCE.exec(line);
     if (fence) {
-      if (fenceMatch && fenceMatch[2]!.length >= fence.length && !fenceMatch[3]) fence = undefined;
+      if (fenceMatch && fenceMatch[2].length >= fence.length && !fenceMatch[3]) fence = undefined;
       out.push(line);
       continue;
     }
@@ -141,7 +139,7 @@ export function vertoToMdx(source: string): Conversion {
       fence = fenceMatch[2]!;
       // shiki knows this grammar only as "python"
       // and verto's "scratch:" takes options none of the content passes
-      const lang = fenceMatch[3]!.replace(/^python3?$/i, "python").replace(/^scratch:$/, "scratch");
+      const lang = fenceMatch[3].replace(/^python3?$/i, "python").replace(/^scratch:$/, "scratch");
       out.push(lang === fenceMatch[3] ? line : `${fenceMatch[1]}${fence}${lang}`);
       continue;
     }
@@ -180,14 +178,14 @@ export function vertoToMdx(source: string): Conversion {
 
     const tag = TAG.exec(line);
     if (tag) {
-      const [, indent, name, raw] = tag as unknown as [string, string, string, string];
+      const [, indent, name, raw] = tag;
       const args = parseArgs(raw);
       if (name === "panel" && raw.trim() === "end") {
         closePanelHeader();
         if (!panels.pop()) throw new Error(`line ${index + 1}: {panel end} without a panel`);
         out.push(`${indent}</Panel>`);
       } else if (name === "panel") {
-        const type = PANEL_TYPE_FIXES[args.type!] ?? args.type!;
+        const type = PANEL_TYPE_FIXES[args.type] ?? args.type;
         if (type !== args.type) notes.push(`panel type "${args.type}" read as "${type}"`);
         panels.push({ at: out.length, indent, type, needsSubtitle: args.subtitle === "true" });
         out.push(PENDING);
@@ -196,7 +194,7 @@ export function vertoToMdx(source: string): Conversion {
         caption = false;
         out.push(`${indent}</Figure>`);
       } else if (name === "image") {
-        images.push(args["file-path"]!);
+        images.push(args["file-path"]);
         const open = `${indent}<Figure${attr("src", args["file-path"])}${attr("alt", args.alt)}${attr("align", args.alignment ?? args.align)}`;
         if (args.caption === "true") {
           caption = true;

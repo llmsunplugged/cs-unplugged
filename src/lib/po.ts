@@ -5,7 +5,7 @@
 export type Catalogue = Map<string, string>;
 
 const unquote = (lines: string) =>
-  Array.from(lines.matchAll(/"((?:[^"\\]|\\.)*)"/g), (m) => m[1]!)
+  Array.from(lines.matchAll(/"((?:[^"\\]|\\.)*)"/g), (m) => m[1])
     .join("")
     .replaceAll(/\\(.)/g, (_, c: string) => ({ n: "\n", t: "\t" })[c] ?? c);
 

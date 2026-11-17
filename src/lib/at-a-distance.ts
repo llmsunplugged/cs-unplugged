@@ -13,13 +13,13 @@ import { url } from "./urls";
 
 const SECTION = "at-a-distance";
 
-const raw = (glob: Record<string, unknown>) =>
+const raw = (glob: Record<string, string>) =>
   Object.fromEntries(
-    Object.entries(glob).map(([file, text]) => [file.replace("../content/", ""), text as string]),
+    Object.entries(glob).map(([file, text]) => [file.replace("../content/", ""), text]),
   );
 
 const yamlFiles = raw(
-  import.meta.glob("../content/*/at-a-distance/**/*.yaml", {
+  import.meta.glob<string>("../content/*/at-a-distance/**/*.yaml", {
     query: "?raw",
     import: "default",
     eager: true,
@@ -27,7 +27,7 @@ const yamlFiles = raw(
 );
 // the slide decks, and the script a deck's template carried
 const htmlFiles = raw(
-  import.meta.glob("../content/*/at-a-distance/**/*.html", {
+  import.meta.glob<string>("../content/*/at-a-distance/**/*.html", {
     query: "?raw",
     import: "default",
     eager: true,

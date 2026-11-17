@@ -46,7 +46,7 @@ describe("localised content", () => {
   it("uses a locale's own text, and English where it has none", () => {
     const binary = getTopics("de").find((topic) => topic.slug === "binary-numbers")!;
     expect(binary.title).toBe("Binärzahlen");
-    expect(binary.lessons).toHaveLength(getTopics("en")[0]!.lessons.length);
+    expect(binary.lessons).toHaveLength(getTopics("en")[0].lessons.length);
     const kidbots = getTopics("zh-hans").find((topic) => topic.slug === "kidbots")!;
     expect(kidbots.title).toBe("Kidbots");
   });

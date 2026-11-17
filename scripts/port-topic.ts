@@ -61,9 +61,12 @@ function port(from: string, to: string) {
     for (const note of result.notes) notes.set(note, (notes.get(note) ?? 0) + 1);
     converted += 1;
   } catch (error) {
-    throw new Error(`${path.relative(upstream, from)}: ${(error as Error).message}`, {
-      cause: error,
-    });
+    throw new Error(
+      `${path.relative(upstream, from)}: ${error instanceof Error ? error.message : String(error)}`,
+      {
+        cause: error,
+      },
+    );
   }
 }
 

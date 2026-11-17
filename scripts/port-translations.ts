@@ -74,9 +74,12 @@ function port(from: string, to: string) {
     for (const image of result.images) images.add(image);
     converted += 1;
   } catch (error) {
-    throw new Error(`${path.relative(upstream, from)}: ${(error as Error).message}`, {
-      cause: error,
-    });
+    throw new Error(
+      `${path.relative(upstream, from)}: ${error instanceof Error ? error.message : String(error)}`,
+      {
+        cause: error,
+      },
+    );
   }
 }
 

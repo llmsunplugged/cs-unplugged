@@ -9,11 +9,11 @@ import { DEFAULT_LOCALE, type Locale, localeDir } from "./content";
 import { ALIASES } from "./msgids";
 import { type Catalogue, parsePo } from "./po";
 
-const files = import.meta.glob("../locale/*/LC_MESSAGES/django.po", {
+const files = import.meta.glob<string>("../locale/*/LC_MESSAGES/django.po", {
   query: "?raw",
   import: "default",
   eager: true,
-}) as Record<string, string>;
+});
 
 const catalogues = new Map<string, Catalogue>();
 

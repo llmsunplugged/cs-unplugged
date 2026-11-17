@@ -5,6 +5,7 @@
 import { type AttemptStatus, loadAttempts, saveAttempt } from "../lib/attempts";
 import type { TestCase, Verdict } from "../lib/runner/check";
 import { runTestCases, warmUp } from "../lib/runner/client";
+import { isRecord } from "../lib/guards";
 import { ui } from "./ui";
 
 /** What either kind of editor gives the page. */
@@ -23,7 +24,23 @@ interface EditorData {
   testCases: TestCase[];
 }
 
-const data = JSON.parse(document.querySelector("#editor-data")!.textContent) as EditorData;
+const isTestCase = (value: unknown): value is TestCase =>
+  isRecord(value) &&
+  typeof value.id === "number" &&
+  (value.type === "input" || value.type === "function") &&
+  typeof value.given === "string" &&
+  typeof value.expected === "string";
+
+const isEditorData = (value: unknown): value is EditorData =>
+  isRecord(value) &&
+  typeof value.challenge === "string" &&
+  typeof value.language === "string" &&
+  Array.isArray(value.testCases) &&
+  value.testCases.every(isTestCase);
+
+const parsedData: unknown = JSON.parse(document.querySelector("#editor-data")!.textContent);
+if (!isEditorData(parsedData)) throw new Error("#editor-data is not a challenge's editor data");
+const data = parsedData;
 const checkButton = document.querySelector<HTMLButtonElement>("#check")!;
 const downloadButton = document.querySelector<HTMLButtonElement>("#download")!;
 const status = document.querySelector<HTMLElement>("#runner-status")!;

@@ -54,7 +54,9 @@ export function installHarness(
   pyodide: PyodideInterface,
 ): (source: string, stdin: string) => RunResult {
   pyodide.runPython(HARNESS);
-  const runProgram = pyodide.globals.get("run_program") as RunProgram;
+  const runProgram: RunProgram | undefined = pyodide.globals.get("run_program");
+  if (typeof runProgram !== "function")
+    throw new Error("the Python harness defines no run_program");
   return (source, stdin) => {
     const proxy = runProgram(source, stdin);
     const result = proxy.toJs({ dict_converter: Object.fromEntries });

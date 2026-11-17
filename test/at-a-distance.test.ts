@@ -8,7 +8,7 @@ const INCLUDES: Record<string, string> = {
     '{% load static %}\n<code data-line-numbers="{{ lines }}"></code>\n{% if interactive %}<iframe src="https://example.org/"></iframe>{% endif %}\n{% read_static_file \'img/a.svg\' %}\n',
 };
 const convert = (source: string) =>
-  convertSlides(source, "Lesson name", (template) => INCLUDES[template]!);
+  convertSlides(source, "Lesson name", (template) => INCLUDES[template]);
 
 describe("convertSlides", () => {
   it("replaces an include with its template, arguments applied", () => {
@@ -81,7 +81,7 @@ describe("the at-a-distance lessons", () => {
       students: "not-recommended",
       educators: "suitable",
     });
-    expect(lessons[1]!.supportingResources[0]).toEqual({
+    expect(lessons[1].supportingResources[0]).toEqual({
       text: "Computer Science Field Guide on Algorithms",
       url: "https://www.csfieldguide.org.nz/en/chapters/algorithms/",
     });
@@ -93,7 +93,7 @@ describe("the at-a-distance lessons", () => {
       expect(slides, lesson.slug).not.toMatch(/"img\/|static-file:|\{%|\{\{/);
       expect(slides, lesson.slug).toContain('<aside class="notes">');
     }
-    expect(slidesOf("en", lessons[1]!)).toContain('id="compare-block"');
+    expect(slidesOf("en", lessons[1])).toContain('id="compare-block"');
   });
 
   it("keeps the two decks' own scripts", () => {

@@ -6,15 +6,15 @@ const [binary] = getTopics("en");
 
 describe("the Binary numbers topic", () => {
   it("has its lessons, in both age groups", () => {
-    expect(binary!.title).toBe("Binary numbers");
-    expect(binary!.lessons).toHaveLength(6);
-    expect(
-      new Set(binary!.lessons.flatMap((lesson) => lesson.ages.map((age) => age.slug))),
-    ).toEqual(new Set(["5-7", "8-10"]));
+    expect(binary.title).toBe("Binary numbers");
+    expect(binary.lessons).toHaveLength(6);
+    expect(new Set(binary.lessons.flatMap((lesson) => lesson.ages.map((age) => age.slug)))).toEqual(
+      new Set(["5-7", "8-10"]),
+    );
   });
 
   it("joins a lesson to its outcomes, printables and challenges", () => {
-    const lesson = binary!.lessons.find((l) => l.slug === "how-binary-digits-work")!;
+    const lesson = binary.lessons.find((l) => l.slug === "how-binary-digits-work")!;
     expect(lesson.duration).toBe(45);
     expect(lesson.outcomes[0]).toMatchObject({ areas: [{ name: "Algorithmic Thinking" }] });
     expect(lesson.printables).toContainEqual({
@@ -25,18 +25,18 @@ describe("the Binary numbers topic", () => {
   });
 
   it("reads every declared test case", () => {
-    const tested = binary!.challenges.filter((challenge) => challenge.testCases.length > 0);
+    const tested = binary.challenges.filter((challenge) => challenge.testCases.length > 0);
     expect(tested).toHaveLength(23);
     expect(tested.flatMap((challenge) => challenge.testCases)).toHaveLength(65);
   });
 
   it("links each challenge to at most one lesson", () => {
-    for (const challenge of binary!.challenges)
-      expect(lessonsOf(binary!, challenge).length).toBeLessThanOrEqual(1);
+    for (const challenge of binary.challenges)
+      expect(lessonsOf(binary, challenge).length).toBeLessThanOrEqual(1);
   });
 
   it("has a generated printable for every resource its lessons use", () => {
-    for (const printable of binary!.lessons.flatMap((lesson) => lesson.printables)) {
+    for (const printable of binary.lessons.flatMap((lesson) => lesson.printables)) {
       expect(findResource(printable.slug), printable.slug).toBeDefined();
     }
   });

@@ -32,7 +32,7 @@ const INCLUDE = /\{%\s*include\s+"([^"]+)"(?:\s+with\s+([^%]*?))?\s*%\}/g;
 function parseWith(raw: string | undefined): Record<string, string | boolean> {
   return Object.fromEntries(
     Array.from((raw ?? "").matchAll(/(\w+)=(?:"([^"]*)"|(True|False))/g), (m) => [
-      m[1]!,
+      m[1],
       m[2] ?? m[3] === "True",
     ]),
   );
@@ -42,8 +42,9 @@ function parseWith(raw: string | undefined): Record<string, string | boolean> {
 function renderInclude(source: string, context: Record<string, string | boolean>): string {
   return source
     .replaceAll(/\{%\s*load\s[^%]*%\}\n*/g, "")
-    .replaceAll(/\{%\s*if\s+(\w+)\s*%\}([\s\S]*?)\{%\s*endif\s*%\}/g, (_, name: string, body) =>
-      context[name] ? (body as string) : "",
+    .replaceAll(
+      /\{%\s*if\s+(\w+)\s*%\}([\s\S]*?)\{%\s*endif\s*%\}/g,
+      (_, name: string, body: string) => (context[name] ? body : ""),
     )
     .replaceAll(/\{\{\s*(\w+)\s*\}\}/g, (_, name: string) => {
       const value = context[name];
@@ -153,9 +154,9 @@ export function convertSlides(
   html = levelHeadings(nameMedia(html, lesson, notes), notes);
 
   for (const match of html.matchAll(/(?:src|data-background-image)="(img\/[^"]+)"/g)) {
-    images.push(match[1]!);
+    images.push(match[1]);
   }
-  for (const match of html.matchAll(/<!-- static-file: (\S+) -->/g)) images.push(match[1]!);
+  for (const match of html.matchAll(/<!-- static-file: (\S+) -->/g)) images.push(match[1]);
 
   return {
     html: `${html.trim()}\n`,
