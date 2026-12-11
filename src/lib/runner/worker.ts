@@ -12,7 +12,7 @@ export interface RunRequest {
 export type WorkerMessage = { type: "ready" } | { type: "result"; id: number; result: RunResult };
 
 // Pyodide is served from this site's own origin (school network filters
-// block public CDNs); scripts/copy-pyodide.ts puts it in public/pyodide/.
+// block public CDNs); scripts/prepare-public.ts copies it to public/pyodide/.
 const indexURL = new URL("/pyodide/", self.location.origin).href;
 
 const ready = (async () => {
