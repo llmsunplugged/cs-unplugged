@@ -6,10 +6,10 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build": "pnpm run prepare && astro build",
+    "build": "pnpm run prepare:public && astro build",
     "build:local": "LOCAL_PRINTABLES=true PUBLIC_RESOURCE_BASE_URL=http://localhost:8787/static/resources pnpm run build",
     "check": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run i18n:extract --check && pnpm run test",
-    "dev": "LOCAL_PRINTABLES=true pnpm run prepare && astro dev",
+    "dev": "LOCAL_PRINTABLES=true pnpm run prepare:public && astro dev",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
     "i18n:extract": "node scripts/extract-strings.ts",
@@ -20,7 +20,7 @@
     "pdfs:at-a-distance": "node scripts/at-a-distance-pdfs.ts",
     "port:at-a-distance": "node scripts/port-at-a-distance.ts",
     "port:translations": "node scripts/port-translations.ts",
-    "prepare": "node scripts/prepare-public.ts",
+    "prepare:public": "node scripts/prepare-public.ts",
     "preview": "wrangler dev --port 8787",
     "test": "vitest run",
     "typecheck": "astro check"
