@@ -13,6 +13,7 @@ import {
 } from "../../../../lib/resources";
 import { resourceUrl, url } from "../../../../lib/urls";
 import { heroes } from "../../../../lib/heroes";
+import { jsonForScript } from "../../../../lib/json";
 import { translator } from "../../../../lib/i18n";
 
 export const getStaticPaths = () =>
@@ -50,7 +51,7 @@ const data = {
       )}
     />
   </p>
-  <script type="application/json" id="generate-data" set:html={JSON.stringify(data)} /></Page>
+  <script type="application/json" id="generate-data" set:html={jsonForScript(data)} /></Page>
 
 <script>
   interface GenerateData {

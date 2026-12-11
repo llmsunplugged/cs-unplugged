@@ -18,6 +18,7 @@ import { TIME_LIMIT_SECONDS } from "../../../../../../lib/runner/check";
 import { editorLessonUrl, editorUrl, url } from "../../../../../../lib/urls";
 import { heroes } from "../../../../../../lib/heroes";
 import { translator } from "../../../../../../lib/i18n";
+import { jsonForScript } from "../../../../../../lib/json";
 
 export const getStaticPaths = editorPaths;
 
@@ -203,7 +204,7 @@ const data = {
     </ol>
   </details>
 
-  <script type="application/json" id="editor-data" set:html={JSON.stringify(data)} /></Page>
+  <script type="application/json" id="editor-data" set:html={jsonForScript(data)} /></Page>
 
 <script>
   import "../../../../../../scripts/editor.ts";
