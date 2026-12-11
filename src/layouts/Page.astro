@@ -4,6 +4,7 @@ import Callout from "astro-theme-university/components/Callout.astro";
 import { DEFAULT_LOCALE, isTranslated, LANGUAGES, type Locale, LOCALES } from "../lib/content";
 import { CLIENT_STRINGS } from "../lib/client-strings";
 import { t } from "../lib/i18n";
+import { heroAlt } from "../lib/hero-alts";
 import { image } from "../lib/images";
 import { jsonForScript } from "../lib/json";
 import { siteConfig } from "../site-config";
@@ -38,7 +39,10 @@ const available = LOCALES.filter(
 const fallback = !available.includes(locale);
 const absolute = (other: Locale) => new URL(localeUrl(other), Astro.site).href;
 const heroImage = hero ? image(hero) : undefined;
-const heroProps = heroImage ? { heroTitle: title, heroImage, socialImage: heroImage } : {};
+const heroProps =
+  hero && heroImage
+    ? { heroTitle: title, heroImage, socialImage: heroImage, socialImageAlt: heroAlt(hero) }
+    : {};
 const mainAttrs =
   kind && !fallback ? { "data-pagefind-body": "", "data-pagefind-filter": `type:${kind}` } : {};
 ---
