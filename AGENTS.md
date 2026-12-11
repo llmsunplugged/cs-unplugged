@@ -35,4 +35,5 @@ Reference images: `src/assets/img/topics/` (the upstream topic illustrations)
 Heroes (`src/assets/img/heroes/<section>/<slug>.jpg`) are `banana-3` at 21:9.
 What the picture shows must be correct (dot counts, parity, a valid tree or
 network); when wording alone doesn't hold the structure, draw an exact diagram
-and pass it as the first reference image.
+and pass it as the first reference image. Each hero has its social card's alt
+text in `src/lib/hero-alts.ts`.
