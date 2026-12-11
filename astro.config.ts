@@ -9,6 +9,9 @@ export default defineConfig({
   // included, so links from curricula keep working without a redirect.
   trailingSlash: "always",
   compressHTML: true,
+  // The same redirect as public/_redirects (which Cloudflare applies first);
+  // declared here so the build's link check resolves the 404 page's link to "/".
+  redirects: { "/": { status: 302, destination: "/en/" } },
   i18n: {
     locales: ["en", "de", "es", "fr", "mi", "zh-hans"],
     defaultLocale: "en",

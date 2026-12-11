@@ -43,14 +43,7 @@ const mainAttrs =
   kind && !fallback ? { "data-pagefind-body": "", "data-pagefind-filter": `type:${kind}` } : {};
 ---
 
-<BaseLayout
-  {title}
-  {description}
-  {...siteConfig(locale)}
-  {mainAttrs}
-  {...heroProps}
-  clientRouter={false}
->
+<BaseLayout {title} {description} {...siteConfig(locale)} {mainAttrs} {...heroProps}>
   <Fragment slot="head">
     <script
       type="application/json"
