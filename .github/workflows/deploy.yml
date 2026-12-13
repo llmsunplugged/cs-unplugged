@@ -36,12 +36,11 @@ jobs:
       - uses: actions/cache@v6.1.0
         with:
           path: ~/.local/share/pnpm/store
-          key: pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: pnpm-store-
+          key: ${{ runner.os }}-pnpm-v2-${{ hashFiles('pnpm-lock.yaml', 'mise.lock') }}
       - uses: actions/cache@v6.1.0
         with:
           path: node_modules/.astro
-          key: astro-cache-${{ github.sha }}
+          key: astro-cache-${{ hashFiles('pnpm-lock.yaml', 'astro.config.ts', 'src/assets/**') }}
           restore-keys: astro-cache-
       - run: pnpm install --frozen-lockfile
       - name: Check
