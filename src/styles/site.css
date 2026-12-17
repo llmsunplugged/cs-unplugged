@@ -271,6 +271,11 @@ pre.scratchblocks {
   color: var(--at-primary);
 }
 
+/* the heroes are 21:9; showing them whole keeps the cards short */
+.at-card-image {
+  aspect-ratio: 21 / 9;
+}
+
 .at-card-actions a {
   padding: 0.125rem 0.5rem;
   border-radius: 0.25rem;
