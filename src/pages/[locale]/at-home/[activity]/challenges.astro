@@ -10,7 +10,7 @@ import {
   challengePaths,
 } from "../../../../lib/at-home";
 import { fallbackLang, type Locale } from "../../../../lib/content";
-import { image } from "../../../../lib/images";
+import { image, sizing } from "../../../../lib/images";
 import { heroes } from "../../../../lib/heroes";
 import { translator } from "../../../../lib/i18n";
 
@@ -50,6 +50,7 @@ const challengesLang = fallbackLang(locale, activityDoc(activity.slug, "challeng
           alt={challenge.imageDescription}
           lang={challengesLang}
           class="challenge__image"
+          {...sizing(image(challenge.image), 576)}
         />
       )}
       {challenge.answer !== undefined && <form

@@ -2,6 +2,7 @@
 // with each locale's text, as src/lib/content.ts does for the topics.
 // scripts/port-at-a-distance.ts writes the files this reads.
 
+import type { ImageMetadata } from "astro";
 import { z } from "astro/zod";
 import {
   DEFAULT_LOCALE,
@@ -112,17 +113,25 @@ export function getDistanceLessons(locale: Locale): DistanceLesson[] {
 /**
  * A lesson's slides, ready for the deck page: the HTML fragment
  * scripts/django-slides.ts wrote, with each static path swapped for the built
- * asset's URL and each static-file marker for the file itself.
+ * asset's URL (`urlOf`) and each static-file marker for the file itself.
  */
-export function slidesOf(locale: Locale, lesson: DistanceLesson): string {
+export async function slidesOf(
+  locale: Locale,
+  lesson: DistanceLesson,
+  urlOf: (image: ImageMetadata) => Promise<string>,
+): Promise<string> {
   const html = [localeDir(locale), DEFAULT_LOCALE]
     .map((dir) => htmlFiles[`../content/${dir}/${SECTION}/${lesson.slug}/slides.html`])
     .find((text) => text !== undefined);
   if (html === undefined) throw new Error(`${lesson.slug}: no slides.html`);
+  const paths = new Set(Array.from(html.matchAll(/="(img\/[^"]+)"/g), ([, path]) => path));
+  const urls = new Map(
+    await Promise.all(Array.from(paths, async (path) => [path, await urlOf(image(path))] as const)),
+  );
   return html
     .replaceAll(
       /\b(src|data-background-image)="(img\/[^"]+)"/g,
-      (_, attribute: string, file: string) => `${attribute}="${image(file).src}"`,
+      (_, attribute: string, path: string) => `${attribute}="${urls.get(path)}"`,
     )
     .replaceAll(/<!-- static-file: (\S+) -->/g, (_, file: string) => {
       const svg = svgFiles[`../assets/${file}`];

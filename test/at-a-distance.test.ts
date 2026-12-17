@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { convertSlides } from "../scripts/django-slides";
-import { getDistanceLessons, slidesOf, slidesScriptOf } from "../src/lib/at-a-distance";
+import {
+  type DistanceLesson,
+  getDistanceLessons,
+  slidesOf,
+  slidesScriptOf,
+} from "../src/lib/at-a-distance";
 
 const INCLUDES: Record<string, string> = {
   "open.html": '<div class="speech-bubble">\n<blockquote>\n',
@@ -58,6 +63,9 @@ describe("convertSlides", () => {
   });
 });
 
+// a missing image throws before its URL is asked for
+const slidesFor = (lesson: DistanceLesson) => slidesOf("en", lesson, async () => "/image.webp");
+
 describe("the at-a-distance lessons", () => {
   const lessons = getDistanceLessons("en");
 
@@ -87,13 +95,14 @@ describe("the at-a-distance lessons", () => {
     });
   });
 
-  it("resolves every image and inlined file its slides use", () => {
+  it("resolves every image and inlined file its slides use", async () => {
     for (const lesson of lessons) {
-      const slides = slidesOf("en", lesson);
+      // oxlint-disable-next-line no-await-in-loop
+      const slides = await slidesFor(lesson);
       expect(slides, lesson.slug).not.toMatch(/"img\/|static-file:|\{%|\{\{/);
       expect(slides, lesson.slug).toContain('<aside class="notes">');
     }
-    expect(slidesOf("en", lessons[1])).toContain('id="compare-block"');
+    expect(await slidesFor(lessons[1])).toContain('id="compare-block"');
   });
 
   it("keeps the two decks' own scripts", () => {

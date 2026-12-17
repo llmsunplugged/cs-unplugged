@@ -8,6 +8,9 @@ interface Props {
 }
 
 const { src, alt = "" } = Astro.props;
+const picture = image(src);
+// shown 4rem tall at most (site.css), so twice that is enough
+const height = picture.format === "svg" ? undefined : Math.min(picture.height, 144);
 ---
 
-<Image src={image(src)} {alt} class="inline-image" />
+<Image src={picture} {alt} {height} class="inline-image" />

@@ -3,6 +3,8 @@
 // fragment scripts/django-slides.ts converted from the Django template; the
 // title slide, the supporting-resources slide and the footer wrap every deck,
 // as templates/at_a_distance/components/reveal-slides-structure.html did.
+import { getImage } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import "reveal.js/reveal.css";
 import "reveal.js/plugin/highlight/monokai.css";
 import "../../../../styles/at-a-distance/slides.css";
@@ -25,6 +27,12 @@ const locale = Astro.params.locale as Locale;
 const _ = translator(locale);
 const { lesson } = Astro.props as { lesson: DistanceLesson };
 const script = slidesScriptOf(lesson);
+// a slide is 1920px wide; a GIF may be animated and an SVG scales itself
+const slideImage = async (src: ImageMetadata) =>
+  src.format === "svg" || src.format === "gif"
+    ? src.src
+    : (await getImage({ src, width: Math.min(src.width, 1920) })).src;
+const slides = await slidesOf(locale, lesson, slideImage);
 ---
 
 <Deck {locale} title={lesson.title}>
@@ -52,7 +60,7 @@ const script = slidesScriptOf(lesson);
             <h1 class="r-text-white">{lesson.title}</h1>
           </section>
 
-          <Fragment set:html={slidesOf(locale, lesson)} />
+          <Fragment set:html={slides} />
 
           {lesson.supportingResources.length > 0 && <section class="r-supporting-resources">
             <h2>{_("Supporting Resources")}</h2>

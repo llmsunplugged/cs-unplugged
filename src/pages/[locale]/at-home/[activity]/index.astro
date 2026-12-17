@@ -11,7 +11,7 @@ import {
   atHomeUrl,
 } from "../../../../lib/at-home";
 import { fallbackLang, type Locale } from "../../../../lib/content";
-import { image } from "../../../../lib/images";
+import { image, sizing } from "../../../../lib/images";
 import { findLesson } from "../../../../lib/lessons";
 import { heroes } from "../../../../lib/heroes";
 import { translator } from "../../../../lib/i18n";
@@ -73,6 +73,7 @@ const contents = [
         alt={step.imageDescription}
         lang={stepsLang}
         class="step__image"
+        {...sizing(image(step.image), 720)}
       />
       {step.says && <blockquote class="speech-bubble" lang={stepsLang} set:html={step.says} />}
       {step.commentary && <p lang={stepsLang} set:html={step.commentary} />}
