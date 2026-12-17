@@ -5,7 +5,6 @@ import { python } from "@codemirror/lang-python";
 import { indentUnit } from "@codemirror/language";
 import { keymap } from "@codemirror/view";
 import { basicSetup, EditorView } from "codemirror";
-import { blankInputPrompts } from "../lib/runner/check";
 import type { ProgramEditor } from "./editor";
 
 export function createEditor(saved: string, onChange: () => void): ProgramEditor {
@@ -28,7 +27,6 @@ export function createEditor(saved: string, onChange: () => void): ProgramEditor
   return {
     saved: source,
     download: source,
-    // the prompt text of input("...") would otherwise count as output
-    program: () => blankInputPrompts(source()),
+    program: source,
   };
 }

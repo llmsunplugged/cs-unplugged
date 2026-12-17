@@ -34,14 +34,6 @@ const HELP: Record<Exclude<Status, "Passed">, string> = {
     "Something went wrong when we tried to run your code. Have a look at the error output and see if you can solve this mystery error.",
 };
 
-/**
- * Blank every `input()` prompt, so the prompt text never reaches the output
- * that is compared with the expected output.
- */
-export function blankInputPrompts(code: string): string {
-  return code.replaceAll(/(input\("[^"]+"\)|input\('[^']+'\)|input\([^)]+\))/gm, "input()");
-}
-
 /** The program and stdin to run for one test case. */
 export function programFor(code: string, testCase: TestCase): { source: string; stdin: string } {
   return testCase.type === "function"

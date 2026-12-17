@@ -11,6 +11,11 @@ import traceback
 import warnings
 
 
+def read_input(prompt=""):
+    # the prompt is dropped, so it never counts as part of the program's output
+    return input()
+
+
 def run_program(source, stdin_text):
     try:
         # compiler warnings went nowhere a learner saw on the Jobe server either
@@ -24,14 +29,16 @@ def run_program(source, stdin_text):
     captured = io.StringIO()
     sys.stdin, sys.stdout, sys.stderr = io.StringIO(stdin_text), captured, captured
     try:
-        exec(code, {"__name__": "__main__"})
+        exec(code, {"__name__": "__main__", "input": read_input})
     except SystemExit:
         pass
     except BaseException as error:
-        # drop this function's own frame, so the traceback starts in test.py
-        frames = error.__traceback__.tb_next
-        detail = "".join(traceback.format_exception(type(error), error, frames))
-        return {"outcome": "error", "stdout": captured.getvalue(), "detail": detail}
+        # leave this harness's own frames out of the traceback
+        report = traceback.TracebackException.from_exception(error)
+        report.stack = traceback.StackSummary.from_list(
+            [frame for frame in report.stack if frame.filename != run_program.__code__.co_filename]
+        )
+        return {"outcome": "error", "stdout": captured.getvalue(), "detail": "".join(report.format())}
     finally:
         sys.stdin, sys.stdout, sys.stderr = stdin, stdout, stderr
     return {"outcome": "ran", "stdout": captured.getvalue(), "detail": ""}

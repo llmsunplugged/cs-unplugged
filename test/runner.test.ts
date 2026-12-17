@@ -1,7 +1,7 @@
 import { loadPyodide } from "pyodide";
 import { beforeAll, describe, expect, it } from "vitest";
 import { getTopics, solutionCode } from "../src/lib/content";
-import { blankInputPrompts, judge, programFor, type TestCase } from "../src/lib/runner/check";
+import { judge, programFor, type TestCase } from "../src/lib/runner/check";
 import { installHarness, type RunResult } from "../src/lib/runner/harness";
 
 let run: (source: string, stdin: string) => RunResult;
@@ -11,7 +11,7 @@ beforeAll(async () => {
 });
 
 const check = (code: string, testCase: TestCase) => {
-  const { source, stdin } = programFor(blankInputPrompts(code), testCase);
+  const { source, stdin } = programFor(code, testCase);
   return judge(testCase, run(source, stdin));
 };
 
@@ -20,6 +20,24 @@ describe("the Python harness", () => {
 
   it("passes a program whose output matches, ignoring the input prompt", () => {
     expect(check('print("You typed " + input("Type a number: "))', echo).status).toBe("Passed");
+  });
+
+  it("ignores a prompt built by an expression", () => {
+    const program = 'n = 1\nprint("You typed " + input("Number " + str(n) + " (1-9): "))';
+    expect(check(program, echo).status).toBe("Passed");
+  });
+
+  it("leaves a learner's own function whose name ends in input alone", () => {
+    const program = 'def my_input(text):\n    return text\nprint("You typed " + my_input("7"))';
+    expect(check(program, echo).status).toBe("Passed");
+  });
+
+  it("reports reading more input than there is, at the learner's line", () => {
+    const verdict = check('input()\ninput("More? ")', echo);
+    expect(verdict.status).toBe("Error");
+    expect(verdict.output).toContain('File "test.py", line 2');
+    expect(verdict.output).toContain("EOFError");
+    expect(verdict.output).not.toContain("read_input");
   });
 
   it("fails a program whose output differs", () => {
