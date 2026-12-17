@@ -3,7 +3,8 @@
    @layer at.tokens whatever the import order. */
 
 :root {
-  --at-primary: #cc0423;
+  /* the Django site's red is too dark to read on the dark theme */
+  --at-primary: light-dark(#cc0423, #ff5c6c);
   --at-secondary: #3044b3;
   --at-tertiary: #00554e;
 
@@ -14,6 +15,8 @@
   --csu-ct-evaluation: #0f70b7;
   --csu-ct-logic: #ea5b0c;
   --csu-ct-pattern: #82358c;
+
+  --csu-correct: light-dark(#087a2d, #4ade80);
 }
 
 h1,

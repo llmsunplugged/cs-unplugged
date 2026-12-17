@@ -248,7 +248,7 @@ pre.scratchblocks {
 }
 
 .challenge__form[data-state="correct"] input {
-  border-color: var(--csu-ct-algorithm);
+  border-color: var(--csu-correct);
 }
 
 .challenge__form[data-state="incorrect"] input,
@@ -263,7 +263,7 @@ pre.scratchblocks {
 }
 
 .challenge__form[data-state="correct"] .challenge__feedback {
-  color: var(--csu-ct-algorithm);
+  color: var(--csu-correct);
 }
 
 .challenge__form[data-state="incorrect"] .challenge__feedback,
@@ -293,7 +293,7 @@ pre.scratchblocks {
 .button:hover,
 .challenge__form button:hover {
   background: var(--at-primary);
-  color: white;
+  color: var(--at-on-primary);
 }
 
 .about-nav ul {
