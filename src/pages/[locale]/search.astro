@@ -11,7 +11,7 @@ const locale = Astro.params.locale as Locale;
 const _ = translator(locale);
 ---
 
-<Page {locale} title={_("Search")} hero={heroes.section("search")}>
+<Page {locale} strings="search" title={_("Search")} hero={heroes.section("search")}>
   <form
     class="search"
     role="search"

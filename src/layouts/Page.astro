@@ -2,7 +2,7 @@
 import BaseLayout from "astro-theme-university/layouts/BaseLayout.astro";
 import Callout from "astro-theme-university/components/Callout.astro";
 import { DEFAULT_LOCALE, isTranslated, LANGUAGES, type Locale, LOCALES } from "../lib/content";
-import { CLIENT_STRINGS } from "../lib/client-strings";
+import { CLIENT_STRINGS, type ClientScript } from "../lib/client-strings";
 import { t } from "../lib/i18n";
 import { heroAlt } from "../lib/hero-alts";
 import { image } from "../lib/images";
@@ -26,9 +26,11 @@ interface Props {
    *  under a notice, points search engines at the English page and stays out
    *  of its language's search index. Pages that are all interface omit it. */
   text?: string;
+  /** The browser script this page runs whose interface strings it needs. */
+  strings?: ClientScript;
 }
 
-const { locale, title, description, breadcrumbs = [], kind, hero, text } = Astro.props;
+const { locale, title, description, breadcrumbs = [], kind, hero, text, strings } = Astro.props;
 
 // the same page in each language, which the footer links to
 const rest = Astro.url.pathname.slice(`/${locale}/`.length);
@@ -49,13 +51,15 @@ const mainAttrs =
 
 <BaseLayout {title} {description} {...siteConfig(locale)} {mainAttrs} {...heroProps}>
   <Fragment slot="head">
-    <script
-      type="application/json"
-      id="ui-strings"
-      set:html={jsonForScript(
-        Object.fromEntries(CLIENT_STRINGS.map((msgid) => [msgid, t(locale, msgid)])),
-      )}
-    />
+    {strings && (
+      <script
+        type="application/json"
+        id="ui-strings"
+        set:html={jsonForScript(
+          Object.fromEntries(CLIENT_STRINGS[strings].map((msgid) => [msgid, t(locale, msgid)])),
+        )}
+      />
+    )}
     {fallback && <link rel="canonical" href={absolute(DEFAULT_LOCALE)} />}
     {available.map((other) => (
       <link rel="alternate" hreflang={LANGUAGES[other].lang} href={absolute(other)} />
@@ -63,7 +67,11 @@ const mainAttrs =
 
     <link rel="alternate" hreflang="x-default" href={absolute(DEFAULT_LOCALE)} />
   </Fragment>
-  {breadcrumbs.length > 0 && <nav class="breadcrumbs" aria-label="Breadcrumb" data-pagefind-ignore>
+  {breadcrumbs.length > 0 && <nav
+    class="breadcrumbs"
+    aria-label={t(locale, "Breadcrumb")}
+    data-pagefind-ignore
+  >
     <ol>
       {breadcrumbs.map((crumb) => <li>
         <a href={crumb.href}>{crumb.text}</a>

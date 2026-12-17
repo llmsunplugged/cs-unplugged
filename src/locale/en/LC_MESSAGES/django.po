@@ -104,6 +104,10 @@ msgid "Video"
 msgstr ""
 
 #: src/layouts/Page.astro
+msgid "Breadcrumb"
+msgstr ""
+
+#: src/layouts/Page.astro
 #, python-format
 msgid "<h4>Sorry! This item is not yet available in %(language)s.</h4> <p>This item is available in the following languages:</p>"
 msgstr ""
@@ -808,6 +812,42 @@ msgstr ""
 
 #: src/lib/client-strings.ts
 msgid "Python could not be loaded. Check your connection and reload the page."
+msgstr ""
+
+#: src/lib/client-strings.ts
+msgid "Passed"
+msgstr ""
+
+#: src/lib/client-strings.ts
+msgid "Failed"
+msgstr ""
+
+#: src/lib/client-strings.ts
+msgid "Syntax Error"
+msgstr ""
+
+#: src/lib/client-strings.ts
+msgid "Time limit exceeded"
+msgstr ""
+
+#: src/lib/client-strings.ts
+msgid "Error"
+msgstr ""
+
+#: src/lib/client-strings.ts
+msgid "Looks like your code was run successfully but didn’t match the expected output. Have a look at the ‘Expected Output’ and the ‘Received Output’. See if you can spot the differences!"
+msgstr ""
+
+#: src/lib/client-strings.ts
+msgid "Oops, looks like there’s a spelling mistake or wrong character in your code. Try looking and see if you can find it! It might be a missing (parentheses) or a missing “quote mark”."
+msgstr ""
+
+#: src/lib/client-strings.ts
+msgid "Looks like your code took too long to run. Maybe you have an infinite loop somewhere in your code?"
+msgstr ""
+
+#: src/lib/client-strings.ts
+msgid "Something went wrong when we tried to run your code. Have a look at the error output and see if you can solve this mystery error."
 msgstr ""
 
 #: src/lib/client-strings.ts

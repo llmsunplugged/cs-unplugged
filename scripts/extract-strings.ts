@@ -69,7 +69,7 @@ for (const file of sources) {
     for (const match of text.matchAll(pattern)) add(unquote(match[1]), where);
   }
 }
-for (const msgid of CLIENT_STRINGS) add(msgid, "src/lib/client-strings.ts");
+for (const msgid of Object.values(CLIENT_STRINGS).flat()) add(msgid, "src/lib/client-strings.ts");
 for (const resource of resources) {
   for (const option of resource.options) {
     add(option.label, "src/data/resources.json");

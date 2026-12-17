@@ -1,6 +1,7 @@
 // Turns a program run into a test-case verdict. This is the comparison the
 // Django site did in static/js/test-code.js, with the same wording.
 
+import type { ClientString } from "../client-strings";
 import type { RunResult } from "./harness";
 
 export interface TestCase {
@@ -17,13 +18,14 @@ export interface Verdict {
   id: number;
   status: Status;
   output: string;
-  help: string;
+  /** What to try next; left out when the test passed. */
+  help?: ClientString;
 }
 
 /** Seconds a test case may run before it counts as an infinite loop. */
 export const TIME_LIMIT_SECONDS = 5;
 
-const HELP: Record<Exclude<Status, "Passed">, string> = {
+const HELP: Record<Exclude<Status, "Passed">, ClientString> = {
   Failed:
     "Looks like your code was run successfully but didn’t match the expected output. Have a look at the ‘Expected Output’ and the ‘Received Output’. See if you can spot the differences!",
   "Syntax Error":
@@ -46,7 +48,7 @@ export function judge(testCase: TestCase, result: RunResult): Verdict {
     id: testCase.id,
     status,
     output,
-    help: status === "Passed" ? "" : HELP[status],
+    help: status === "Passed" ? undefined : HELP[status],
   });
   switch (result.outcome) {
     case "ran": {
