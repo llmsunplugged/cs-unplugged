@@ -53,7 +53,7 @@ live site to [the original project](https://github.com/uccser/cs-unplugged/issue
 
 ## Commands
 
-Node and pnpm come from `mise.toml` (`mise install`, then prefix commands with
+Node, pnpm and uv come from `mise.toml` (`mise install`, then prefix commands with
 `mise exec --`).
 
 ```bash
