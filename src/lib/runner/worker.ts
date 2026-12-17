@@ -1,6 +1,7 @@
 // Runs learners' Python in a Web Worker, so the page can stop an infinite
 // loop by terminating the worker.
 
+import { version } from "pyodide/package.json";
 import { installHarness, type RunResult } from "./harness";
 
 export interface RunRequest {
@@ -16,7 +17,7 @@ export type WorkerMessage =
 
 // Pyodide is served from this site's own origin (school network filters
 // block public CDNs); scripts/prepare-public.ts copies it to public/pyodide/.
-const indexURL = new URL("/pyodide/", self.location.origin).href;
+const indexURL = new URL(`/pyodide/${version}/`, self.location.origin).href;
 
 const ready = (async () => {
   const { loadPyodide } = await import(/* @vite-ignore */ `${indexURL}pyodide.mjs`);

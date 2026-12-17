@@ -1,0 +1,13 @@
+# Response headers, applied by Cloudflare. Without a rule, browsers check every
+# file again on every visit.
+
+/*
+  X-Content-Type-Options: nosniff
+
+# file names carry a content hash
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# the path carries the Pyodide version (scripts/prepare-public.ts)
+/pyodide/*
+  Cache-Control: public, max-age=31536000, immutable

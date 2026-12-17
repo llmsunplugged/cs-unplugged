@@ -3,9 +3,11 @@
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
+import pyodide from "pyodide/package.json" with { type: "json" };
 
 // The Pyodide runtime, so the site serves it from its own origin (school
-// network filters block the public CDNs).
+// network filters block the public CDNs). Its version is in the path because
+// public/_headers has browsers keep it for a year.
 const PYODIDE = [
   "pyodide.mjs",
   "pyodide.asm.mjs",
@@ -14,7 +16,8 @@ const PYODIDE = [
   "pyodide-lock.json",
 ];
 const pyodideFrom = path.dirname(createRequire(import.meta.url).resolve("pyodide/package.json"));
-const pyodideTo = path.resolve("public/pyodide");
+fs.rmSync("public/pyodide", { recursive: true, force: true });
+const pyodideTo = path.resolve("public/pyodide", pyodide.version);
 fs.mkdirSync(pyodideTo, { recursive: true });
 for (const file of PYODIDE)
   fs.copyFileSync(path.join(pyodideFrom, file), path.join(pyodideTo, file));
