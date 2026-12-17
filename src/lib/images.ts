@@ -14,5 +14,3 @@ export function image(path: string): ImageMetadata {
   if (!found) throw new Error(`no image at src/assets/${path}`);
   return found.default;
 }
-
-export const hasImage = (path: string) => `../assets/${path}` in files;

@@ -2,21 +2,9 @@
 // joined with each activity's text and steps, and its Arnold's challenges.
 
 import { z } from "astro/zod";
-import { parse } from "yaml";
-import { DEFAULT_LOCALE, docId, type Locale, localeDir, LOCALES, titleOf } from "./content";
+import { docId, type Locale, LOCALES, readLocalYaml, readYaml, titleOf } from "./content";
 import { t } from "./i18n";
 import { url } from "./urls";
-
-const structureFiles = import.meta.glob<string>("../content/structure/at-home/*.yaml", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-});
-const textFiles = import.meta.glob<string>("../content/*/at-home/*/*.yaml", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-});
 
 const structureSchema = z.object({
   activities: z.record(z.string(), z.object({ "order-number": z.number(), icon: z.string() })),
@@ -83,32 +71,15 @@ export interface Activity {
 /** The path of an activity's text file, as `Doc` and `docId` take it. */
 export const activityDoc = (activity: string, file: string) => `at-home/${activity}/${file}`;
 
-function readText<T>(locale: Locale, activity: string, file: string, schema: z.ZodType<T>) {
-  const found = [localeDir(locale), DEFAULT_LOCALE]
-    .map((l) => `../content/${l}/at-home/${activity}/${file}`)
-    .find((path) => path in textFiles);
-  if (!found) return undefined;
-  const result = schema.safeParse(parse(textFiles[found]));
-  if (!result.success) throw new Error(`${found}: ${result.error.message}`);
-  return result.data;
-}
-
-function readStructure() {
-  const text = structureFiles["../content/structure/at-home/activities.yaml"];
-  if (text === undefined)
-    throw new Error("missing content file: structure/at-home/activities.yaml");
-  const result = structureSchema.safeParse(parse(text));
-  if (!result.success) throw new Error(`at-home activities.yaml: ${result.error.message}`);
-  return result.data.activities;
-}
-
 export function getActivities(locale: Locale): Activity[] {
-  return Object.entries(readStructure())
+  const { activities } = readYaml("structure/at-home/activities.yaml", structureSchema);
+  return Object.entries(activities)
     .toSorted(([, a], [, b]) => a["order-number"] - b["order-number"])
     .map(([slug, { icon }]) => {
-      const steps = readText(locale, slug, "activity-steps.yaml", stepsSchema);
+      const steps = readLocalYaml(locale, `at-home/${slug}/activity-steps.yaml`, stepsSchema);
       if (!steps) throw new Error(`${slug}: no activity-steps.yaml`);
-      const challenges = readText(locale, slug, "challenges.yaml", challengesSchema) ?? {};
+      const challenges =
+        readLocalYaml(locale, `at-home/${slug}/challenges.yaml`, challengesSchema) ?? {};
       const hasSection = (section: Section) =>
         docId(locale, activityDoc(slug, section)) !== undefined;
       return {

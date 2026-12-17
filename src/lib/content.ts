@@ -51,6 +51,7 @@ const mdxFiles = raw(
   }),
 );
 
+/** A content file's YAML, unchecked; `file` is its path under src/content/. */
 function parseYaml(file: string): unknown {
   const text = yamlFiles[file];
   if (text === undefined) throw new Error(`missing content file: ${file}`);
@@ -65,8 +66,25 @@ function validate<T>(file: string, value: unknown, schema: z.ZodType<T>): T {
   return result.data;
 }
 
-const readYaml = <T>(file: string, schema: z.ZodType<T>): T =>
+/** A YAML file (path under src/content/), checked against its schema. */
+export const readYaml = <T>(file: string, schema: z.ZodType<T>): T =>
   validate(file, parseYaml(file), schema);
+
+/** A locale's own copy of a YAML file, or the English one where it has none;
+ *  undefined when neither exists. */
+export function readLocalYaml<T>(locale: Locale, file: string, schema: z.ZodType<T>) {
+  const found = [localeDir(locale), DEFAULT_LOCALE]
+    .map((dir) => `${dir}/${file}`)
+    .find((path) => path in yamlFiles);
+  return found && readYaml(found, schema);
+}
+
+/** The age groups lessons are written for, by slug. */
+export const readAgeGroups = () =>
+  readYaml(
+    "structure/age-groups.yaml",
+    record(z.object({ min_age: z.number(), max_age: z.number() })),
+  );
 
 const entriesSchema = z.record(z.string(), z.record(z.string(), z.unknown()));
 
@@ -271,10 +289,7 @@ function loadTopic(locale: Locale, slug: string): Topic {
   const outcome = outcomeLookup(locale);
   const areas = curriculumAreas(locale);
   const structure = readYaml(`structure/${slug}/${slug}.yaml`, topicSchema);
-  const ageGroups = readYaml(
-    "structure/age-groups.yaml",
-    record(z.object({ min_age: z.number(), max_age: z.number() })),
-  );
+  const ageGroups = readAgeGroups();
   const classroomResources = readText(
     locale,
     "classroom-resources.yaml",

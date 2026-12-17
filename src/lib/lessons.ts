@@ -4,7 +4,6 @@
 // (src/components/LessonMeta.astro) and the search page filters on.
 
 import { z } from "astro/zod";
-import { parse } from "yaml";
 import {
   type DistanceLesson,
   distanceLessonUrl,
@@ -13,7 +12,14 @@ import {
   suitabilityLabel,
 } from "./at-a-distance";
 import { type Activity, activityUrl, getActivities } from "./at-home";
-import { type CurriculumArea, getTopics, type Lesson, type Locale } from "./content";
+import {
+  type CurriculumArea,
+  getTopics,
+  type Lesson,
+  type Locale,
+  readAgeGroups,
+  readYaml,
+} from "./content";
 import { t } from "./i18n";
 import { msg } from "./msgids";
 import { lessonUrl, topicUrl } from "./urls";
@@ -53,17 +59,6 @@ export interface LessonSummary {
   inferred: string[];
 }
 
-const files = import.meta.glob<string>(
-  ["../content/structure/lesson-metadata.yaml", "../content/structure/age-groups.yaml"],
-  { eager: true, query: "?raw", import: "default" },
-);
-
-function read<T>(file: string, schema: z.ZodType<T>): T {
-  const result = schema.safeParse(parse(files[`../content/structure/${file}`]));
-  if (!result.success) throw new Error(`${file}: ${result.error.message}`);
-  return result.data;
-}
-
 const extraSchema = z.record(
   z.string(),
   z.strictObject({
@@ -76,14 +71,11 @@ const extraSchema = z.record(
 
 function summarise(locale: Locale): LessonSummary[] {
   const topics = getTopics(locale);
-  const extra = read(
-    "lesson-metadata.yaml",
+  const extra = readYaml(
+    "structure/lesson-metadata.yaml",
     z.strictObject({ "at-home": extraSchema, "at-a-distance": extraSchema }),
   );
-  const ageGroups = read(
-    "age-groups.yaml",
-    z.record(z.string(), z.object({ min_age: z.number(), max_age: z.number() })),
-  );
+  const ageGroups = readAgeGroups();
 
   const topic = (slug: string, lesson: string) => {
     const found = topics.find((candidate) => candidate.slug === slug);

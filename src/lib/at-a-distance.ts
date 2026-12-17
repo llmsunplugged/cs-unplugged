@@ -3,8 +3,15 @@
 // scripts/port-at-a-distance.ts writes the files this reads.
 
 import { z } from "astro/zod";
-import { parse } from "yaml";
-import { DEFAULT_LOCALE, type Locale, localeDir, LOCALES, titleOf } from "./content";
+import {
+  DEFAULT_LOCALE,
+  type Locale,
+  localeDir,
+  LOCALES,
+  readLocalYaml,
+  readYaml,
+  titleOf,
+} from "./content";
 import { t } from "./i18n";
 import { image } from "./images";
 import { msg } from "./msgids";
@@ -13,52 +20,18 @@ import { url } from "./urls";
 
 const SECTION = "at-a-distance";
 
-const raw = (glob: Record<string, string>) =>
-  Object.fromEntries(
-    Object.entries(glob).map(([file, text]) => [file.replace("../content/", ""), text]),
-  );
-
-const yamlFiles = raw(
-  import.meta.glob<string>("../content/*/at-a-distance/**/*.yaml", {
-    query: "?raw",
-    import: "default",
-    eager: true,
-  }),
-);
 // the slide decks, and the script a deck's template carried
-const htmlFiles = raw(
-  import.meta.glob<string>("../content/*/at-a-distance/**/*.html", {
-    query: "?raw",
-    import: "default",
-    eager: true,
-  }),
-);
+const htmlFiles = import.meta.glob<string>("../content/*/at-a-distance/**/*.html", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
 // files a deck inlines rather than links to
 const svgFiles = import.meta.glob<string>("../assets/img/at_a_distance/**/*.svg", {
   query: "?raw",
   import: "default",
   eager: true,
 });
-
-function readYaml<T>(file: string, schema: z.ZodType<T>): T {
-  const text = yamlFiles[file];
-  if (text === undefined) throw new Error(`missing content file: ${file}`);
-  const result = schema.safeParse(parse(text));
-  if (!result.success) throw new Error(`${file}: ${result.error.message}`);
-  return result.data;
-}
-
-/** A locale's own file, or the English one when it has no translation. */
-function localised(
-  files: Record<string, string>,
-  locale: Locale,
-  file: string,
-): string | undefined {
-  return (
-    files[`${localeDir(locale)}/${SECTION}/${file}`] ??
-    files[`${DEFAULT_LOCALE}/${SECTION}/${file}`]
-  );
-}
 
 // the Django model's choices, and the labels it gives them
 const SUITABILITY = {
@@ -99,10 +72,12 @@ export interface DistanceLesson {
 
 function loadLesson(locale: Locale, slug: string): DistanceLesson {
   const structure = readYaml(`structure/${SECTION}/${slug}/${slug}.yaml`, lessonSchema);
-  const resourcesFile = [localeDir(locale), DEFAULT_LOCALE]
-    .map((l) => `${l}/${SECTION}/${slug}/supporting-resources.yaml`)
-    .find((file) => file in yamlFiles);
-  if (structure["supporting-resources"] && !resourcesFile) {
+  const supportingResources = readLocalYaml(
+    locale,
+    `${SECTION}/${slug}/supporting-resources.yaml`,
+    supportingResourcesSchema,
+  );
+  if (structure["supporting-resources"] && !supportingResources) {
     throw new Error(`${slug}: declares supporting resources but has no supporting-resources.yaml`);
   }
   const introduction = `${SECTION}/${slug}/introduction`;
@@ -112,10 +87,7 @@ function loadLesson(locale: Locale, slug: string): DistanceLesson {
     icon: structure.icon,
     students: structure["suitable-for-teaching-students"],
     educators: structure["suitable-for-teaching-educators"],
-    supportingResources:
-      structure["supporting-resources"] && resourcesFile
-        ? readYaml(resourcesFile, supportingResourcesSchema)
-        : [],
+    supportingResources: (structure["supporting-resources"] && supportingResources) || [],
     introduction,
   };
 }
@@ -143,7 +115,9 @@ export function getDistanceLessons(locale: Locale): DistanceLesson[] {
  * asset's URL and each static-file marker for the file itself.
  */
 export function slidesOf(locale: Locale, lesson: DistanceLesson): string {
-  const html = localised(htmlFiles, locale, `${lesson.slug}/slides.html`);
+  const html = [localeDir(locale), DEFAULT_LOCALE]
+    .map((dir) => htmlFiles[`../content/${dir}/${SECTION}/${lesson.slug}/slides.html`])
+    .find((text) => text !== undefined);
   if (html === undefined) throw new Error(`${lesson.slug}: no slides.html`);
   return html
     .replaceAll(
@@ -159,7 +133,7 @@ export function slidesOf(locale: Locale, lesson: DistanceLesson): string {
 
 /** The <script> a deck's template carried, if it had one. */
 export const slidesScriptOf = (lesson: DistanceLesson) =>
-  htmlFiles[`structure/${SECTION}/${lesson.slug}/slides-script.html`];
+  htmlFiles[`../content/structure/${SECTION}/${lesson.slug}/slides-script.html`];
 
 // --- routes ----------------------------------------------------------------
 // The path helpers live here rather than in paths.ts and urls.ts so the
