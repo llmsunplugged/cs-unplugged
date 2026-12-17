@@ -655,20 +655,8 @@ section.has-dark-background :is(h1, h2, h3, h4, h5, h6) {
 
 /* --- the controls shown over a deck when it opens ------------------------ */
 
-#controls-modal-background {
-  display: flex;
-  position: fixed;
-  inset: 0;
-  z-index: 900;
-  align-items: center;
-  justify-content: center;
-  overflow: auto;
+#controls-modal::backdrop {
   background-color: rgb(0 0 0 / 60%);
-  font-family: var(--r-main-font);
-}
-
-#controls-modal-background[hidden] {
-  display: none;
 }
 
 #controls-modal {
@@ -679,11 +667,12 @@ section.has-dark-background :is(h1, h2, h3, h4, h5, h6) {
   border: 1px solid var(--atd-help);
   border-radius: 0.3rem;
   background-color: var(--atd-help-light);
+  font-family: var(--r-main-font);
   font-size: 1.4rem;
   line-height: 2em;
 }
 
-#controls-modal h3 {
+#controls-modal h2 {
   margin: 0 0 0.5rem;
   color: #c9760c;
   font-family: var(--r-heading-font);

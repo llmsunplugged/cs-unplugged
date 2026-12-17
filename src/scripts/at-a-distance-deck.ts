@@ -13,8 +13,7 @@
 // the speaker window turns the transitions off in its two previews.
 
 import Reveal from "reveal.js";
-import type { RevealApi } from "reveal.js";
-import Highlight from "reveal.js/plugin/highlight";
+import type { RevealApi, RevealConfig } from "reveal.js";
 import SpeakerNotes from "../vendor/reveal-speaker-notes-plugin/reveal-plugin.js";
 
 declare global {
@@ -46,7 +45,6 @@ const deck = new Reveal(document.querySelector<HTMLElement>(".reveal")!, {
   backgroundTransition: "fade",
   viewDistance: 1,
   mobileViewDistance: 1,
-  plugins: preview ? [Highlight] : [SpeakerNotes, Highlight],
   width: 1920,
   height: 1080,
   margin: 0.04,
@@ -79,24 +77,24 @@ deck.on("pdf-ready", () => {
   footer.remove();
 });
 
-void deck.initialize();
+async function start() {
+  const plugins: RevealConfig["plugins"] = preview ? [] : [SpeakerNotes];
+  // the highlighter is far larger than the rest of the deck, and few show code
+  if (document.querySelector(".slides pre code"))
+    plugins.push((await import("reveal.js/plugin/highlight")).default);
+  await deck.initialize({ plugins });
+}
+void start();
 
-// The controls reminder over a deck when it opens: any key or a click
-// outside it closes it, and a link can skip it.
-const modal = document.querySelector<HTMLElement>("#controls-modal-background");
-if (modal) {
-  const hide = () => {
-    modal.hidden = true;
-    document.removeEventListener("keydown", hide);
-  };
-  if (preview || params.has("hide-controls-modal") || params.has("print-pdf")) {
-    hide();
-  } else {
-    modal.hidden = false;
-    modal.addEventListener("click", (event) => {
-      if (event.target === modal) hide();
-    });
-    modal.querySelector("button")!.addEventListener("click", hide);
-    document.addEventListener("keydown", hide);
-  }
+// The controls reminder over a deck when it opens: any key or a click outside
+// it closes it, and a link can skip it.
+const controls = document.querySelector<HTMLDialogElement>("#controls-modal")!;
+if (!preview && !params.has("hide-controls-modal") && !params.has("print-pdf")) {
+  controls.addEventListener("keydown", (event) => {
+    // the key closes the reminder and nothing else: the slide stays put
+    event.preventDefault();
+    event.stopPropagation();
+    controls.close();
+  });
+  controls.showModal();
 }

@@ -37,17 +37,13 @@ const slides = await slidesOf(locale, lesson, slideImage);
 
 <Deck {locale} title={lesson.title}>
   <main>
-    <div id="controls-modal-background" hidden>
-      <div id="controls-modal">
-        <h3>{_("Presentation controls")}</h3>
-        <ControlsHelp {locale} blank fullscreen speakerMode />
-        <div class="centered">
-          <button type="button" id="controls-modal-close">
-            {_("Click here to close (or push any key)")}
-          </button>
-        </div>
-      </div>
-    </div>
+    <dialog id="controls-modal" closedby="any" aria-labelledby="controls-modal-title">
+      <h2 id="controls-modal-title">{_("Presentation controls")}</h2>
+      <ControlsHelp {locale} blank fullscreen speakerMode />
+      <form method="dialog" class="centered">
+        <button autofocus>{_("Click here to close (or push any key)")}</button>
+      </form>
+    </dialog>
 
     <div id="slides">
       <div class="reveal">
