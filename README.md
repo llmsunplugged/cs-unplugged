@@ -1,17 +1,55 @@
-# CS Unplugged (static site)
+# CS Unplugged: static port
 
-A static [Astro](https://astro.build) port of
-[csunplugged.org](https://www.csunplugged.org), built on
-[astro-theme-university](https://github.com/ANUcybernetics/astro-theme-university)
-with a CS Unplugged brand layer. It is an experiment in
-doing the work of the Django, Postgres and Jobe services of
-[uccser/cs-unplugged](https://github.com/uccser/cs-unplugged) with files in git
-and a build. The live site remains [www.csunplugged.org](https://www.csunplugged.org).
+This is an experimental port of the
+[CS Unplugged website](https://www.csunplugged.org) to a static site. The
+lessons, activities, illustrations, translations and the original website are
+the work of the CS Unplugged team at the
+[University of Canterbury](https://www.canterbury.ac.nz/), New Zealand, and
+their contributors. Their source is
+[uccser/cs-unplugged](https://github.com/uccser/cs-unplugged).
 
-This is a spike of the whole site: the seven topics, the at-home activities,
-the at-a-distance lessons and their slide decks, and the general pages, in the
-six languages the Django site served (English, German, Spanish, French, te reo
-Māori and simplified Chinese).
+**The live site remains [www.csunplugged.org](https://www.csunplugged.org).**
+
+The port serves the same content, at the same addresses, from files built ahead
+of time instead of from a Django server and database. It is built with
+[Astro](https://astro.build) and
+[astro-theme-university](https://github.com/ANUcybernetics/astro-theme-university).
+It covers the seven topics, the at-home activities, the at-a-distance lessons and
+their slide decks, and the general pages, in the original site's six languages:
+English, German, Spanish, French, te reo Māori and simplified Chinese.
+
+## Credits
+
+CS Unplugged was founded by Tim Bell, Ian Witten and Michael Fellows. The
+[people page](https://www.csunplugged.org/en/people/) names the writers,
+illustrators, developers and translators who made the material and the website,
+and [the original repository](https://github.com/uccser/cs-unplugged/graphs/contributors)
+has the history of their work, which this one does not carry.
+
+These parts come from that repository:
+
+- all the lesson text, its structure and test cases, and the translations
+- the illustrations, photos, logos, slide decks and printables, apart from the
+  banner illustrations described below
+- the block-based editor's blocks, the decks' speaker notes window and slide
+  styles, the print stylesheet, and the rules for checking answers
+
+The port changed these things:
+
+- the text is converted from Markdown with Verto tags to MDX, and the slide decks
+  from Django templates to HTML; photos of the at-home steps are scaled down
+- programs in "Plugging it in" run in the browser, not on a server, and attempts
+  are saved in the browser
+- the layout, navigation and search are new, as is some interface text
+- the at-home and at-a-distance lessons have a duration, age group and topics.
+  The original does not give these, so some are estimates that the content team
+  has not checked (`src/content/structure/lesson-metadata.yaml`)
+- the banner illustrations (`src/assets/img/heroes/`) were generated for the port
+  with an AI image model, using the original illustrations as a style reference.
+  They are not the work of the CS Unplugged illustrators
+
+Please report problems with the port here, and problems with the lessons or the
+live site to [the original project](https://github.com/uccser/cs-unplugged/issues).
 
 ## Commands
 
@@ -99,15 +137,15 @@ keep Crowdin's names (`zh_Hans`).
 
 ### Crowdin
 
-Translators work on Crowdin
-([translate.csunplugged.org](https://translate.csunplugged.org)), as they do
-for the Django site. `crowdin.yml` maps the English files (the content MDX and
+The CS Unplugged translators work on Crowdin
+([translate.csunplugged.org](https://translate.csunplugged.org)). This
+repository is ready to sync with it: `crowdin.yml` maps the English files (the content MDX and
 YAML, and the English catalogue) to each language's directory, and
 `.github/workflows/crowdin.yml` syncs nightly: it uploads the English, then
 opens one pull request with every language's approved translations.
 
-Switching the Crowdin project from the Django repository to this one is a
-manual step for a project manager, done once:
+Translations happen in the Django repository, and this workflow does nothing. A
+Crowdin project manager would switch the project over, once:
 
 1. Set the workflow's variable and secret (its header lists them).
 2. Upload this repository's sources and the existing translations, so they
@@ -121,7 +159,7 @@ manual step for a project manager, done once:
 4. Delete the Django repository's files from the Crowdin project, or stop its
    sync, so the two don't both upload sources.
 
-The translations come from the Django repository:
+The translations here come from the Django repository:
 
 ```bash
 pnpm run port:translations <path to uccser/cs-unplugged>/csunplugged
@@ -165,6 +203,13 @@ repository variable and secrets it needs.
 
 ## Licence
 
-Code is MIT (`LICENCE`); content is CC BY-SA 4.0 (`LICENCE-CONTENT`); see
-`LICENCE-THIRD-PARTY` for the rest. All three are carried over from
-uccser/cs-unplugged.
+The licences are the original project's:
+
+- content is
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+  (`LICENCE-CONTENT`), by the University of Canterbury Computer Science Education
+  Research Group and the CS Unplugged contributors, with the changes listed under
+  [Credits](#credits). The banner illustrations are shared under the same licence
+- code is [MIT](https://opensource.org/licenses/MIT) (`LICENCE`)
+- third-party software, fonts and logos keep their own licences
+  (`LICENCE-THIRD-PARTY`)

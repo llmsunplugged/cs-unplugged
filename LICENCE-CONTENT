@@ -1,9 +1,16 @@
 Attribution-ShareAlike 4.0 International
 
-This license applies to the following contents of this project:
+This license applies to the CS Unplugged content in this project:
 
-- Markdown files located within the `csunplugged/topics/content/` directory.
-- Images located within the `csunplugged/static/img/` directory.
+- the text and lesson structure in `src/content/`, and its translations in
+  `src/locale/`
+- the images in `src/assets/img/` and `src/assets/brand/`, except the edX logo
+- the documents in `public/files/`
+
+The content is by the University of Canterbury Computer Science Education
+Research Group and the CS Unplugged contributors, and comes from
+https://github.com/uccser/cs-unplugged. The README lists the changes made to it
+here.
 
 =======================================================================
 

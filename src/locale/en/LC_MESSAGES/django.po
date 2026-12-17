@@ -741,7 +741,15 @@ msgid "Online courses"
 msgstr ""
 
 #: src/site-config.ts
+msgid "Third-party licences"
+msgstr ""
+
+#: src/site-config.ts
 msgid "CS Unplugged is a project by the <a href=\"https://www.canterbury.ac.nz/\">University of Canterbury</a> Computer Science Education Research Group."
+msgstr ""
+
+#: src/site-config.ts
+msgid "This is an experimental port of <a href=\"https://github.com/uccser/cs-unplugged\">their website</a>, with changes. The live site is <a href=\"https://www.csunplugged.org/\">www.csunplugged.org</a>."
 msgstr ""
 
 #: src/lib/client-strings.ts

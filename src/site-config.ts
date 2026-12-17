@@ -36,11 +36,15 @@ export const siteConfig = (locale: Locale) => {
       { text: _("People"), href: url(locale, "people") },
       { text: _("Principles"), href: url(locale, "principles") },
       { text: _("Online courses"), href: url(locale, "moocs") },
+      { text: _("Third-party licences"), href: "/third-party-licences.txt" },
     ],
     licence: "CC-BY-SA-4.0",
     meta: [
       _(
         'CS Unplugged is a project by the <a href="https://www.canterbury.ac.nz/">University of Canterbury</a> Computer Science Education Research Group.',
+      ),
+      _(
+        'This is an experimental port of <a href="https://github.com/uccser/cs-unplugged">their website</a>, with changes. The live site is <a href="https://www.csunplugged.org/">www.csunplugged.org</a>.',
       ),
     ],
   });

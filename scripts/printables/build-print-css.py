@@ -22,6 +22,12 @@ import sass
 import typer
 
 OUTPUT = Path(__file__).resolve().parent / "print-resource-pdf.css"
+NOTICE = """\
+/* Compiled by build-print-css.py from uccser/cs-unplugged's print-resource-pdf.scss
+   (MIT, see LICENCE) and Bootstrap {version} (MIT, Copyright 2011-2017 Twitter, Inc.
+   and The Bootstrap Authors; see third-party-licences/bootstrap.txt). */
+
+"""
 
 
 def main(
@@ -36,7 +42,7 @@ def main(
         (tmp / "node_modules/package").rename(tmp / "node_modules/bootstrap")
         shutil.copytree(upstream / "static/scss", tmp / "scss")
         css = sass.compile(filename=str(tmp / "scss/print-resource-pdf.scss"), include_paths=[str(tmp), str(tmp / "scss")])
-    OUTPUT.write_text(css, encoding="utf-8")
+    OUTPUT.write_text(NOTICE.format(version=version) + css, encoding="utf-8")
     print(f"bootstrap {version} -> {OUTPUT}")
 
 

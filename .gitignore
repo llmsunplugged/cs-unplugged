@@ -7,6 +7,7 @@ dist/
 public/pyodide/
 public/blockly-media/
 public/static/
+public/third-party-licences.txt
 
 # Generated printables: these go to the bucket, never into git
 out/

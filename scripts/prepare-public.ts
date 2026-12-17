@@ -44,3 +44,22 @@ if (process.env.LOCAL_PRINTABLES && fs.existsSync("out/resources")) {
 if (process.env.LOCAL_PRINTABLES && fs.existsSync("out/slides")) {
   fs.cpSync("out/slides", path.join(printablesTo, "resources/slides"), { recursive: true });
 }
+
+// The notices the third-party licences ask to be kept with the code and fonts
+// the site serves.
+const licences = [
+  "LICENCE-THIRD-PARTY",
+  "src/assets/fonts/CSUnplugged-Headings-LICENSE.txt",
+  ...fs
+    .readdirSync("third-party-licences")
+    .toSorted()
+    .map((file) => `third-party-licences/${file}`),
+];
+fs.writeFileSync(
+  "public/third-party-licences.txt",
+  licences
+    .map(
+      (file) => `${"=".repeat(80)}\n${file}\n${"=".repeat(80)}\n\n${fs.readFileSync(file, "utf8")}`,
+    )
+    .join("\n\n"),
+);
