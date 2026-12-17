@@ -124,38 +124,40 @@ const data = {
     </div>
 
     <div class="editor__results">
-      <h2>{_("Results")}</h2>
+      <h2 id="results">{_("Results")}</h2>
       {challenge.testCases.length === 0 ? (
         <p>{_("This challenge has no automatic tests.")}</p>
       ) : (
         <>
-          <table class="results">
-            <thead>
-              <tr>
-                <th>{_("Input")}</th>
-                <th>{_("Expected output")}</th>
-                <th>{_("Received output")}</th>
-                <th>{_("Status")}</th>
-              </tr>
-            </thead>
-            {challenge.testCases.map((testCase) => <tbody data-test-case={testCase.id}>
-              <tr>
-                <td>
-                  <pre>{testCase.given}</pre>
-                </td>
-                <td>
-                  <pre>{testCase.expected}</pre>
-                </td>
-                <td>
-                  <pre data-cell="output" />
-                </td>
-                <td data-cell="status">{_("Not yet run")}</td>
-              </tr>
-              <tr class="results__help">
-                <td colspan="4" data-cell="help" />
-              </tr>
-            </tbody>)}
-          </table>
+          <div class="at-table-wrap" role="region" aria-labelledby="results" tabindex="0">
+            <table class="results">
+              <thead>
+                <tr>
+                  <th>{_("Input")}</th>
+                  <th>{_("Expected output")}</th>
+                  <th>{_("Received output")}</th>
+                  <th>{_("Status")}</th>
+                </tr>
+              </thead>
+              {challenge.testCases.map((testCase) => <tbody data-test-case={testCase.id}>
+                <tr>
+                  <td>
+                    <pre>{testCase.given}</pre>
+                  </td>
+                  <td>
+                    <pre>{testCase.expected}</pre>
+                  </td>
+                  <td>
+                    <pre data-cell="output" />
+                  </td>
+                  <td data-cell="status">{_("Not yet run")}</td>
+                </tr>
+                <tr class="results__help">
+                  <td colspan="4" data-cell="help" />
+                </tr>
+              </tbody>)}
+            </table>
+          </div>
           <p class="editor__note">
             {_(
               "Each test may run for %(seconds)s seconds. Your code runs in your browser and stays on this device.",
