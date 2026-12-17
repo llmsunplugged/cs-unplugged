@@ -48,6 +48,9 @@
 
     window.addEventListener('message', function (event) {
 
+        // static port: the notes are written as HTML, so take them only from this site
+        if (event.origin !== window.location.origin) return;
+
         clearTimeout(connectionTimeout);
         connectionStatus.style.display = 'none';
 

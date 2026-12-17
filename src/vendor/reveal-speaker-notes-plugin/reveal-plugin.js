@@ -17,6 +17,7 @@
  * Changes this port made, each marked "static port" below:
  * - The speaker view's URL is relative to the deck, so it keeps its locale.
  * - An ES module export in place of module.exports.
+ * - The speaker view takes messages only from its own origin.
  *
  * This script handles opening of and synchronization with the
  * speaker notes window.
