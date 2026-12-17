@@ -24,10 +24,15 @@ export default defineConfig({
       provider: fontProviders.local(),
       options: {
         variants: [
-          { src: ["./src/assets/fonts/CSUnplugged-Headings.otf"], weight: "400", style: "normal" },
+          {
+            src: ["./src/assets/fonts/CSUnplugged-Headings.woff2"],
+            weight: "400",
+            style: "normal",
+          },
         ],
       },
-      fallbacks: ["cursive"],
+      // a generic Astro can match the font's metrics to, so text keeps its size
+      fallbacks: ["sans-serif"],
     },
   ],
   integrations: [
