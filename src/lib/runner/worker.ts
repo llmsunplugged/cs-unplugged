@@ -9,7 +9,10 @@ export interface RunRequest {
   stdin: string;
 }
 
-export type WorkerMessage = { type: "ready" } | { type: "result"; id: number; result: RunResult };
+export type WorkerMessage =
+  | { type: "ready" }
+  | { type: "failed"; reason: string }
+  | { type: "result"; id: number; result: RunResult };
 
 // Pyodide is served from this site's own origin (school network filters
 // block public CDNs); scripts/prepare-public.ts copies it to public/pyodide/.
@@ -22,6 +25,12 @@ const ready = (async () => {
   self.postMessage({ type: "ready" } satisfies WorkerMessage);
   return run;
 })();
+
+// a rejection in here never reaches the page as the worker's "error" event
+ready.catch((error: unknown) => {
+  // oxlint-disable-next-line unicorn/require-post-message-target-origin -- a Worker has no target origin
+  self.postMessage({ type: "failed", reason: String(error) } satisfies WorkerMessage);
+});
 
 self.addEventListener("message", async (event: MessageEvent<RunRequest>) => {
   const run = await ready;

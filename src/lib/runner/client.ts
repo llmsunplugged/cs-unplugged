@@ -18,6 +18,7 @@ function start(): Runner {
   const ready = new Promise<void>((resolve, reject) => {
     worker.addEventListener("message", (event: MessageEvent<WorkerMessage>) => {
       if (event.data.type === "ready") resolve();
+      if (event.data.type === "failed") reject(new Error(event.data.reason));
     });
     worker.addEventListener("error", (event) => reject(new Error(event.message)));
   });

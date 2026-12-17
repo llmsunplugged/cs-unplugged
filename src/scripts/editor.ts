@@ -86,10 +86,21 @@ function showVerdict(verdict: Verdict) {
   row.querySelector("[data-cell=help]")!.textContent = verdict.help;
 }
 
+const showLoadFailure = () => {
+  status.textContent = ui("Python could not be loaded. Check your connection and reload the page.");
+};
+
 checkButton.addEventListener("click", async () => {
   checkButton.disabled = true;
   status.textContent = ui("Running your code…");
-  const verdicts = await runTestCases(editor.program(), data.testCases);
+  let verdicts: Verdict[];
+  try {
+    verdicts = await runTestCases(editor.program(), data.testCases);
+  } catch {
+    // Python is loaded again after a time limit stops it
+    showLoadFailure();
+    return;
+  }
   verdicts.forEach(showVerdict);
   const passed = verdicts.every((verdict) => verdict.status === "Passed");
   clearTimeout(saveTimer);
@@ -114,5 +125,5 @@ try {
   status.textContent = ui("Python is ready.");
   checkButton.disabled = false;
 } catch {
-  status.textContent = ui("Python could not be loaded. Check your connection and reload the page.");
+  showLoadFailure();
 }
