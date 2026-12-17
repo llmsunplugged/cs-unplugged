@@ -3,7 +3,6 @@
 // (src/layouts/Page.astro) and the lesson facts on lesson pages
 // (src/components/LessonMeta.astro).
 
-import { isRecord } from "../lib/guards";
 import { ui } from "./ui";
 
 interface PagefindResult {
@@ -22,9 +21,6 @@ interface Pagefind {
     options: { filters: Record<string, unknown> },
   ): Promise<{ results: PagefindResult[] }>;
 }
-
-const isPagefind = (value: unknown): value is Pagefind =>
-  isRecord(value) && typeof value.filters === "function" && typeof value.search === "function";
 
 // the filters offered, in order, with the legend each group carries
 const FILTERS: Record<string, string> = {
@@ -46,9 +42,7 @@ const list = document.querySelector<HTMLElement>(".search__results")!;
 async function start() {
   let pagefind: Pagefind;
   try {
-    const loaded: unknown = await import(/* @vite-ignore */ form.dataset.pagefind!);
-    if (!isPagefind(loaded)) throw new TypeError("not a Pagefind module");
-    pagefind = loaded;
+    pagefind = await import(/* @vite-ignore */ form.dataset.pagefind!);
   } catch {
     // the index only exists in a built site, not under the dev server
     summary.textContent = ui("The search index is not available.");
@@ -79,7 +73,9 @@ async function start() {
     filterBox.append(group);
   }
 
+  let latest = 0;
   const search = async () => {
+    const turn = ++latest;
     const query = input.value.trim();
     const chosen = Array.from(
       filterBox.querySelectorAll<HTMLInputElement>("input:checked"),
@@ -103,6 +99,8 @@ async function start() {
     );
     const { results } = await pagefind.search(query || null, { filters });
     const pages = await Promise.all(results.slice(0, 50).map((result) => result.data()));
+    // a newer search has started, and may already have shown its results
+    if (turn !== latest) return;
     summary.textContent = ui(results.length === 1 ? "%(count)s result" : "%(count)s results", {
       count: results.length,
     });

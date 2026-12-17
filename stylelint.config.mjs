@@ -19,7 +19,7 @@ export default {
   overrides: [
     // Scoped <style> blocks in Astro components, via postcss-html.
     // Astro's :global() is not a pseudo-class stylelint knows, and the
-    // blank-line rules contest what prettier emits for these blocks.
+    // blank-line rules contest what oxfmt emits for these blocks.
     {
       files: ["**/*.astro"],
       customSyntax: "postcss-html",
