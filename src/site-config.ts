@@ -44,7 +44,7 @@ export const siteConfig = (locale: Locale) => {
         'CS Unplugged is a project by the <a href="https://www.canterbury.ac.nz/">University of Canterbury</a> Computer Science Education Research Group.',
       ),
       _(
-        'This is an experimental port of <a href="https://github.com/uccser/cs-unplugged">their website</a>, with changes. The live site is <a href="https://www.csunplugged.org/">www.csunplugged.org</a>.',
+        'This is a static port of <a href="https://github.com/uccser/cs-unplugged">their website</a>, with changes.',
       ),
     ],
   });
